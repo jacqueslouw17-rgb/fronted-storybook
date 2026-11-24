@@ -62,12 +62,12 @@ export const ACME_CONTRACTORS: Contractor[] = [
     ] },
   { id: "marcus", name: "Marcus Chen", country: "Singapore", flag: "🇸🇬",
     base: { label: "Base Contract Fee", amount: 8222 }, pending: [],
-    invoice: { fileName: "marcus-chen-january-invoice.pdf", uploadedAt: "Jan 8, 2026" } },
+    invoice: { fileName: "marcus-chen-january-invoice.pdf", uploadedAt: "8 Jan 2026" } },
   { id: "sofia", name: "Sofia Rodriguez", country: "Spain", flag: "🇪🇸",
     base: { label: "Base Contract Fee", amount: 6500 }, pending: [] },
   { id: "david", name: "David Martinez", country: "Portugal", flag: "🇵🇹",
     base: { label: "Base Contract Fee", amount: 4200 }, pending: [],
-    invoice: { fileName: "dmartinez-inv-0126.pdf", uploadedAt: "Jan 9, 2026" } },
+    invoice: { fileName: "dmartinez-inv-0126.pdf", uploadedAt: "9 Jan 2026" } },
 ];
 
 const formatCurrency = (n: number, cur = "EUR") => `${cur} ${Math.round(n).toLocaleString("en-US")}`;
@@ -592,7 +592,7 @@ export function ContractorPayoutPanel({
           <div className="flex items-start justify-between">
             <div>
               <p className="text-base font-semibold text-foreground">Invoice total</p>
-              {paid && <p className="text-xs text-muted-foreground">Paid on Jan 25, 2026</p>}
+              {paid && <p className="text-xs text-muted-foreground">Paid on 25 Jan 2026</p>}
             </div>
             <div className="flex items-center gap-1.5">
               <p className="text-2xl font-bold text-foreground tabular-nums">{formatCurrency(total)}</p>

@@ -92,8 +92,8 @@ export const SignatureWorkflow: Story = {
       <div style={{ display: "flex", justifyContent: "center", padding: "8px 0" }}>
         <Drawer pct={66}>
           <div className="space-y-1.5">
-            <Step state="complete" label="Admin Signature" desc="Admin has signed the contract." timestamp="Jan 28, 2026, 2:32 PM" />
-            <Step state="complete" label="Send to Worker" desc="Contract automatically sent to worker." timestamp="Jan 28, 2026, 2:32 PM" action={<Button size="sm" variant="ghost" className="flex-shrink-0 h-7 text-xs px-2.5 text-muted-foreground hover:text-foreground"><RotateCcw className="h-3 w-3 mr-1" />Resend</Button>} />
+            <Step state="complete" label="Admin Signature" desc="Admin has signed the contract." timestamp="28 Jan 2026, 2:32 PM" />
+            <Step state="complete" label="Send to Worker" desc="Contract automatically sent to worker." timestamp="28 Jan 2026, 2:32 PM" action={<Button size="sm" variant="ghost" className="flex-shrink-0 h-7 text-xs px-2.5 text-muted-foreground hover:text-foreground"><RotateCcw className="h-3 w-3 mr-1" />Resend</Button>} />
             <Step state="active" label="Worker Signed" desc="Waiting for worker to sign." />
           </div>
           <Button variant="outline" size="sm" className="w-full text-xs h-8">Simulate Worker Signed</Button>
@@ -104,9 +104,9 @@ export const SignatureWorkflow: Story = {
       <div style={{ display: "flex", justifyContent: "center", padding: "8px 0" }}>
         <Drawer pct={100}>
           <div className="space-y-1.5">
-            <Step state="complete" label="Admin Signature" desc="Admin has signed the contract." timestamp="Jan 28, 2026, 2:32 PM" />
-            <Step state="complete" label="Send to Worker" desc="Contract automatically sent to worker." timestamp="Jan 28, 2026, 2:32 PM" action={<Button size="sm" variant="ghost" className="flex-shrink-0 h-7 text-xs px-2.5 text-muted-foreground hover:text-foreground"><RotateCcw className="h-3 w-3 mr-1" />Resend</Button>} />
-            <Step state="complete" label="Worker Signed" desc="Worker has signed the contract." timestamp="Jan 29, 2026, 9:15 AM" />
+            <Step state="complete" label="Admin Signature" desc="Admin has signed the contract." timestamp="28 Jan 2026, 2:32 PM" />
+            <Step state="complete" label="Send to Worker" desc="Contract automatically sent to worker." timestamp="28 Jan 2026, 2:32 PM" action={<Button size="sm" variant="ghost" className="flex-shrink-0 h-7 text-xs px-2.5 text-muted-foreground hover:text-foreground"><RotateCcw className="h-3 w-3 mr-1" />Resend</Button>} />
+            <Step state="complete" label="Worker Signed" desc="Worker has signed the contract." timestamp="29 Jan 2026, 9:15 AM" />
           </div>
           <div className="p-4 rounded-xl bg-accent-green-fill/10 border border-accent-green-outline/20 text-center">
             <CheckCircle2 className="h-6 w-6 text-accent-green-text mx-auto mb-1.5" />

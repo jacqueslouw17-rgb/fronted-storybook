@@ -244,3 +244,7 @@
 /* segmented + members: bg-accent-amber-fill/30 rounded-sm p-0.5 */
 /* contract highlight: bg-yellow-100 */
 /* signing success/warning + orange pending: bg-success/5 text-success bg-warning bg-orange-100 font-mono */
+
+/* Upload: outlined card (23 Nov): the icon circle above "Drop your invoice here" reads clearly in the Fronted theme —
+   a soft yellow wash with a yellow-400 edge (primary/10 was invisible). Same as the prototype's fronted-brand.css. */
+:root:not([data-theme="interim"]) [data-upload-icon] { background: hsl(var(--primary) / 0.6); box-shadow: inset 0 0 0 1px hsl(45 94% 74%); }

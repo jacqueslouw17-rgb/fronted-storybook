@@ -249,11 +249,11 @@ function PeriodDropdown({ periods, selectedPeriodId, onPeriodChange, allowCustom
 }
 
 const PERIODS: PayrollPeriod[] = [
-  { id: "m-feb", frequency: "monthly", periodLabel: "February 2026", payDate: "Feb 25, 2026", status: "in-review" },
-  { id: "f-feb", frequency: "fortnightly", periodLabel: "Feb 1 – Feb 14", payDate: "Feb 15, 2026", status: "processing" },
-  { id: "oc-bonus", frequency: "custom", periodLabel: "Q4 delivery bonus", payDate: "Feb 20, 2026", status: "in-review", isCustomBatch: true },
-  { id: "m-jan", frequency: "monthly", periodLabel: "January 2026", payDate: "Jan 25, 2026", status: "paid" },
-  { id: "m-dec", frequency: "monthly", periodLabel: "December 2025", payDate: "Dec 24, 2025", status: "paid" },
+  { id: "m-feb", frequency: "monthly", periodLabel: "February 2026", payDate: "25 Feb 2026", status: "in-review" },
+  { id: "f-feb", frequency: "fortnightly", periodLabel: "1–14 Feb", payDate: "15 Feb 2026", status: "processing" },
+  { id: "oc-bonus", frequency: "custom", periodLabel: "Q4 delivery bonus", payDate: "20 Feb 2026", status: "in-review", isCustomBatch: true },
+  { id: "m-jan", frequency: "monthly", periodLabel: "January 2026", payDate: "25 Jan 2026", status: "paid" },
+  { id: "m-dec", frequency: "monthly", periodLabel: "December 2025", payDate: "24 Dec 2025", status: "paid" },
 ];
 
 function LiveDropdown() {

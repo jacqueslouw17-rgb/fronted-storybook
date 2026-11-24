@@ -31,7 +31,7 @@ function PayslipModal() {
           <div>
             <Badge variant="outline" className="text-[9px] px-1.5 py-0 h-4 mb-2 bg-primary/10 text-emphasis border-primary/20">Payslip</Badge>
             <div className="text-lg font-semibold text-foreground">Jan 2026</div>
-            <p className="text-xs text-muted-foreground mt-0.5">Pay period: Jan 1 - Jan 31, 2026</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Pay period: 1–31 Jan</p>
           </div>
           <Button variant="outline" size="sm" className="gap-1.5 text-xs"><Download className="h-3.5 w-3.5" />Download PDF</Button>
         </div>
@@ -128,7 +128,7 @@ function PayslipModal() {
 
       {/* Footer */}
       <div className="p-4 border-t border-border/40 bg-muted/20 flex items-center justify-between">
-        <p className="text-[10px] text-muted-foreground">Generated on Jan 20, 2026 • Ref: PS-2026-01-42</p>
+        <p className="text-[10px] text-muted-foreground">Generated on 20 Jan 2026 • Ref: PS-2026-01-42</p>
         <Button variant="ghost" size="sm" className="text-xs">Close</Button>
       </div>
     </div>

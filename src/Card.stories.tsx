@@ -122,14 +122,14 @@ function PayoutHero({ noun = "payout" }: { noun?: "payout" | "invoice" }) {
               <span className="flex items-center gap-1 text-sm text-primary/70 group-hover:text-primary transition-colors">Download<Download className="h-3.5 w-3.5" /></span>
             </div>
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">Dec 15, 2025</h2>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">15 Dec 2025</h2>
               <p className="text-sm text-muted-foreground">Amount: <span className="font-medium text-foreground">PHP 42,166.67</span> net</p>
             </div>
           </div>
           <div className="bg-background rounded-xl p-4 sm:p-5 border border-border/30">
             <div className="flex items-center gap-2 text-muted-foreground mb-3"><Calendar className="h-4 w-4" /><span className="text-sm font-medium">Next {noun}</span></div>
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">Jan 15, 2026</h2>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">15 Jan 2026</h2>
               <p className="text-sm text-muted-foreground">Please submit adjustments before Jan 10.</p>
             </div>
           </div>

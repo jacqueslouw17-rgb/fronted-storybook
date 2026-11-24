@@ -160,7 +160,7 @@ function InvoiceBreakdownDrawer() {
         <div className="flex items-start justify-between mb-4">
           <div>
             <p className="text-sm font-medium text-foreground">Invoice total</p>
-            <p className="text-xs text-muted-foreground mt-0.5">Paid on Dec 31, 2025</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Paid on 31 Dec 2025</p>
           </div>
           <p className="text-2xl font-bold text-foreground tabular-nums font-mono tracking-tight">{formatCurrency(totalEarnings, currencyCode)}</p>
         </div>
@@ -176,9 +176,9 @@ function InvoiceBreakdownDrawer() {
 /* ---- Invoice history drawer (list view) — verbatim from F42v81_InvoiceHistoryDrawer -- */
 type HistoryInvoice = { id: string; period: string; invoiceDate: string; amount: number; currency: string; status: "paid" | "processing" | "pending" };
 const HISTORY_INVOICES: HistoryInvoice[] = [
-  { id: "inv-001", period: "Nov 1 – Nov 30, 2025", invoiceDate: "Dec 5, 2025", amount: 4500.0, currency: "EUR", status: "paid" },
-  { id: "inv-002", period: "Oct 1 – Oct 31, 2025", invoiceDate: "Nov 5, 2025", amount: 4200.0, currency: "EUR", status: "paid" },
-  { id: "inv-003", period: "Sep 1 – Sep 30, 2025", invoiceDate: "Oct 5, 2025", amount: 4650.0, currency: "EUR", status: "paid" },
+  { id: "inv-001", period: "1–30 Nov", invoiceDate: "5 Dec 2025", amount: 4500.0, currency: "EUR", status: "paid" },
+  { id: "inv-002", period: "1–31 Oct", invoiceDate: "5 Nov 2025", amount: 4200.0, currency: "EUR", status: "paid" },
+  { id: "inv-003", period: "1–30 Sep", invoiceDate: "5 Oct 2025", amount: 4650.0, currency: "EUR", status: "paid" },
 ];
 
 const getStatusBadge = (status: HistoryInvoice["status"]) => {

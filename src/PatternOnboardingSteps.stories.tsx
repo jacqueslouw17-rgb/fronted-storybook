@@ -85,7 +85,7 @@ export const WorkerOnboarding: Story = {
               <Group label="Your credentials" hint="Use the credentials from your onboarding email to continue.">
                 <F label="Email address"><Input readOnly type="email" defaultValue="" placeholder="you@company.com" /></F>
                 <F label="Password"><Input readOnly type="password" defaultValue="" placeholder="Enter your password" /></F>
-                <Button className="w-full">Sign In</Button>
+                <Button className="w-full">Sign in</Button>
               </Group>
             </SectionCard>
             <SectionCard title="Bank Details" subtitle="Sign in first" locked />
@@ -121,7 +121,7 @@ export const WorkerOnboarding: Story = {
         ["Header", "greeting + one-line instruction", "h1 text-2xl font-bold · p text-sm text-muted-foreground"],
         ["Section", "Sign in / Bank Details accordion", "rounded-xl border-border/30 bg-card/20 · trigger px-4 py-3"],
         ["Locked section", "Bank Details before sign-in", "opacity-60 · Lock + “Sign in first” · cursor-not-allowed"],
-        ["Sign in", "credentials group — email + password + Sign In", "group label uppercase · Input + Button w-full"],
+        ["Sign in", "credentials group — email + password + Sign in", "group label uppercase · Input + Button w-full"],
         ["Bank Details", "country/name/holder/number/SWIFT + acknowledgement", "Select + Inputs · Checkbox · Continue + ArrowRight"],
       ]} />
     </div>

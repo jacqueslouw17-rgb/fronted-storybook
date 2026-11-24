@@ -1,3 +1,11 @@
+/* Fronted feedback tokens (tokens.css --ds-feedback-<kind>-<role>) as Tailwind colours: bg-feedback-warning-bg,
+   text-feedback-info-fg, border-feedback-warning-border, bg-feedback-info-solid/10. The hex tokens are mixed with
+   transparent so opacity modifiers work. These replace raw amber-500 / sky-500 for warning and info; the theme
+   ([data-theme="interim"] or the Fronted root) decides the colour, never the class. */
+const feedback = (kind) => Object.fromEntries(["bg", "fg", "border", "solid"].map((role) => [
+  role, `color-mix(in srgb, var(--ds-feedback-${kind}-${role}) calc(<alpha-value> * 100%), transparent)`,
+]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./src/**/*.{ts,tsx}", "./.storybook/**/*.{ts,tsx}"],
@@ -37,6 +45,10 @@ export default {
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
         success: { DEFAULT: "hsl(var(--success))", foreground: "hsl(var(--success-foreground))" },
         warning: { DEFAULT: "hsl(var(--warning))", foreground: "hsl(var(--warning-foreground))" },
+        "feedback-success": feedback("success"),
+        "feedback-warning": feedback("warning"),
+        "feedback-danger": feedback("danger"),
+        "feedback-info": feedback("info"),
         // Soft Accent System — status / role badge colours (fill / outline / text).
         // DEFAULT = the outline green/etc so bare utilities (bg-accent-green/[0.04],
         // border-accent-green/25 — used by F6 approval rows) resolve to a tinted green.

@@ -184,12 +184,34 @@ export const Colors: Story = {
         <Feedback kind="info" label="Info" />
       </div>
 
+      <h3 style={eyebrow}>Feedback in Tailwind</h3>
+      <p style={{ fontSize: 13, lineHeight: 1.6, color: "var(--ds-color-text)", maxWidth: 720, margin: "0 0 10px" }}>
+        Every feedback token is a Tailwind colour, <code>feedback-&lt;kind&gt;-&lt;role&gt;</code> (kind: success, warning, danger, info; role: bg, fg, border, solid), mixed with transparent so opacity modifiers work. Warning and info use these, never raw <code>amber-500</code> or <code>sky-500</code>: the theme decides the colour, so the First Launch theme restyles them too.
+      </p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 10, maxWidth: 900 }}>
+        {[
+          ["Warning pill", "bg-feedback-warning-solid/15 text-feedback-warning-fg", "amber-500/15 · amber-800", "For review"],
+          ["Info pill", "bg-feedback-info-solid/10 text-feedback-info-fg", "sky-500/12 (no fill) · sky-800", "Being paid out"],
+          ["Warning notice", "border-feedback-warning-solid/30 bg-feedback-warning-solid/5 text-foreground", "amber-500/30 · amber-500/5", "Check this before you approve."],
+          ["Warning card", "border-feedback-warning-solid/35 bg-feedback-warning-solid/[0.035] text-feedback-warning-fg", "amber-500/35 · amber-500/[0.035]", "More information needed"],
+          ["Info wash", "border-feedback-info-border bg-feedback-info-bg text-feedback-info-fg", "sky-50 · sky-200 · sky-800", "Usually arrives in 1 to 2 working days"],
+        ].map(([label, cls, was, sample]) => (
+          <div key={label} style={{ border: "1px solid var(--ds-color-border)", borderRadius: 10, padding: 12 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>{label}</div>
+            <span className={`inline-flex rounded-full border border-transparent px-2 py-0.5 text-[11px] font-medium ${cls}`}>{sample}</span>
+            <div style={{ ...mono, marginTop: 8 }}>{cls}</div>
+            <div style={{ ...mono, opacity: .7 }}>was {was}</div>
+          </div>
+        ))}
+      </div>
+
       <h3 style={eyebrow}>Usage rules</h3>
       <ul style={{ fontSize: 13, lineHeight: 1.7, color: "var(--ds-color-text)", paddingLeft: 18, maxWidth: 720 }}>
         <li>Components reference <b>semantic</b> tokens (<code>--ds-*</code>) only; never raw ramps in component CSS.</li>
         <li>Primary (yellow) carries <b>black / teal text only</b> — never white (1.18:1 fails).</li>
         <li>Muted text needs ≥4.5:1 — keep it on white / neutral-50; on tinted bars use <code>--ds-color-text</code>.</li>
         <li>Feedback <code>fg</code> shades are pre-picked for AA on their <code>bg</code>. Decorative accents (400/500) take a dark foreground.</li>
+        <li>Warning and info come from the feedback tokens (<code>bg-feedback-warning-solid/15</code>, <code>text-feedback-info-fg</code>), never raw amber / sky.</li>
         <li>Use ramp steps for states: 300 base → 400 hover → 500 active; 50/100 for tints; 600–900 for text.</li>
       </ul>
     </div>

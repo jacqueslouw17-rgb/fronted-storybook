@@ -41,7 +41,7 @@ function PayoutHeroCard({ currencyCode = "PHP" }: { currencyCode?: string }) {
 
             <div className="space-y-1">
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-                Dec 15, 2025
+                15 Dec 2025
               </h2>
               <p className="text-sm text-muted-foreground">
                 Amount: <span className="font-medium text-foreground">{currencyCode} 42,166.67</span> net
@@ -56,7 +56,7 @@ function PayoutHeroCard({ currencyCode = "PHP" }: { currencyCode?: string }) {
             </div>
             <div className="space-y-1">
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-                Jan 15, 2025
+                15 Jan 2025
               </h2>
               <p className="text-sm text-muted-foreground">
                 Please submit adjustments before Jan 10.
@@ -94,7 +94,7 @@ function InvoiceHeroCard({ currencyCode = "EUR" }: { currencyCode?: string }) {
 
             <div className="space-y-1">
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-                Dec 15, 2025
+                15 Dec 2025
               </h2>
               <p className="text-sm text-muted-foreground">
                 Amount: <span className="font-medium text-foreground">{currencyCode} 5,250.00</span> net
@@ -110,7 +110,7 @@ function InvoiceHeroCard({ currencyCode = "EUR" }: { currencyCode?: string }) {
             </div>
             <div className="space-y-1">
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-                Jan 15, 2025
+                15 Jan 2025
               </h2>
               <p className="text-sm text-muted-foreground">
                 Please submit adjustments before Jan 10.

@@ -6,6 +6,10 @@ import "../src/typography.css";
 import "../src/responsive.css";
 import COMPONENT_IDS from "../src/component-ids.json";
 
+/* Shared patterns (src/components/patterns) draw their Latest design here; the prototype draws the captured one
+   unless its page has &ds=1 (patterns/version.ts) */
+if (typeof window !== "undefined") (window as unknown as { __FRONTED_PATTERNS__?: string }).__FRONTED_PATTERNS__ = "latest";
+
 /** A story's component ID (scripts/component-ids.mjs): on its wrapper as data-component-id, and as a small tag
  *  top right that copies it on click. Docs-only pages and flows have none. */
 function idTag(id: string) {

@@ -1,4 +1,39 @@
-# Fronted DS — M1 · Config Panel (Storybook pattern)
+# Fronted design system (Storybook)
+
+## Current state (22 Nov 2026)
+
+The notes under "History" describe the first milestone and are out of date (ConfigPanel, Button.css and the
+standalone preview are gone). What is here now:
+
+- `src/components/ui/` — the shared components (shadcn + Radix), one file each; Icon and Typography with their stories.
+- `src/components/flows/` — the patterns copied verbatim from the prototype (fronted-design-system/src/components/flows).
+- `src/*.stories.tsx` — one page per component (`Components/…`) or pattern (`Patterns/…`), built from `_docTable.tsx`
+  (PageHeader, Section, DocTable, Guidelines) and `guidance.tsx` (when to use, do / don't, keyboard, a11y).
+- `src/tokens.css` / `tokens.json` — primitives (`--p-*`) and semantic tokens (`--ds-*`); `data-theme="fronted"` and
+  `data-theme="interim"` (First Launch). See Foundations in the sidebar.
+- `src/component-ids.json` — a component ID per story; run `node scripts/component-ids.mjs http://localhost:6009`
+  with Storybook up after adding stories.
+
+Run: `npx storybook dev -p 6009` (the canvas and agents expect :6009; `npm run storybook` uses 6006). Build:
+`npm run build-storybook`.
+
+Adding a pattern from the prototype: copy the markup verbatim into `src/components/flows/<name>.tsx` (same classes,
+so the look matches), then a `Pattern<Name>.stories.tsx` with the doc page plus one story per real state (args, so
+Controls work). If the prototype marks it with `data-ds="<story id>"`, use the title and export that give that id.
+Gaps and the to-do list: fronted-design-system/flow-canvas/ux-resources/storybook-gaps.md.
+
+Shared patterns: `src/components/patterns/` (Notice, Status Pill, Invoice Panel Header) is one implementation, the
+same files in the prototype's `src/components/patterns/`. Change them here, copy them there, and check with
+`npm run patterns:check`. They draw the Latest design here; the prototype draws the captured one unless the page has
+`&ds=1` (`patterns/version.ts`). Warning and info colours are the feedback tokens as Tailwind colours
+(`bg-feedback-warning-solid/15`, `text-feedback-info-fg`; Foundations › Colors).
+
+Visual tests: `npm run visual` screenshots every story from `storybook-static` (build first) or `--url
+http://localhost:6009`, compares with `visual-baseline/` (made on the first run) and writes `visual-report/report.html`
+with each changed story, its % and a diff image. `--update` accepts the new shots; `--themes fronted,interim`,
+`--only <id text>`. Same per-pixel rule as the prototype's flow-canvas/tools/regress.mjs; nothing extra installed.
+
+## History
 
 First pattern for the Fronted design system: the **Config Panel** — a right
 slide-over (`Sheet`, side=right) with a dimmed overlay, opened from the

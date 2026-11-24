@@ -6,7 +6,9 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "deploy": "storybook build && npx vercel deploy storybook-static --prod --yes"
+    "deploy": "storybook build && npx vercel deploy storybook-static --prod --yes",
+    "visual": "node scripts/visual.mjs",
+    "patterns:check": "node scripts/patterns-check.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.11",
