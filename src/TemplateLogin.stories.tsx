@@ -4,16 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import { AuthShell, SignInCard, ResetCard, CheckEmailCard, SetPasswordCard, PasswordUpdatedCard } from "@/components/flows/auth";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Login / Auth (verbatim from pages/Auth.tsx — the screens you get when logged out
+ * Screens/Templates — Login / Auth (verbatim from pages/Auth.tsx — the screens you get when logged out
  * of any demo flow). One glass card on a gradient backdrop, three states:
  * Sign in → Reset your password → Check your email. All composed from Input, Label and Button
  * and skinned by our tokens. NOTE: the AI-generated lightning (Zap) icon is removed from Sign In.
  */
-const meta: Meta = { title: "Patterns/Login", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Login", { phone: "The glass card fills the width with a margin; fields and the button full width.", tablet: "The card is 448px, centred on the gradient.", desktop: "The same 448px card, centred.", how: ["w-full", "max-w-md", "centred"] })],
+   title: "Screens/Templates/Login", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -24,7 +27,7 @@ export const Login: Story = {
   render: () => (
     <div style={wrap}>
       <PageHeader
-        category="Pattern"
+        category="Template"
         status="Stable"
         title="Login"
         lead={<>The logged-out auth flow shared by every demo flow — one glass card on a gradient backdrop across three states: <b>Sign in</b>, <b>Reset your password</b>, and <b>Check your email</b>. Composed from the Input, Label and Button components and skinned entirely by our tokens.</>}
@@ -70,3 +73,5 @@ export const Login: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(Login);

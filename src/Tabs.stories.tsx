@@ -1,9 +1,10 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { PillTabs, UnderlineTabs } from "@/components/patterns/tabs";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import "./tokens.css";
 import "./typography.css";
-import { PageHeader } from "./_docTable";
+import { DocTable, Guidelines, PageHeader, Section, wrap as docWrap } from "./_docTable";
 import { Guidance } from "./guidance";
 
 /**
@@ -24,7 +25,7 @@ const neutral = "text-xs h-7 px-3 data-[state=active]:bg-background";
 const primary = "text-xs h-7 px-3 flex-1 sm:flex-none whitespace-nowrap hover:text-foreground data-[state=active]:bg-primary/[0.08] data-[state=active]:text-emphasis data-[state=active]:border data-[state=active]:border-primary/30 data-[state=active]:shadow-none";
 
 export const TabsStory: Story = {
-  name: "Tabs",
+  name: "Base tabs (Radix)",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -61,4 +62,73 @@ export const TabsStory: Story = {
       <Guidance k="tabs" />
     </div>
   ),
+};
+
+/* 30 Nov: the two kinds of tabs, one job each (src/components/patterns/tabs.tsx, the same file in the prototype) */
+function Underline({ items, start }: { items: { value: string; label: string; count?: number }[]; start?: string }) {
+  const [v, setV] = React.useState(start || items[0].value);
+  return <UnderlineTabs label="Status" items={items} value={v} onChange={setV} />;
+}
+function Pill({ items, start }: { items: { value: string; label: string; count?: number }[]; start?: string }) {
+  const [v, setV] = React.useState(start || items[0].value);
+  return <PillTabs label="Show" items={items} value={v} onChange={setV} />;
+}
+const PAY = [{ value: "todo", label: "To do", count: 2 }, { value: "progress", label: "In progress", count: 0 }, { value: "done", label: "Done", count: 5 }];
+const REVIEW = [{ value: "review", label: "For review", count: 3 }, { value: "ready", label: "Ready", count: 12 }, { value: "waiting", label: "Waiting for", count: 1 }];
+
+export const PillTabsPage: Story = {
+  name: "Pill tabs",
+  render: () => (
+    <div style={docWrap}>
+      <PageHeader category="Components" status="Beta" title="Pill tabs"
+        lead="Primary tabs: switch between kinds of content on a page (Invoices | Employee requests). A rounded track; the chosen one is a white pill. One row of them per page, at the top of what they switch."
+        meta="src/components/patterns/tabs.tsx · PillTabs" 
+        hero={<Pill items={[{ value: "inv", label: "Invoices", count: 4 }, { value: "req", label: "Employee requests", count: 2 }]} />} phoneStory="components-tabs--phone" />
+      <Section title="States">
+        <DocTable head={["State", "Example", "Notes"]} wLast={240} rows={[
+          ["Two kinds", <Pill items={[{ value: "inv", label: "Invoices", count: 4 }, { value: "req", label: "Employee requests", count: 2 }]} />, "Client admin's Approvals (F63_ApprovalsSwitch)"],
+          ["Without counts", <Pill items={[{ value: "a", label: "Contractors" }, { value: "b", label: "Employees" }]} />, "A count of 0 isn't shown"],
+          ["Three", <Pill items={[{ value: "a", label: "Workers" }, { value: "b", label: "Approvals" }, { value: "c", label: "Payments" }]} start="b" />, "At most four"],
+        ]} />
+      </Section>
+      <Section title="Usage">
+        <Guidelines dos={["Switch what the page shows.", "Keep labels to one or two words."]} donts={["Don't filter a list by status with pills; that's Underline tabs.", "Don't nest pill tabs inside pill tabs."]} />
+      </Section>
+    </div>
+  ),
+};
+
+export const UnderlineTabsPage: Story = {
+  name: "Underline tabs",
+  render: () => (
+    <div style={docWrap}>
+      <PageHeader category="Components" status="Beta" title="Underline tabs"
+        lead="Secondary tabs: filter one list by status. Text with a thin underline under the chosen one, each with its count. Lighter than pill tabs, so they sit under them when a page has both."
+        meta="src/components/patterns/tabs.tsx · UnderlineTabs (was F63_STATUS_FILTER)" 
+        hero={<Underline items={PAY} />} phoneStory="components-tabs--phone" />
+      <Section title="States">
+        <DocTable head={["State", "Example", "Notes"]} wLast={240} rows={[
+          ["Pay Dashboard", <Underline items={PAY} />, "To do | In progress | Done (DPD07)"],
+          ["Review", <Underline items={REVIEW} />, "For review | Ready | Waiting for (Fronted's Payments)"],
+          ["Empty tab chosen", <Underline items={PAY} start="progress" />, "A tab with 0 can still be chosen; its list shows the empty state"],
+          ["Under pill tabs", <div style={{ display: "grid", gap: 14 }}><Pill items={[{ value: "inv", label: "Invoices", count: 4 }, { value: "req", label: "Employee requests", count: 2 }]} /><Underline items={REVIEW} /></div>, "Primary switches what's shown; secondary filters it"],
+        ]} />
+      </Section>
+      <Section title="Responsive and adaptive">
+        <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>On a phone both kinds stay on one line and scroll sideways; they never wrap. Check with Toolbar → Viewport → Mobile.</p>
+      </Section>
+      <Section title="Usage">
+        <Guidelines dos={["Always show the count.", "Order by what comes first: To do, In progress, Done."]} donts={["Don't use the segmented tinted bar for status filters; it's retired for these.", "Don't add icons."]} />
+      </Section>
+      <Section title="Accessibility">
+        <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>role="tablist" with an aria-label; each tab is role="tab" with aria-selected. The chosen one is marked by weight and underline, not colour alone. Visible focus ring.</p>
+      </Section>
+    </div>
+  ),
+};
+
+export const Phone: Story = {
+  name: "Tabs · phone",
+  parameters: { viewport: { defaultViewport: "mobile" } },
+  render: () => <div style={{ display: "grid", gap: 14, padding: 16 }}><Pill items={[{ value: "inv", label: "Invoices", count: 4 }, { value: "req", label: "Employee requests", count: 2 }, { value: "x", label: "Adjustments", count: 1 }]} /><Underline items={[...REVIEW, { value: "paid", label: "Paid", count: 40 }]} /></div>,
 };

@@ -1,108 +1,123 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import "./tokens.css";
-import "./typography.css";
+import { Button } from "@/components/ui/button";
+import { LookPage, LookLabel } from "./_look";
+import { RowItem } from "@/components/patterns/row-item";
+import { UnderlineTabs } from "@/components/patterns/tabs";
+import { StatusPill } from "@/components/patterns/status-pill";
+import { ShowStyle } from "./_show";
+import thread from "./data/golden-thread.json";
+import sf from "./data/screens-flows.json";
 
 /**
- * Introduction — the cover page for the Fronted — First Launch design system.
- * An editorial landing: what the system is, the two themes, the numbers, and where to go next.
+ * Introduction (30 Nov, in the screen pages' look): the front door. Live counts from the golden thread and the screens and
+ * flows data plus Storybook's own index, then the layers in order, each a row with its count, and the two brands.
  */
-const meta: Meta = { title: "Introduction", parameters: { layout: "fullscreen" } };
+const meta: Meta = { title: "Introduction", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } } };
 export default meta;
 type Story = StoryObj;
 
-const page: React.CSSProperties = { fontFamily: "var(--ds-font-body)", color: "var(--ds-color-text)", maxWidth: 1040, margin: "0 auto", padding: "56px 40px 88px" };
-const muted: React.CSSProperties = { color: "var(--ds-color-text-muted)" };
+const G = thread as unknown as { tokens: Record<string, unknown>; components: Record<string, { kind: string }>; screens: Record<string, unknown>; flows: Record<string, { kind: string }>; tickets: Record<string, unknown> };
+const SF = sf as unknown as { screens: { id: string; states: { img: string | null }[] }[]; flows: { id: string; ways?: unknown[]; steps: { img: string | null }[] }[] };
+const imgOf = (scr: string) => (SF.screens.find((x) => x.id === scr)?.states.find((x) => x.img) || { img: null }).img;
+const stepsOf = (flw: string) => (SF.flows.find((x) => x.id === flw)?.steps || []).map((x) => x.img).filter(Boolean).slice(0, 3) as string[];
 
-const NAV: { title: string; desc: string; href: string }[] = [
-  { title: "Design Strategy", desc: "The 12 principles behind the system — why each screen behaves the way it does.", href: "/?path=/story/design-strategy--overview" },
-  { title: "Foundations", desc: "Colour, type, spacing, radii, icons — and the theme brand roles.", href: "/?path=/story/foundations--colors" },
-  { title: "Components", desc: "25 primitives — buttons, inputs, overlays — verbatim from the live flows.", href: "/?path=/story/components-button--buttons" },
-  { title: "Patterns", desc: "Composed screens — pay breakdown, signing, contract preview, login.", href: "/?path=/story/patterns-login--login" },
-  { title: "Inventory", desc: "Every component and pattern, with usage counts across the flows.", href: "/?path=/story/inventory--page" },
-  { title: "Product Flows", desc: "The 6 First-Launch flows on demofronted.live — the source of truth.", href: "/?path=/story/product-flows--product-flows" },
-  { title: "Governance", desc: "How the system is run — maturity labels, the contribution bar, versioning.", href: "/?path=/story/governance--overview" },
-];
+/* each layer's thumbnail: the real thing, not a description */
+const INTRO_CSS = `
+.in-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.in-card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--ds-color-border);border-radius:14px;overflow:hidden;background:var(--ds-color-surface);transition:transform .16s ease,border-color .16s ease}
+.in-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ds-color-heading) 30%,var(--ds-color-border))}
+.in-card:focus-visible{outline:2px solid var(--ds-color-focus-ring);outline-offset:2px}
+.in-thumb{aspect-ratio:16/10;background:var(--ds-color-surface-sunken);background-image:radial-gradient(color-mix(in srgb,var(--ds-color-border) 90%,transparent) 1px,transparent 1px);background-size:14px 14px;display:grid;place-items:center;overflow:hidden;position:relative}
+.in-thumb>img{width:100%;height:100%;object-fit:cover;object-position:top}
+.in-live{width:120%;max-width:520px;zoom:.68;display:grid;gap:8px;pointer-events:none}
+.in-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:92%}
+.in-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--ds-color-border);background:var(--ds-color-bg)}
+.in-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px}
+.in-meta b{font:600 14px/1.3 var(--ds-font-body);color:var(--ds-color-heading)}
+.in-meta span{font:500 11.5px/1 var(--ds-font-mono);color:var(--ds-color-text-muted)}
+@media (prefers-reduced-motion:reduce){.in-card{transition:none}.in-card:hover{transform:none}}
+`;
+function Swatches() {
+  const sw = ["--ds-color-primary", "--ds-color-emphasis", "--ds-color-accent", "--ds-color-danger", "--ds-color-surface", "--ds-color-bg"];
+  return <div className="in-live" style={{ justifyItems: "center" }}>
+    <div style={{ display: "flex", gap: 6 }}>{sw.map((v) => <span key={v} style={{ width: 30, height: 30, borderRadius: 999, background: `var(${v})`, border: "1px solid var(--ds-color-border)" }} />)}</div>
+    <div style={{ font: "600 34px/1 var(--ds-font-heading, var(--ds-font-body))", color: "var(--ds-color-heading)" }}>Aa</div>
+  </div>;
+}
+const href = (id: string) => `?path=/story/${id}`;
 
-const STATS: [string, string][] = [
-  ["25", "Components"],
-  ["22", "Patterns"],
-  ["12", "Principles"],
-  ["2", "Themes"],
-];
+/* Storybook's own index: how many component, pattern and template pages there are, and where each layer starts */
+function useIndex() {
+  const [idx, setIdx] = React.useState<Record<string, { type: string; title: string; id: string }> | null>(null);
+  React.useEffect(() => { fetch("./index.json").then((r) => r.json()).then((d) => setIdx(d.entries)).catch(() => setIdx(null)); }, []);
+  return idx;
+}
 
-function NavCard({ n }: { n: (typeof NAV)[number] }) {
+function Intro() {
+  const idx = useIndex();
+  const titles = (pre: string) => idx ? [...new Set(Object.values(idx).filter((e) => e.type === "story" && e.title.startsWith(pre)).map((e) => e.title))] : [];
+  const first = (pre: string, fb: string) => (idx && Object.values(idx).find((e) => e.type === "story" && e.title.startsWith(pre))?.id) || fb;
+  const comps = Object.values(G.components);
+  const nComp = idx ? titles("Components/").length : comps.filter((c) => c.kind === "component").length;
+  const nPat = idx ? titles("Patterns/").length : comps.filter((c) => c.kind === "pattern").length;
+  const nTpl = titles("Screens/Templates/").length;
+  const nFlows = SF.flows.length, nWays = SF.flows.reduce((n, f) => n + (f.ways || []).length, 0);
+  const stats: [number | string, string, string][] = [
+    [Object.keys(G.tokens).length, "Tokens", "foundations--colors"],
+    [nComp, "Components", first("Components/", "components-button--buttons")],
+    [nPat, "Patterns", first("Patterns/", "patterns-status-pill--status-pill-page")],
+    [nTpl || "–", "Templates", first("Screens/Templates/", "screens-templates-login--login")],
+    [SF.screens.length, "Screens", "screens-contractor--scr-101"],
+    [nFlows, "Flows", first("Flows/", "flows-contractor--flw-011")],
+  ];
+  const layers: [string, string, string, string][] = [
+    ["Foundations", "Colour, type, spacing, radii, elevation, icons, responsive, themes", Object.keys(G.tokens).length + " tokens", "foundations--colors"],
+    ["Components", "The parts every screen is built from: row item, tabs, status, notices, inputs", nComp + " pages", first("Components/", "components-button--buttons")],
+    ["Patterns", "Parts reused across screens: lists with tabs, panels, tables, run steps", nPat + " pages", first("Patterns/", "patterns-status-pill--status-pill-page")],
+    ["Templates", "Whole pages put together from patterns", (nTpl || "–") + " pages", first("Screens/Templates/", "screens-templates-login--login")],
+    ["Screens", "Every screen ID with its states, Spec, rules and components", SF.screens.length + " screens", "screens-contractor--scr-101"],
+    ["Flows", "Every flow ID, step by step, with its subflows and edge cases", `${nFlows} flows · ${nWays} branches`, first("Flows/", "flows-contractor--flw-011")],
+  ];
+  const flowImgs = stepsOf("FLW-011");
+  const THUMB: Record<string, React.ReactNode> = {
+    Foundations: <Swatches />,
+    Components: <div className="in-live"><RowItem title="January invoice" meta="LH-2027-001" amount="EUR 5,050.00" status={{ label: "For review", tone: "warning" }} onOpen={() => {}} /><div style={{ display: "flex", gap: 6, justifyContent: "center" }}><StatusPill>Approved</StatusPill><StatusPill>Paid</StatusPill><StatusPill>Returned</StatusPill></div></div>,
+    Patterns: <div className="in-live" style={{ background: "var(--ds-color-surface)", borderRadius: 12, padding: 12, border: "1px solid var(--ds-color-border)" }}><UnderlineTabs label="Your invoices" value="todo" onChange={() => {}} items={[{ value: "todo", label: "To do", count: 2 }, { value: "p", label: "In progress", count: 1 }, { value: "d", label: "Done", count: 5 }]} /><RowItem title="February invoice" amount="EUR 4,800.00" status={{ label: "Not sent", tone: "neutral" }} action={{ label: "Upload invoice" }} /></div>,
+    Templates: imgOf("SCR-401") ? <img src={imgOf("SCR-401") as string} alt="" loading="lazy" /> : null,
+    Screens: imgOf("SCR-101") ? <img src={imgOf("SCR-101") as string} alt="" loading="lazy" /> : null,
+    Flows: <div className="in-strip">{flowImgs.map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</div>,
+  };
+  const more: [string, string][] = [["Brand", "brand--brand-page"], ["Principles", "design-strategy--overview"], ["Inventory", "inventory--page"], ["Governance", "governance--overview"]];
   return (
-    <a href={n.href} target="_top" style={{ display: "flex", flexDirection: "column", gap: 8, textDecoration: "none", color: "var(--ds-color-text)", background: "var(--ds-color-surface)", border: "1px solid var(--ds-color-border)", borderRadius: 16, padding: "22px 24px", transition: "border-color .15s, transform .15s, box-shadow .15s" }}
-       onMouseEnter={(e) => { const el = e.currentTarget; el.style.transform = "translateY(-3px)"; el.style.boxShadow = "0 12px 28px -14px rgba(16,24,40,0.22)"; el.style.borderColor = "var(--ds-color-border-strong)"; }}
-       onMouseLeave={(e) => { const el = e.currentTarget; el.style.transform = "none"; el.style.boxShadow = "none"; el.style.borderColor = "var(--ds-color-border)"; }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ fontSize: 16, fontWeight: 600, color: "var(--ds-color-heading)" }}>{n.title}</span>
-        <span style={{ color: "var(--ds-color-text-muted)", fontSize: 15 }}>→</span>
+    <LookPage eyebrow={["Fronted design system", "Two brands"]} title="Fronted design system"
+      lead="Foundations to flows, the same code the prototype runs."
+      links={<><a className="lk-a" href="https://fronted-flow-canvas.vercel.app/" target="_blank" rel="noreferrer">Open Fronted Studio ↗</a>{more.map(([n, id]) => <a key={id} className="lk-a" href={href(id)} target="_top">{n}</a>)}</>}>
+      <div className="lk-stats">
+        {stats.map(([n, l, id]) => <a key={l} className="lk-stat" href={href(id)} target="_top"><b>{n}</b><span>{l}</span></a>)}
       </div>
-      <span style={{ fontSize: 13.5, lineHeight: 1.55, ...muted }}>{n.desc}</span>
-    </a>
+      <LookLabel n={layers.length}>Layers</LookLabel>
+      <style>{INTRO_CSS}</style><ShowStyle />
+      <div className="in-cards">
+        {layers.map(([t, , n, id]) => (
+          <a key={t} className="in-card" href={href(id)} target="_top">
+            <div className="in-thumb">{THUMB[t]}</div>
+            <div className="in-meta"><b>{t}</b><span>{n}</span></div>
+          </a>
+        ))}
+      </div>
+      <LookLabel n={2}>Brands</LookLabel>
+      <div className="lk-two">
+        {([["fronted", "Fronted", "Yellow pill buttons with black text, teal focus. The default."], ["interim", "First Launch", "Blue to purple buttons with light text."]] as const).map(([k, n, d]) => (
+          <div key={k} data-theme={k} className="lk-panel lk-panel-pad" style={{ background: "var(--ds-color-surface)", color: "var(--ds-color-text)" }}>
+            <div className="lk-sh" style={{ marginTop: 10 }}><span>{n}</span><span style={{ textTransform: "none" }}>data-theme="{k}"</span></div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", padding: "4px 0 10px" }}><Button size="sm">Primary</Button><Button size="sm" variant="outline">Outline</Button></div>
+            <p className="lk-mono" style={{ margin: "0 0 10px" }}>{d}</p>
+          </div>
+        ))}
+      </div>
+    </LookPage>
   );
 }
 
-export const Overview: Story = {
-  name: "Introduction",
-  render: () => (
-    <div style={page}>
-      {/* eyebrow */}
-      <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 18 }}>
-        <span style={{ width: 7, height: 7, borderRadius: 999, background: "var(--ds-color-focus-ring)" }} />
-        <span style={{ fontSize: 11.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".13em", ...muted }}>Fronted Design System</span>
-      </div>
-
-      {/* hero */}
-      <h1 style={{ fontFamily: "var(--ds-font-heading)", fontSize: 58, lineHeight: 1.02, letterSpacing: "-0.03em", fontWeight: 600, color: "var(--ds-color-heading)", margin: 0, maxWidth: 820 }}>
-        First Launch
-      </h1>
-      <p style={{ fontSize: 19, lineHeight: 1.6, opacity: 0.85, maxWidth: 660, margin: "22px 0 0" }}>
-        The component and pattern library behind Fronted's first launch — every element copied
-        verbatim from the six live product flows, documented once, themeable in a switch.
-      </p>
-
-      {/* stats */}
-      <div style={{ display: "flex", gap: 40, flexWrap: "wrap", margin: "40px 0 8px" }}>
-        {STATS.map(([n, l]) => (
-          <div key={l}>
-            <div style={{ fontFamily: "var(--ds-font-heading)", fontSize: 40, fontWeight: 600, lineHeight: 1, color: "var(--ds-color-heading)", letterSpacing: "-0.02em" }}>{n}</div>
-            <div style={{ fontSize: 13, marginTop: 6, ...muted }}>{l}</div>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ height: 1, background: "var(--ds-color-border)", margin: "40px 0" }} />
-
-      {/* two themes */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 18 }}>
-        {([["interim", "First Launch", "The launch look — blue primary, dark focus ring. The default."],
-           ["fronted", "Fronted Brand", "The real identity — yellow primary, teal accent and ring."]] as const).map(([t, label, desc]) => (
-          <div key={t} data-theme={t} className="rounded-2xl border border-border bg-background" style={{ overflow: "hidden" }}>
-            <div style={{ padding: "18px 20px", borderBottom: "1px solid var(--ds-color-border)" }}>
-              <div style={{ fontSize: 15, fontWeight: 600, color: "var(--ds-color-heading)" }}>{label}</div>
-              <div style={{ fontSize: 13, marginTop: 4, ...muted }}>{desc}</div>
-            </div>
-            <div style={{ padding: 20, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <button style={{ height: 38, padding: "0 18px", borderRadius: "var(--ds-radius-button)", background: "var(--ds-action-primary-bg)", color: "var(--ds-action-primary-fg)", fontFamily: "var(--ds-font-ui)", fontSize: 14, fontWeight: 500, border: "none" }}>Primary</button>
-              <button style={{ height: 38, padding: "0 16px", borderRadius: "var(--ds-radius-button)", background: "transparent", color: "var(--ds-color-text)", border: "1px solid var(--ds-color-border-strong)", fontSize: 14, fontWeight: 500 }}>Outline</button>
-              <span style={{ fontSize: 12.5, padding: "3px 11px", borderRadius: 999, background: "var(--ds-color-surface-accent)", color: "var(--ds-color-text)", border: "1px solid var(--ds-color-border)" }}>Accent chip</span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p style={{ fontSize: 13, margin: "14px 0 0", ...muted }}>
-        Switch <b style={{ color: "var(--ds-color-text)" }}>Theme</b> in the toolbar above to reskin every page. Components read semantic tokens only — the swap is data, not rework.
-      </p>
-
-      {/* nav */}
-      <div style={{ height: 1, background: "var(--ds-color-border)", margin: "40px 0" }} />
-      <div style={{ fontSize: 11.5, textTransform: "uppercase", letterSpacing: ".1em", fontWeight: 700, color: "var(--ds-color-heading)", marginBottom: 16 }}>Explore</div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
-        {NAV.map((n) => <NavCard key={n.title} n={n} />)}
-      </div>
-    </div>
-  ),
-};
+export const Overview: Story = { name: "Introduction", render: () => <Intro /> };

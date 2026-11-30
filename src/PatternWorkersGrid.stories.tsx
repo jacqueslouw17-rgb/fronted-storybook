@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
@@ -16,7 +17,9 @@ import "./typography.css";
  * meta block (fee / country / type) and a full-width View button. Markup verbatim from
  * source (primary text uses text-emphasis per the system's a11y swap).
  */
-const meta: Meta = { title: "Patterns/Workers Grid", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Workers grid", { phone: "Cards are 280px and centred, one per row (max-w-full keeps them inside a narrower screen).", tablet: "Two cards per row, centred, wrapping.", desktop: "As many 280px cards per row as fit (four at 1280), centred.", how: ["w-[280px] max-w-full", "flex flex-wrap justify-center gap-3", "flex-wrap"] })],
+   title: "Patterns/Workers grid", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -109,7 +112,7 @@ function WorkersGrid() {
 }
 
 export const WorkersGrid_: Story = {
-  name: "Workers Grid",
+  name: "Workers grid",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -140,3 +143,5 @@ export const WorkersGrid_: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(WorkersGrid_);

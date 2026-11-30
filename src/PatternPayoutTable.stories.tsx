@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
@@ -17,7 +18,9 @@ import "./typography.css";
  * through the manual payout drawer. Markup verbatim from the source (primary text uses
  * text-emphasis per the system's a11y swap).
  */
-const meta: Meta = { title: "Patterns/Payout Table", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Payout table", { phone: "The head stacks (count, search full width); rows keep avatar, name, amount and status; the payout panel is full screen.", tablet: "From 640 the head is one line; the search 176px.", desktop: "Every column; the payout panel 440px from the right.", how: ["flex-col", "sm:flex-row · sm:w-44", "sm:w-[440px]"] })],
+   title: "Patterns/Payout table", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -148,7 +151,7 @@ function ManualPayoutDrawer() {
 }
 
 export const PayoutTable_: Story = {
-  name: "Payout Table",
+  name: "Payout table",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -185,3 +188,5 @@ export const PayoutTable_: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(PayoutTable_);

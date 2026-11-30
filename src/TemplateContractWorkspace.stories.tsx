@@ -2,22 +2,25 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { ReviewDetailsForm } from "@/components/flows/contract-flow";
 import { wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Contract Workspace: "Review [name]'s Details", the first step of drafting a
+ * Screens/Templates — Contract Workspace: "Review [name]'s Details", the first step of drafting a
  * contract (F1 v6.1, F1v6_ContractCreationScreen as rendered on /flows/contract-creation).
  */
-const meta: Meta = { title: "Patterns/Contract Workspace", parameters: { layout: "padded" }, globals: { theme: "interim" } };
+const meta: Meta = {
+  decorators: [withResponsive("Contract workspace", { phone: "Sections stack full width; fields one per row; Review agreement full width.", tablet: "Sections full width; inputs h-10, text-sm.", desktop: "From 1024 the form sits beside the candidate card.", how: ["flex-col", "sm:h-10 · sm:text-sm · sm:p-6", "lg:flex-row"] })],
+   title: "Screens/Templates/Contract workspace", parameters: { layout: "padded" }, globals: { theme: "interim" } };
 export default meta;
 type Story = StoryObj;
 
 export const ContractWorkspace: Story = {
-  name: "Contract Workspace",
+  name: "Contract workspace",
   render: () => (
     <div style={{ ...wrap, maxWidth: 1040 }}>
-      <PageHeader category="Pattern" status="Stable" title="Contract Workspace — review details"
+      <PageHeader category="Template" status="Stable" title="Contract Workspace — review details"
         lead={<>What Fronted knows about the candidate, to confirm before the contract is generated: <b>Personal Information</b> (open) and <b>Working Engagement</b> (role, country, type, start date, monthly fee with an EUR / USD toggle, work location), then <b>Review Agreement</b>. Composed from Input, Label, Badge, Checkbox, Select, Collapsible and Button.</>}
         meta="Verbatim from F1v6_ContractCreationScreen (fronted-admin-v6-1-clone)" />
       <h3 style={eyebrow}>Personal Information open</h3>
@@ -28,3 +31,5 @@ export const ContractWorkspace: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(ContractWorkspace);

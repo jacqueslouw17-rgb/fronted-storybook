@@ -7,11 +7,11 @@ import "./typography.css";
 import { PageHeader } from "./_docTable";
 
 /**
- * Patterns — Tag Input (verbatim from shared/TagInput).
+ * Components — Tag Input (verbatim from shared/TagInput).
  * Chip-based tag entry (group expenses / add context). Primary-tinted chips with an
  * X remove, an inline input with "N characters left", and a suggestion dropdown.
  */
-const meta: Meta = { title: "Patterns/Tag Input", parameters: { layout: "padded" } };
+const meta: Meta = { title: "Components/Tag Input", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

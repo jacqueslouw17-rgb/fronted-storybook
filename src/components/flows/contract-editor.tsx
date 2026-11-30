@@ -122,8 +122,8 @@ export const ContractRichTextEditor: React.FC<ContractRichTextEditorProps> = ({
 
   return (
     <div className={cn("border border-border rounded-lg bg-background flex flex-col overflow-hidden", className)}>
-      {/* Toolbar - fixed at top, not scrollable */}
-      <div className="flex items-center gap-0.5 px-3 py-2 border-b border-border bg-muted/30 flex-shrink-0">
+      {/* Toolbar - fixed at top, not scrollable; wraps on a phone (30 Nov) */}
+      <div className="flex flex-wrap items-center gap-0.5 gap-y-1 px-3 py-2 border-b border-border bg-muted/30 flex-shrink-0">
         {/* Heading Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -250,26 +250,26 @@ export const ContractRichTextEditor: React.FC<ContractRichTextEditorProps> = ({
           margin-bottom: 1rem;
           font-size: 0.875rem;
           line-height: 1.625;
-          color: hsl(var(--foreground) / 0.8);
+          color: color-mix(in srgb, var(--ds-color-text) 80%, transparent);
         }
         .ProseMirror h1 {
           font-size: 1.125rem;
           font-weight: 500;
           margin-bottom: 1rem;
           text-align: center;
-          color: hsl(var(--foreground));
+          color: var(--ds-color-text);
         }
         .ProseMirror h2 {
           font-size: 0.875rem;
           font-weight: 500;
           margin-bottom: 0.5rem;
-          color: hsl(var(--foreground));
+          color: var(--ds-color-text);
         }
         .ProseMirror h3 {
           font-size: 0.875rem;
           font-weight: 500;
           margin-bottom: 0.5rem;
-          color: hsl(var(--foreground));
+          color: var(--ds-color-text);
         }
         .ProseMirror ul,
         .ProseMirror ol {
@@ -295,7 +295,7 @@ export const ContractRichTextEditor: React.FC<ContractRichTextEditorProps> = ({
         .ProseMirror .is-editor-empty:first-child::before {
           content: attr(data-placeholder);
           float: left;
-          color: hsl(var(--muted-foreground));
+          color: var(--ds-color-text-muted);
           pointer-events: none;
           height: 0;
         }

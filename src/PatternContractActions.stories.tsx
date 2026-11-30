@@ -1,8 +1,9 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { ResetContractDialog, UploadContractDialog } from "@/components/flows/contract-flow";
+import { ResetContractDialog, SentToast, UploadContractDialog } from "@/components/flows/contract-flow";
 import { ContractRichTextEditor } from "@/components/flows/contract-editor";
 import { wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -10,7 +11,9 @@ import "./typography.css";
  * Patterns — Contract Actions: what the admin can do to a drafted contract — edit it, reset it
  * to the template, or replace it with an upload (F1 v6.1, F1v6_ContractDraftWorkspace).
  */
-const meta: Meta = { title: "Patterns/Contract Actions", parameters: { layout: "padded" }, globals: { theme: "interim" } };
+const meta: Meta = {
+  decorators: [withResponsive("Contract editor", { phone: "The editor toolbar wraps to a second line; every button stays reachable.", tablet: "The upload dialog is 460px wide, buttons side by side; the toast bottom right.", desktop: "The same, the editor at the contract's width.", how: ["toolbar flex (no wrap) · dialog w-full", "sm:max-w-[460px]", "toast bottom-right"] })],
+   title: "Patterns/Contract actions", parameters: { layout: "padded" }, globals: { theme: "interim" } };
 export default meta;
 type Story = StoryObj;
 
@@ -58,3 +61,21 @@ export const UploadDialog: Story = {
     </div>
   ),
 };
+
+export const SentToastPage: Story = {
+  name: "Sent toast",
+  render: () => (
+    <div style={{ ...wrap, maxWidth: 1040, minHeight: 320 }}>
+      <PageHeader category="Pattern" status="Stable" title="Sent for signature"
+        lead={<>The toast after Send for Signature: bottom-right on desktop, top on a phone.</>}
+        meta="Toast · title text-sm font-semibold · description text-sm opacity-90" />
+      <h3 style={eyebrow}>Toast</h3>
+      {/* The toast is fixed to the viewport; a transformed frame keeps it in place here. */}
+      <div style={{ position: "relative", height: 150, transform: "translateZ(0)", overflow: "hidden", border: "1px solid var(--ds-color-border)", borderRadius: 12 }}>
+        <SentToast />
+      </div>
+    </div>
+  ),
+};
+
+export const Phone: Story = phoneOf(ContractEditor);

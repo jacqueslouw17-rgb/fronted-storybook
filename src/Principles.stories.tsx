@@ -9,7 +9,7 @@ import "./typography.css";
  * plus its grounding (the law / heuristic) and its competitor edge.
  * Tier A (1–4) = how a screen behaves · Tier B (5–12) = what an EOR product must be.
  */
-const meta: Meta = { title: "Design Strategy/Principles", parameters: { layout: "padded" } };
+const meta: Meta = { title: "Design Strategy/Principles", parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj;
 

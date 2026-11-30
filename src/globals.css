@@ -5,23 +5,19 @@
 /* Custom elevation utilities — defined plainly (not via Tailwind's boxShadow theme
    key) so the computed box-shadow has no ring-composition prefix and matches the
    live flows byte-for-byte. */
-.shadow-subtle { box-shadow: var(--shadow-subtle); }
-.shadow-card { box-shadow: var(--shadow-card); }
-.shadow-elevated { box-shadow: var(--shadow-elevated); }
-.shadow-overlay { box-shadow: var(--shadow-overlay); }
+.shadow-subtle { box-shadow: var(--ds-shadow-subtle); }
+.shadow-card { box-shadow: var(--ds-shadow-card); }
+.shadow-elevated { box-shadow: var(--ds-shadow-elevated); }
+.shadow-overlay { box-shadow: var(--ds-shadow-overlay); }
 
 /* Skeleton shimmer — verbatim from the app's index.css. ui/skeleton renders
    `skeleton-shimmer`, which reads these two tokens (same in both themes). */
-:root {
-  --skeleton: 0 0% 92%;
-  --skeleton-shimmer: 0 0% 95%;
-}
 @keyframes skeleton-shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 .skeleton-shimmer {
-  background: linear-gradient(90deg, hsl(var(--skeleton)) 0%, hsl(var(--skeleton-shimmer)) 50%, hsl(var(--skeleton)) 100%);
+  background: linear-gradient(90deg, var(--ds-color-skeleton) 0%, var(--ds-color-skeleton-shimmer) 50%, var(--ds-color-skeleton) 100%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
 }
@@ -146,96 +142,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* ----------------------------------------------------------------
-     shadcn/ui theme vars — HSL TRIPLETS (space-separated) so Tailwind
-     opacity utilities (bg-foreground/8, bg-primary/10, text-foreground/70)
-     resolve to hsl(var(--x) / <alpha>). This is what makes the demo's
-     tinted Badge / Select / Button render correctly.
-       :root                  = Fronted brand (the destination)
-       [data-theme="interim"] = the interim launch look (demo-exact values)
-     Components consume these; flipping data-theme re-skins everything.
-     ---------------------------------------------------------------- */
-  :root, [data-theme="fronted"] {
-    --background: 240 20% 98%;
-    --foreground: 0 0% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 12%;
-
-    --primary: 46 96% 82%;            /* yellow pill — FILL / OUTLINE only */
-    --primary-foreground: 0 0% 0%;    /* black ink on gold */
-    /* Yellow fails as a text colour on light (1.x:1). Emphasis / link / active
-       TEXT + icons use this dark-grey ink instead; yellow stays for fills, tints
-       and borders. In interim this equals --primary (blue) so text is unchanged. */
-    --primary-emphasis: 0 0% 20%;     /* dark grey ink for text/icons */
-    --secondary: 0 0% 97%;
-    --secondary-foreground: 0 0% 12%;
-    --muted: 0 0% 97%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 183 53% 28%;            /* brand teal */
-    --accent-foreground: 0 0% 98%;
-    --destructive: 2 56% 49%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 89%;
-    --input: 0 0% 89%;
-    --ring: 183 53% 28%;              /* teal focus ring */
-    --radius: 8px;
-
-    --gradient-primary: linear-gradient(135deg, hsl(46 96% 82%) 0%, hsl(45 94% 74%) 100%);
-  }
-
-  [data-theme="interim"] {
-    --background: 0 0% 99%;
-    --foreground: 0 0% 9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-
-    --primary: 221 83% 53%;           /* rich blue */
-    --primary-foreground: 0 0% 98%;
-    --primary-emphasis: 221 83% 53%;  /* interim: emphasis text = blue (unchanged) */
-    --secondary: 262 83% 58%;         /* purple */
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 97%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 142 76% 36%;            /* emerald */
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 0% 9%;                  /* dark ring — demo uses foreground */
-    --radius: 8px;
-
-    --gradient-primary: linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(262 83% 58%) 100%);
-  }
-
-  /* Soft Accent System (Stripe-inspired) — the fill/outline/text triples the
-     flows use for status & role badges. Same across themes. */
-  :root {
-    --accent-green-outline: 166 100% 26%;  --accent-green-fill: 152 76% 91%;  --accent-green-text: 164 100% 19%;
-    --accent-yellow-outline: 32 95% 37%;   --accent-yellow-fill: 54 92% 88%;  --accent-yellow-text: 32 95% 31%;
-    /* amber — the flows reference accent-amber (verification/warning) but the app never
-       defines it; completing the Soft Accent set here (Tailwind amber 100/600/800). */
-    --accent-amber-outline: 32 95% 44%;    --accent-amber-fill: 48 96% 89%;   --accent-amber-text: 26 90% 37%;
-    --accent-blue-outline: 221 83% 40%;    --accent-blue-fill: 214 95% 93%;   --accent-blue-text: 221 83% 32%;
-    --accent-purple-outline: 262 83% 41%;  --accent-purple-fill: 262 90% 96%; --accent-purple-text: 262 73% 35%;
-
-    /* Semantic success/warning — success is in the app (142 71% 45%); warning is
-       referenced (bg-warning/8) but undefined there, so completed here (amber-500). */
-    --success: 142 71% 45%;   --success-foreground: 0 0% 98%;
-    --warning: 38 92% 50%;    --warning-foreground: 0 0% 98%;
-
-    /* Elevation — Stripe-inspired shadow scale (used by cards / popovers / sheets) */
-    --shadow-subtle: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
-    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.1), 0 1px 2px 0 hsl(0 0% 0% / 0.06);
-    --shadow-elevated: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.06);
-    --shadow-overlay: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -2px hsl(0 0% 0% / 0.05);
-  }
+  /* The colour roles (primary, border, card, muted-foreground…) live in tokens.css as --ds-color-*, per brand;
+     tailwind.config.js reads them there (30 Nov: one source, no HSL copies here). */
 }
 /* badge raw colors: blue-100 amber-100 emerald-100 accent-green-text/15 */
 /* patterns: border-dashed bg-gradient-to-br via-secondary accent tag chip */
@@ -247,4 +155,4 @@
 
 /* Upload: outlined card (23 Nov): the icon circle above "Drop your invoice here" reads clearly in the Fronted theme —
    a soft yellow wash with a yellow-400 edge (primary/10 was invisible). Same as the prototype's fronted-brand.css. */
-:root:not([data-theme="interim"]) [data-upload-icon] { background: hsl(var(--primary) / 0.6); box-shadow: inset 0 0 0 1px hsl(45 94% 74%); }
+:root:not([data-theme="interim"]) [data-upload-icon] { background: color-mix(in srgb, var(--ds-color-primary) 60%, transparent); box-shadow: inset 0 0 0 1px var(--p-yellow-400); }

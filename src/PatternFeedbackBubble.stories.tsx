@@ -6,9 +6,9 @@ import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Feedback Bubble (verbatim from components/FeedbackBubble.tsx).
+ * Components — Feedback Bubble (verbatim from components/FeedbackBubble.tsx).
  */
-const meta: Meta = { title: "Patterns/Feedback Bubble", parameters: { layout: "padded" } };
+const meta: Meta = { title: "Components/Feedback Bubble", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

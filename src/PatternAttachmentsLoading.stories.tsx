@@ -6,13 +6,16 @@ import { Paperclip, ExternalLink, FileText, Image as ImageIcon } from "lucide-re
 import "./tokens.css";
 import "./typography.css";
 import { PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 
 /**
  * Patterns — Attachments & Loading (verbatim from shared/AttachmentsList and
  * shared/PayrollLoadingState). The attachment list/chip and the payroll table
  * skeleton used while data loads.
  */
-const meta: Meta = { title: "Patterns/Attachments & Loading", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Attachments and loading", { phone: "Attachment rows fill the width, the file name truncates, the action stays visible; skeletons keep the shape of what loads.", tablet: "The same rows, with the search 176px beside the count.", desktop: "The same; the drawer around them is 360px to 520px.", how: ["min-w-0 truncate", "sm:flex-row · sm:w-44", "max-w-[520px]"] })],
+   title: "Patterns/Attachments & loading", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -34,7 +37,7 @@ function AttRow({ name, meta: m, icon: Icon }: { name: string; meta: string; ico
 }
 
 export const AttachmentsLoading: Story = {
-  name: "Attachments & Loading",
+  name: "Attachments and loading",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -80,3 +83,5 @@ export const AttachmentsLoading: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(AttachmentsLoading);

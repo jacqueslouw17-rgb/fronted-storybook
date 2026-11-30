@@ -97,7 +97,7 @@ const preview: Preview = {
   parameters: {
     layout: "fullscreen",
     options: {
-      storySort: { order: ["Introduction", "Brand", "Product Flows", "Design Strategy", ["Overview", "Principles"], "Foundations", "Inventory", "Components", "Patterns", "Governance"] },
+      storySort: { order: ["Introduction", "Brand", "Design Strategy", ["Overview", "Principles"], "Foundations", ["Colors", "Typography", "Spacing & Radii", "Elevation", "Motion & sizes", "Icons", "Responsive & adaptive", "Themes"], "Inventory", "Components", "Patterns", "Screens", ["Templates", "*"], "Flows", ["Overview", "*"], "Governance"] },
     },
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
     viewport: {

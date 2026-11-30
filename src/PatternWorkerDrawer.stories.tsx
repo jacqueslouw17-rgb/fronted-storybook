@@ -6,12 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { CodeNotes, Gallery } from "./_show";
+import { phoneOf, Versions, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Worker Drawer (verbatim from the LIVE F1 Fronted admin, fronted-admin-v6-1-clone).
+ * Patterns — Worker drawer. Latest (30 Nov) from fronted-admin-v6-3-clone (PFM); under Versions the v6.1 drawer
+ * (verbatim from the LIVE F1 Fronted admin, fronted-admin-v6-1-clone).
  * The single right-side worker drawer used across the whole hiring pipeline. It is ONE pattern
  * with a read-only and an edit mode. Its section cards — Personal Information, Working Engagement,
  * Payment Information, Emergency Contact, Documents — carry the standardised field set (structured
@@ -20,7 +23,13 @@ import "./typography.css";
  * Contact / Documents read “Collected during Onboarding” until onboarding completes. Markup and
  * fields captured verbatim from the live DOM.
  */
-const meta: Meta = { title: "Patterns/Worker Drawer", parameters: { layout: "padded" } };
+const meta: Meta = { title: "Patterns/Worker drawer", parameters: { layout: "padded" },
+  decorators: [withResponsive("Worker drawer", {
+    phone: "The drawer is full screen (w-full); rows keep label left, value right, long values wrap under; Save and Cancel full width.",
+    tablet: "From 640 the drawer is 520px from the right, over the list.",
+    desktop: "The same 520px drawer; the list stays visible behind its overlay.",
+    how: ["Sheet w-full", "sm:w-[520px] sm:max-w-[520px]", "Sheet side right"],
+  })] };
 export default meta;
 type Story = StoryObj;
 
@@ -198,17 +207,60 @@ function WorkerDrawer({ variant, edit = false }: { variant: "employee-full" | "c
   );
 }
 
+
+/* ── Latest (30 Nov): fronted-admin-v6-3-clone F1v6_DoneWorkerDetailDrawer as Fronted sees a PFM contractor ── */
+const LATEST = {
+  name: "Maria Santos", flag: "🇳🇴", subtitle: "Contractor (COR) · Senior Product Designer",
+  personal: [
+    ["First name", "Maria"], ["Last name", "Santos"], ["Date of birth", "3 Mar 1990"], ["Nationality", "Norwegian"],
+    ["Personal email", "maria.santos@example.com"], ["Mobile number", "+47 912 34 567"],
+    ["Address line 1", "Storgata 12"], ["Locality", "Oslo"], ["Region", "Oslo"], ["Postal code", "0155"], ["Country", "Norway"],
+    ["Document type", "Passport"], ["Document number", "•••• 4821"],
+  ] as FieldRow[],
+  engagement: [
+    ["Worker type", "Contractor (COR)"], ["Role", "Senior Product Designer"], ["Country", "🇳🇴 Norway"], ["Start date", "1 Feb 2027"],
+    ["Contract signed", "20 Jan 2027"], ["Work location", "Norway"], ["Monthly fee", "EUR 4,200/mo"], ["Pay cycle", "Monthly · paid on the last day"],
+  ] as FieldRow[],
+  business: [["Invoices as", "Santos Design AS"], ["Type of service", "Product design"], ["VAT number", "NO 912 345 678 MVA"]] as FieldRow[],
+  payment: [["Account holder name", "Maria Santos"], ["Bank name", "DNB"], ["Account number", "••••7890"], ["SWIFT code", "DNBANOKK"], ["Account currency", "EUR"]] as FieldRow[],
+};
+
+function LatestDrawer({ pre = false }: { pre?: boolean }) {
+  return (
+    <div className="w-[520px] max-w-full rounded-lg border border-border bg-background overflow-hidden shadow-overlay flex flex-col">
+      <div className="px-5 pt-4 pb-3 border-b border-border/30 shrink-0">
+        <div className="flex items-center gap-2">
+          <span className="text-base font-semibold text-foreground leading-tight truncate">{LATEST.name}</span>
+          <span className="text-base shrink-0">{LATEST.flag}</span>
+          {!pre && <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border shrink-0 bg-accent-green-fill/10 text-accent-green-text border-accent-green-outline/20">Active</span>}
+        </div>
+        <p className="text-xs text-muted-foreground/60 mt-0.5">{LATEST.subtitle}</p>
+      </div>
+      <div className="px-6 pb-6 pt-3 space-y-3">
+        <SectionCard title="Personal information" open={!pre}>{rows(LATEST.personal, false)}</SectionCard>
+        <SectionCard title="Working engagement" open>{rows(pre ? LATEST.engagement.filter(([l]) => l !== "Contract signed") : LATEST.engagement, false)}</SectionCard>
+        <SectionCard title="Business and invoicing">{rows(LATEST.business, false)}</SectionCard>
+        {pre ? <LockedSectionRow title="Payment information" /> : <SectionCard title="Payment information">{rows(LATEST.payment, false)}</SectionCard>}
+        {pre ? <LockedSectionRow title="Documents" /> : <SectionCard title="Documents"><div /></SectionCard>}
+      </div>
+    </div>
+  );
+}
+
 export const WorkerDrawerPattern: Story = {
-  name: "Worker Drawer",
+  name: "Worker drawer",
   render: () => (
     <div style={wrap}>
-      <PageHeader
-        category="Pattern"
-        status="Stable"
-        title="Worker Drawer"
-        lead={<>The one worker drawer used across the whole hiring pipeline, with a <strong>read-only</strong> and an <strong>edit</strong> mode. Section cards — Personal Information, Working Engagement, Payment Information, Emergency Contact, Documents — carry the standardised field set: structured name (First / Middle / Last), structured address, and structured ID. Payment Information, Emergency Contact and Documents read “Collected during Onboarding” until onboarding completes; at Payroll ready every section is populated. Markup and fields captured verbatim from the live fronted-admin-v6-1 drawer.</>}
-        meta="Verbatim from live F1 · Worker drawer (fronted-admin-v6-1-clone)"
-      />
+      <PageHeader category="Pattern" status="Stable" title="Worker drawer"
+        lead={<>The one worker drawer, opened from any worker row. Latest: the name, flag and status, “Contractor (COR) · role” as Fronted sees it, then sentence-case sections that open on a click: Personal information, Working engagement (with Contract signed and Pay cycle for a contractor), Business and invoicing (contractors), Payment information and Documents, which stay locked rows until onboarding collects them.</>}
+        meta="Latest from fronted-admin-v6-3-clone F1v6_DoneWorkerDetailDrawer (PFM, frontedSeesOn) · SectionAccordion · DetailRow"
+        hero={<LatestDrawer />} />
+
+      <h3 style={eyebrow}>States</h3>
+      <Gallery items={[{ caption: "Payroll ready", node: <LatestDrawer /> }, { caption: "Before onboarding", node: <LatestDrawer pre /> }]} />
+      <CodeNotes items={[["Latest", <>Sheet w-full sm:w-[520px] · header px-5 pt-4 pb-3 border-b (no “Worker details” label) · subtitle text-xs · sections space-y-3, closed by default except the one in use · labels in sentence case · Locality replaces City.</>]]} />
+
+      <Versions sub="v6.1 (fronted-admin-v6-1-clone): Title Case sections, a “Worker details” label, City, no Business and invoicing, no Pay cycle. Older captured screens still show it.">
 
       <h3 style={eyebrow}>Read-only — all sections unlocked (Payroll ready · employee)</h3>
       <p style={{ ...note, marginBottom: 14 }}>Sheet w-[520px] · header px-5 pt-4 pb-3 border-b (name + flag + Active badge + “Employee · Role”) · “Worker details” label · sections space-y-3. Structured name, structured address (Municipality + Municipality code shown where the country provides them — e.g. PH), structured ID, plus Payment Information + Emergency Contact + Documents (name · filename · View).</p>
@@ -256,6 +308,9 @@ export const WorkerDrawerPattern: Story = {
         ["Document row", "name + filename + View (no status badge)", "rounded-lg border-border/40 bg-card/30 · View text-[11px]"],
         ["Edit footer", "Cancel + Save changes", "flex gap-2 · Save bg-gradient-primary hover:opacity-90"],
       ]} />
+      </Versions>
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(WorkerDrawerPattern);

@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { WorkerPipeline as Pipeline, WorkerCard, PipelineColumn, ACME_WORKERS, PIPELINE_COLUMNS, STATUS_CONFIG, StageActions } from "@/components/flows/worker-pipeline";
 import { wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -12,12 +13,14 @@ import "./typography.css";
  * a two-button footer whose pair depends on the stage. Components live in
  * components/flows/worker-pipeline, lifted from F1v6_PipelineView.
  */
-const meta: Meta = { title: "Patterns/Worker Pipeline", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Worker pipeline", { phone: "The stages scroll sideways, one 304px column at a time; each column scrolls on its own.", tablet: "Two stages in view, scrolling sideways.", desktop: "From 1024 the pipeline fills the screen height; four stages in view, each column scrolls inside.", how: ["overflow-x-auto · w-[304px]", "sm:overflow-y-auto sm:max-h-[calc(100vh-260px)]", "lg:h-full lg:min-h-0"] })],
+   title: "Patterns/Worker pipeline", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
 export const WorkerPipeline: Story = {
-  name: "Worker Pipeline",
+  name: "Worker pipeline",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -53,3 +56,5 @@ export const WorkerPipeline: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(WorkerPipeline);

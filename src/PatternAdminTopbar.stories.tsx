@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { AdminTopbar as Topbar } from "@/components/flows/admin-topbar";
 import { wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -9,14 +10,16 @@ import "./typography.css";
  * Patterns — Admin Topbar (verbatim from components/dashboard/Topbar.tsx, F1 v6.1 props).
  * Back arrow, wordmark, company switcher trigger and the muted-initials profile menu.
  */
-const meta: Meta = { title: "Patterns/Admin Topbar", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Admin topbar", { phone: "h-14, px-3; the back button 32px; the company switcher 140px with its name truncated; the avatar menu on the right.", tablet: "From 640: h-16, px-6, the switcher 280px, back button 40px.", desktop: "The same bar, pinned to the top (fixed) across the page.", how: ["h-14 · w-[140px] · h-8 w-8", "sm:h-16 · sm:w-[280px] · sm:h-10 sm:w-10", "fixed left-0 right-0"] })],
+   title: "Patterns/Admin topbar", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
 const frame: React.CSSProperties = { border: "1px solid var(--ds-color-border)", borderRadius: 16, overflow: "hidden" };
 
 export const AdminTopbar: Story = {
-  name: "Admin Topbar",
+  name: "Admin topbar",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -37,3 +40,5 @@ export const AdminTopbar: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(AdminTopbar);

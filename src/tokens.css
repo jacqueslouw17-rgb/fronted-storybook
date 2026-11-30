@@ -4,9 +4,18 @@
    Tier 2  SEMANTIC   (--ds-*) : role aliases — components use THESE
    Source: fronted.com (Webflow). Brand anchors kept at their exact
    website hex; ramps extended around them for product depth.
+   One source for both repos (30 Nov): Storybook and the prototype (a synced copy, src/foundation/tokens.css) read every
+   colour, space, type, radius, shadow, motion, size, border, opacity, layer and breakpoint from here, through their
+   Tailwind configs. Same token names in both brands; to merge the brands later, edit the values in one block.
    ============================================================ */
+/* Where the brands differ (Fronted = :root, First Launch = the interim block):
+     colours        all --ds-color-* and tones (yellow, teal, greys vs blue, purple)
+     radius roles   button pill vs 8px, input 10 vs 8, card 14 vs 12, sheet 20 vs 16 (chip: pill in both)
+     headings       --ds-heading-font Clash Display vs Inter, --ds-heading-tracking 0 vs -0.02em (weight 600 in both)
+   Everything else (space, type scale, scale radii, shadows, motion, sizes, borders, opacity, layers, breakpoints) is
+   the same in both brands today. */
 
-:root {
+:root, [data-theme="fronted"] {
   /* ===================== 1 · PRIMITIVES ===================== */
 
   --p-white: #FFFFFF;
@@ -72,6 +81,8 @@
   --p-rose-600: #C23B37;     /* danger solid / text */
   --p-rose-700: #9B2D2A;
   --p-rose-800: #7A2422;
+  --p-signal-green: #22C55E;   /* success solid, as the flows show it */
+  --p-signal-amber: #F59E0B;   /* warning solid */
   --p-rose-900: #5A1B19;
 
   /* —— Typography ——
@@ -117,6 +128,10 @@
   --p-space-20:  80px;
   --p-space-24:  96px;   /* section rhythm */
   --p-space-32:  128px;  /* page band */
+  /* the rest of the prototype's grid (its Tailwind spacing: 2px steps up to 14px, then 4px) */
+  --p-space-1-5: 6px;  --p-space-2-5: 10px; --p-space-3-5: 14px; --p-space-18: 72px;  --p-space-28: 112px;
+  --p-space-36: 144px; --p-space-40: 160px; --p-space-44: 176px; --p-space-48: 192px; --p-space-52: 208px;
+  --p-space-56: 224px; --p-space-60: 240px; --p-space-64: 256px; --p-space-72: 288px; --p-space-80: 320px; --p-space-96: 384px;
 
   /* —— Radii — none → pill (ascending) —— */
   --p-radius-none: 0;
@@ -136,21 +151,21 @@
                                  inputs, placeholders, buttons, captions, even
                                  component headers. Better legibility at UI sizes.
      Weights: 400 body · 500 labels & buttons · 600 headings & emphasis. */
-  --ds-font-heading: var(--p-font-display);
+  --ds-font-heading: var(--ds-heading-font);   /* one heading font token (30 Nov): the brand's --ds-heading-font */
   --ds-font-body:    var(--p-font-sans);
   --ds-font-ui:      var(--p-font-sans);   /* alias = body; use for component chrome */
   --ds-font-mono:    var(--p-font-mono);
 
   /* text — NEUTRAL only (no hue). Shades chosen for WCAG on white. */
-  --ds-color-text:          var(--p-neutral-900);   /* primary body — #1E1E1E · 16.1:1 (AAA) */
+  --ds-color-text:          hsl(0 0% 12%);   /* primary body — #1E1E1E · 16.1:1 (AAA) */
   --ds-color-text-muted:    var(--p-neutral-600);   /* secondary / subtext — #6B7280 · 4.83:1 (AA) */
   --ds-color-text-disabled: var(--p-neutral-400);   /* disabled only — #CACBCF · exempt from contrast */
   --ds-color-text-inverse:  var(--p-white);         /* on dark surfaces */
   --ds-color-heading:       var(--p-neutral-900);   /* same ink as body */
-  --ds-color-text-strong:   var(--p-neutral-900);   /* alias = text */
+  --ds-color-text-strong:   var(--ds-color-text);   /* alias = text */
 
   /* surface — neutral (white / light grey) */
-  --ds-color-bg:            var(--p-neutral-50);    /* page */
+  --ds-color-bg:            hsl(240 11% 98%);    /* page */
   --ds-color-surface:       var(--p-white);         /* card / panel */
   --ds-color-surface-sunken:var(--p-neutral-100);   /* wells, hovers */
   --ds-color-surface-muted: var(--p-neutral-100);   /* alias */
@@ -161,18 +176,18 @@
   --ds-color-surface-accent-hover: var(--p-yellow-100);   /* hover */
 
   /* border */
-  --ds-color-border:        var(--p-neutral-300);
+  --ds-color-border:        hsl(0 0% 89%);
   --ds-color-border-strong: var(--p-neutral-400);
 
   /* focus + overlay */
-  --ds-color-focus-ring: var(--p-teal-500);
+  --ds-color-focus-ring: hsl(183 53% 28%);
   --ds-color-backdrop:   rgba(15,16,17,.55);   /* neutral scrim */
 
   /* action — primary (yellow pill) with states.
      --ds-action-primary-bg is the button SURFACE (can be a gradient per theme);
      --ds-color-primary is a SOLID primary for background-color / accents. */
-  --ds-color-primary:            var(--p-yellow-300);
-  --ds-color-primary-fg:         var(--p-black);
+  --ds-color-primary:            hsl(48 98% 82%);
+  --ds-color-primary-fg:         hsl(0 0% 12%);
   --ds-action-primary-bg:        var(--p-yellow-300);
   --ds-action-primary-bg-hover:  var(--p-yellow-400);
   --ds-action-primary-bg-active: var(--p-yellow-500);
@@ -219,24 +234,104 @@
   --ds-shadow-lg: var(--p-shadow-lg);
   --ds-ease: var(--p-ease); --ds-dur-in: var(--p-dur-in); --ds-dur-out: var(--p-dur-out);
 
-  /* —— legacy aliases (keep existing components working) —— */
+  /* —— colour roles Tailwind reads (30 Nov): one source per brand. bg-primary, text-muted-foreground, border-border,
+     bg-card … all resolve to these, so a brand changes only here. —— */
+  --ds-color-emphasis:     var(--p-neutral-800);   /* links, active text and icons (yellow fails as text) */
+  --ds-color-secondary:    hsl(183 53% 28%);
+  --ds-color-secondary-fg: hsl(0 0% 100%);
+  --ds-color-accent:       hsl(142 76% 36%);      /* green, as the prototype (30 Nov) */
+  --ds-color-accent-fg:    hsl(0 0% 98%);
+  --ds-color-danger:       hsl(2 56% 49%);      /* destructive actions, error text */
+  --ds-color-danger-fg:    hsl(0 0% 98%);
+  --ds-color-success:      hsl(142 71% 45%);
+  --ds-color-success-fg:   hsl(0 0% 98%);
+  --ds-color-warning:      var(--p-signal-amber);
+  --ds-color-warning-fg:   var(--p-white);
+  --ds-color-input:        hsl(0 0% 89%);  /* field outlines */
+  --ds-color-skeleton:         hsl(0 0% 92%);
+  --ds-color-skeleton-shimmer: hsl(0 0% 95%);
+  --ds-gradient-primary: linear-gradient(135deg, var(--p-yellow-300) 0%, var(--p-yellow-400) 100%);
+
+  /* tones: fill / outline / text triples for status and role tags (same in both brands) */
+  --ds-tone-green-fill:  hsl(152 76% 91%);  --ds-tone-green-outline:  hsl(166 100% 26%); --ds-tone-green-text:  hsl(164 100% 19%);
+  --ds-tone-yellow-fill: hsl(54 92% 88%);   --ds-tone-yellow-outline: hsl(32 95% 37%);   --ds-tone-yellow-text: hsl(32 95% 31%);
+  --ds-tone-amber-fill:  hsl(48 96% 89%);   --ds-tone-amber-outline:  hsl(32 95% 44%);   --ds-tone-amber-text:  hsl(26 90% 37%);
+  --ds-tone-blue-fill:   hsl(180 27% 94%);  --ds-tone-blue-outline:   hsl(183 53% 28%);  --ds-tone-blue-text:   hsl(183 69% 15%);
+  --ds-tone-purple-fill: hsl(262 90% 96%);  --ds-tone-purple-outline: hsl(262 83% 41%);  --ds-tone-purple-text: hsl(262 73% 35%);
+
+  /* spacing: the 2pt grid both Tailwind configs read (p-4, gap-2.5, h-9 ...): --ds-space-<step>, "-" for "." */
+  --ds-space-0: var(--p-space-0); --ds-space-0-5: var(--p-space-0-5); --ds-space-1: var(--p-space-1); --ds-space-1-5: var(--p-space-1-5); --ds-space-2: var(--p-space-2); --ds-space-2-5: var(--p-space-2-5);
+  --ds-space-3: var(--p-space-3); --ds-space-3-5: var(--p-space-3-5); --ds-space-4: var(--p-space-4); --ds-space-5: var(--p-space-5); --ds-space-6: var(--p-space-6); --ds-space-7: var(--p-space-7);
+  --ds-space-8: var(--p-space-8); --ds-space-9: var(--p-space-9); --ds-space-10: var(--p-space-10); --ds-space-11: var(--p-space-11); --ds-space-12: var(--p-space-12); --ds-space-14: var(--p-space-14);
+  --ds-space-16: var(--p-space-16); --ds-space-18: var(--p-space-18); --ds-space-20: var(--p-space-20); --ds-space-24: var(--p-space-24); --ds-space-28: var(--p-space-28); --ds-space-32: var(--p-space-32);
+  --ds-space-36: var(--p-space-36); --ds-space-40: var(--p-space-40); --ds-space-44: var(--p-space-44); --ds-space-48: var(--p-space-48); --ds-space-52: var(--p-space-52); --ds-space-56: var(--p-space-56);
+  --ds-space-60: var(--p-space-60); --ds-space-64: var(--p-space-64); --ds-space-72: var(--p-space-72); --ds-space-80: var(--p-space-80); --ds-space-96: var(--p-space-96);
+
+  /* responsive: breakpoints (documented; media queries can't read variables) and what changes at each */
+  --ds-bp-sm: 640px; --ds-bp-md: 768px; --ds-bp-lg: 1024px; --ds-bp-xl: 1280px; --ds-bp-2xl: 1536px;   /* Tailwind screens: both configs parse these */
+  --ds-page-gutter: var(--p-space-4);      /* 16px on phones; 24px from sm, 32px from lg */
+  --ds-section-gap: var(--p-space-6);      /* 24px on phones; 32px from md */
+
+  /* elevation */
+  --ds-shadow-subtle:   0 1px 2px 0 hsl(0 0% 0% / 0.05);
+  --ds-shadow-card:     0 1px 3px 0 hsl(0 0% 0% / 0.1), 0 1px 2px 0 hsl(0 0% 0% / 0.06);
+  --ds-shadow-elevated: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.06);
+  --ds-shadow-overlay:  0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -2px hsl(0 0% 0% / 0.05);
+
+  /* type: the product scale both Tailwind configs read (text-xs ... text-4xl), each with its line height and tracking */
+  --ds-text-xs: 11px;  --ds-text-sm: 13px;  --ds-text-base: 15px; --ds-text-lg: 17px;
+  --ds-text-xl: 20px;  --ds-text-2xl: 24px; --ds-text-3xl: 30px;  --ds-text-4xl: 36px;
+  --ds-leading-tight: 1.25; --ds-leading-snug: 1.375; --ds-leading-normal: 1.5; --ds-leading-relaxed: 1.625;
+  --ds-leading-xs: var(--ds-leading-snug); --ds-leading-sm: var(--ds-leading-normal); --ds-leading-base: var(--ds-leading-normal); --ds-leading-lg: var(--ds-leading-normal);
+  --ds-leading-xl: var(--ds-leading-snug); --ds-leading-2xl: var(--ds-leading-tight); --ds-leading-3xl: var(--ds-leading-tight); --ds-leading-4xl: var(--ds-leading-tight);
+  --ds-tracking-tight: -0.02em; --ds-tracking-normal: 0; --ds-tracking-wide: 0.01em;
+  --ds-tracking-xs: var(--ds-tracking-normal); --ds-tracking-sm: var(--ds-tracking-normal); --ds-tracking-base: var(--ds-tracking-normal); --ds-tracking-lg: var(--ds-tracking-normal);
+  --ds-tracking-xl: var(--ds-tracking-tight); --ds-tracking-2xl: var(--ds-tracking-tight); --ds-tracking-3xl: var(--ds-tracking-tight); --ds-tracking-4xl: var(--ds-tracking-tight);
+  --ds-weight-regular: 400; --ds-weight-medium: 500; --ds-weight-semibold: 600; --ds-weight-bold: 700;
+  /* content headings (h1, h2, .ds-heading): per brand */
+  --ds-heading-font: var(--p-font-display); --ds-heading-weight: var(--ds-weight-semibold); --ds-heading-tracking: var(--ds-tracking-normal);
+
+  /* radius scale (rounded-sm ... rounded-2xl; the role radii above pick from it per brand) */
+  --ds-radius-scale-none: 0; --ds-radius-scale-sm: 4px; --ds-radius-scale-default: 6px; --ds-radius-scale-md: 8px;
+  --ds-radius-scale-lg: 12px; --ds-radius-scale-xl: 16px; --ds-radius-scale-2xl: 20px; --ds-radius-scale-full: 9999px;
+
+  /* motion: Tailwind's transitions (duration-150 / 200 / 300, ease-in-out / out / in) */
+  --ds-duration-fast: 150ms; --ds-duration-base: 200ms; --ds-duration-slow: 300ms;
+  --ds-ease-standard: cubic-bezier(0.4, 0, 0.2, 1); --ds-ease-out: cubic-bezier(0, 0, 0.2, 1); --ds-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* control sizes (h-control-sm/md/lg, h-row, size-icon-sm/md/lg): the prototype's button, input and row heights */
+  --ds-size-control-sm: 32px; --ds-size-control-md: 36px; --ds-size-control-lg: 40px; --ds-size-row: 44px;
+  --ds-size-icon-sm: 14px; --ds-size-icon-md: 16px; --ds-size-icon-lg: 20px;
+
+  /* borders, disabled, layers */
+  --ds-border-width: 1px; --ds-border-width-strong: 2px;
+  --ds-opacity-disabled: 0.5;
+  --ds-z-raised: 10; --ds-z-sticky: 20; --ds-z-dropdown: 50; --ds-z-overlay: 50; --ds-z-dialog: 50; --ds-z-toast: 100;
+
+  /* —— old names (deprecated 30 Nov): kept until nothing reads them; use the name on the right —— */
   --p-ink-900: var(--p-teal-900);
   --p-pink-200: var(--p-rose-200);
   --ds-color-text-strong: var(--p-neutral-900);
-  --ds-ink: var(--p-neutral-900);
-  --ds-muted: var(--p-neutral-600);
-  --ds-surface: var(--p-white);
-  --ds-surface-muted: var(--p-neutral-100);
-  --ds-border: var(--p-neutral-300);
-  --ds-page: var(--p-neutral-50);
+  --ds-ink: var(--ds-color-text);
+  --ds-muted: var(--ds-color-text-muted);
+  --ds-surface: var(--ds-color-surface);
+  --ds-surface-muted: var(--ds-color-surface-sunken);
+  --ds-border: var(--ds-color-border);
+  --ds-page: var(--ds-color-bg);
   --ds-backdrop: var(--ds-color-backdrop);
-  --ds-accent-pink: var(--p-rose-200);
+  --ds-accent-pink: var(--ds-accent-rose);
   --ds-radius: 10px;
   --ds-radius-sm: 6px;
-  --ds-radius-pill: var(--p-radius-pill);
+  --ds-radius-pill: var(--ds-radius-chip);
   --ds-sheet-w: 576px;
-  --ds-font-sans: var(--p-font-sans);
+  --ds-font-sans: var(--ds-font-body);
 }
+
+/* responsive: what grows with the screen (30 Nov) */
+@media (min-width: 640px)  { :root { --ds-page-gutter: var(--p-space-6); } }
+@media (min-width: 768px)  { :root { --ds-section-gap: var(--p-space-8); } }
+@media (min-width: 1024px) { :root { --ds-page-gutter: var(--p-space-8); } }
+@media (max-width: 639px)  { :root { --ds-card-pad: var(--p-space-5); } }
 
 /* ============================================================
    THEMES — same semantic roles, different brand values.
@@ -248,7 +343,12 @@
    flows. Interim is the DEFAULT we launch with; headings stay on the
    Fronted display font so we align typography as we go.
    ============================================================ */
-[data-theme="interim"] {
+[data-theme="interim"],
+/* the prototype (fronted-design-system) has no data-theme: its default brand is First Launch, data-brand="fronted" is Fronted */
+:root:where(:not([data-theme]):not([data-brand="fronted"])) {
+  /* content headings: First Launch keeps them in Inter, tighter (the prototype's h1 and h2) */
+  --ds-heading-font: var(--p-font-sans); --ds-heading-tracking: var(--ds-tracking-tight);
+  --ds-font-heading: var(--ds-heading-font);   /* First Launch headings in Inter, as the prototype (30 Nov) */
   /* typography — Inter for components, as live; content headings keep Fronted's Clash Display */
   --ds-font-body: var(--p-font-sans);
   --ds-font-ui:   var(--p-font-sans);
@@ -262,7 +362,7 @@
   --ds-color-border-strong:  #CACBCF;
   --ds-color-bg:             #FCFCFC;
   --ds-color-surface:        #FFFFFF;
-  --ds-color-surface-sunken: #F5F5F5;
+  --ds-color-surface-sunken: hsl(0 0% 97%);
   --ds-color-surface-muted:  #F5F5F5;
 
   /* brand accent surface (soft blue wash) */
@@ -275,7 +375,7 @@
 
   /* focus ring — the demo uses a DARK ring (foreground), not a brand colour */
   --ds-color-focus-ring: #171717;
-  --ds-color-primary:    #2563EB;
+  --ds-color-primary:    hsl(221 83% 53%);
   --ds-color-primary-fg: #FAFAFA;
 
   /* primary action — exact demo blue→purple gradient, 8px, near-white text */
@@ -303,4 +403,17 @@
   --ds-feedback-warning-solid: #B86405; --ds-feedback-warning-bg: #FDF7C4; --ds-feedback-warning-fg: #8A4B03; --ds-feedback-warning-border: #F5D98A;
   --ds-feedback-danger-solid:  #DC2626; --ds-feedback-danger-bg:  #FEE2E2; --ds-feedback-danger-fg:  #B91C1C; --ds-feedback-danger-border:  #FCA5A5;
   --ds-feedback-info-solid:    #2463EB; --ds-feedback-info-bg:    #EEF4FE; --ds-feedback-info-fg:    #1147BB; --ds-feedback-info-border:    #BFD4FB;
+  /* colour roles Tailwind reads */
+  --ds-color-emphasis:     #2563EB;
+  --ds-color-secondary:    hsl(262 83% 58%);
+  --ds-color-secondary-fg: #FAFAFA;
+  --ds-color-accent:       hsl(142 76% 36%);
+  --ds-color-accent-fg:    #FAFAFA;
+  --ds-color-danger:       hsl(0 72% 51%);
+  --ds-color-danger-fg:    #FAFAFA;
+  --ds-gradient-primary: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --ds-color-success: hsl(142 71% 45%);   /* 30 Nov: the prototype's value */
+  --ds-color-success-fg: hsl(0 0% 98%);   /* 30 Nov: the prototype's value */
+  --ds-color-skeleton: hsl(0 0% 92%);   /* 30 Nov: the prototype's value */
+  --ds-color-skeleton-shimmer: hsl(0 0% 95%);   /* 30 Nov: the prototype's value */
 }

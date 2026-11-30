@@ -52,6 +52,11 @@ export const STATUS_TONES: Record<string, StatusTone> = {
   "Late": "danger", "Returned": "danger", "Failed": "danger", "Rejected": "danger", "Not approved": "danger",
 };
 
+/** The colour names the screens' data uses (muted, amber, green, red, neutral, blue) → the tone, on a row or a list. One
+ *  map for every screen (30 Nov; was ten local copies). */
+export const PILL_OF: Record<string, StatusTone> = { muted: "neutral", amber: "warning", green: "success", red: "danger", neutral: "approved", blue: "info" };
+/** The same on a tinted state card (hero card, Next payment): a muted pill sits on the card's wash (surface) */
+export const PILL_OF_CARD: Record<string, StatusTone> = { ...PILL_OF, muted: "surface" };
 export const statusTone = (status: string): StatusTone => STATUS_TONES[status] || "neutral";
 
 export interface StatusPillProps {
@@ -70,7 +75,7 @@ export interface StatusPillProps {
 export function StatusPill({ children, tone, version, was, className, testId }: StatusPillProps) {
   const t = tone || (typeof children === "string" ? statusTone(children) : "neutral");
   const latest = useLatest(version);
-  return <span data-testid={testId} data-ds="patterns-status-pill--status-pill-page" data-tone={t} className={cn(BASE, latest ? STATUS_TONE[t] : was || CAPTURED_TONE[t], className)}>{children}</span>;
+  return <span data-testid={testId} data-ds="components-status-pill--status-pill-page" data-tone={t} className={cn(BASE, latest ? STATUS_TONE[t] : was || CAPTURED_TONE[t], className)}>{children}</span>;
 }
 
 /** The classes alone, for a pill drawn by something else (a Badge, a button) */
@@ -95,5 +100,5 @@ export function StatusText({ children, tone, className }: { children: React.Reac
   const word = typeof children === "string" ? children.replace(/ by .*$/, "").replace(/ · .*$/, "") : "";
   /* Ready reads green on a row, as the batches say it (the pill keeps it grey on a tinted card) */
   const t = tone || (word === "Ready" ? "success" : word ? statusTone(word) : "neutral");
-  return <span data-ds="patterns-status-pill--status-text" data-tone={t} className={cn("shrink-0 whitespace-nowrap text-xs", STATUS_TEXT[t], className)}>{children}</span>;
+  return <span data-ds="components-status-pill--row-status-text" data-tone={t} className={cn("shrink-0 whitespace-nowrap text-xs", STATUS_TEXT[t], className)}>{children}</span>;
 }

@@ -29,7 +29,7 @@ export interface InvoicePanelHeaderProps {
 export function InvoicePanelHeader({ name, flag, subtitle, totalLabel = "Total", labelCase = "sentence", total, note, decision, notice }: InvoicePanelHeaderProps) {
   return (
     <>
-      <SheetHeader data-ds="patterns-invoice-panel-header--invoice-panel-header-page" className="px-5 pt-4 pb-3 border-b border-border/30">
+      <SheetHeader data-ds="components-invoice-panel-header--invoice-panel-header-page" className="px-5 pt-4 pb-3 border-b border-border/30">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <SheetTitle className="text-base font-semibold text-foreground leading-tight truncate">{name}</SheetTitle>

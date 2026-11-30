@@ -5,19 +5,30 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { RowItem } from "@/components/patterns/row-item";
+import { UnderlineTabs } from "@/components/patterns/tabs";
+import { phoneOf, Versions, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Adjustments & Approvals (verbatim from the LIVE F4.1 / F4.2 dashboards).
+ * Patterns — Adjustments and approvals. Latest (30 Nov): the client's invoice approvals (shared/F63_InvoiceApprovals,
+ * &rowstatus=1) from Underline tabs, Row item and Reason notice. Then the employee and manager rows
+ * (verbatim from the LIVE F4.1 / F4.2 dashboards).
  * One shared list-row molecule used across the worker's Adjustments list, the manager's
  * Approvals table, and the contractor's Additions / Deductions. Each row is a neutral,
  * click-to-expand line: Type · detail with an optional attachment-count popover and a
  * More / Less toggle that reveals a definition-list detail panel (some types add an inner
  * items / coverage list). Captured verbatim from the live DOM.
  */
-const meta: Meta = { title: "Patterns/Adjustments & Approvals", parameters: { layout: "padded" } };
+const meta: Meta = { title: "Patterns/Adjustments & approvals", parameters: { layout: "padded" },
+  decorators: [withResponsive("Adjustments and approvals", {
+    phone: "Underline tabs scroll sideways in one line; each Row item stacks: name and detail, then amount and status; the detail panel opens under the row.",
+    tablet: "Rows on one line from 640: name · detail (truncated), amount, status, tag; the manager's bulk bar wraps above the list.",
+    desktop: "The same rows in the dashboard column; the invoice opens in the panel beside the invoice preview.",
+    how: ["overflow-x-auto · flex-wrap", "sm:flex-nowrap · sm:flex-row", "F63_INVOICE_SHEET_CLASS"],
+  })] };
 export default meta;
 type Story = StoryObj;
 
@@ -208,17 +219,58 @@ const contractorRows: Adj[] = [
   { type: "Deduction", detail: "Overbilled hours in December invoice · -EUR 240", attachments: ["credit_note.pdf"], fields: [["Direction", "Deduction"], ["Amount", "-EUR 240"], ["Description", "Overbilled hours in December invoice"], ["Submitted", "20 Feb 2026 at 16:40"]] },
 ];
 
+
+/* ── Latest (30 Nov): the client's invoice approvals, shared/F63_InvoiceApprovals with &rowstatus=1 (PFM) ── */
+type Inv = { id: string; worker: string; meta: string; amount: string; status: "For review" | "Ready" | "Returned"; by?: string; tag?: string; reason?: string; decided?: string };
+const INVOICES: Inv[] = [
+  { id: "i1", worker: "Maria Santos", meta: "January · LF-2027-001 · Sent 20 Jan · Pay date Jan 31", amount: "EUR 5,250.00", status: "For review" },
+  { id: "i2", worker: "Kenji Watanabe", meta: "January · KW-0142 · Sent 21 Jan · Pay date Jan 31", amount: "USD 3,900.00", status: "For review", decided: "1 of 2 lines decided" },
+  { id: "i3", worker: "Aditi Rao", meta: "LF-2027-001A · Sent 28 Jan", amount: "EUR 600.00", status: "For review", tag: "Ad hoc" },
+  { id: "i4", worker: "Lukas Berg", meta: "January · LB-17 · Sent 29 Jan", amount: "EUR 4,800.00", status: "For review", tag: "Late" },
+  { id: "i5", worker: "Emma Wilson", meta: "January · EW-2027-01 · Sent 19 Jan · Pay date Jan 31", amount: "EUR 6,100.00", status: "Ready", by: "Kari Nilsen" },
+  { id: "i6", worker: "Marcus Chen", meta: "January · MC-88 · Sent 22 Jan", amount: "SGD 9,200.00", status: "Returned", by: "Fronted", reason: "The bank details on the invoice don't match the ones on file." },
+];
+const TONE_OF = { "For review": "warning", Ready: "approved", Returned: "danger" } as const;
+const TAG_CLS: Record<string, string> = {
+  "Ad hoc": "shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300",
+  Late: "shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300",
+};
+
+function InvoiceApprovals({ initial = "For review" as Inv["status"] }) {
+  const [tab, setTab] = React.useState<Inv["status"]>(initial);
+  const shown = INVOICES.filter((i) => i.status === tab);
+  return (
+    <Card>
+      <UnderlineTabs label="Invoices by status" value={tab} onChange={(v) => setTab(v as Inv["status"])} className="mb-4"
+        items={(["For review", "Ready", "Returned"] as const).map((s) => ({ value: s, label: s, count: INVOICES.filter((i) => i.status === s).length }))} />
+      <div className="space-y-1.5">
+        {shown.map((i) => (
+          <RowItem key={i.id} title={i.worker} meta={i.meta} amount={i.amount} onOpen={() => {}}
+            status={{ label: i.by ? `${i.status === "Ready" ? "Approved" : "Returned"} by ${i.by}` : i.status, tone: TONE_OF[i.status] }}
+            extra={<>{i.tag && <span className={TAG_CLS[i.tag]}>{i.tag}</span>}{i.decided && <span className="whitespace-nowrap text-xs text-muted-foreground">{i.decided}</span>}</>}
+            reason={i.reason ? { who: i.by || "Returned", text: i.reason } : undefined} />
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 export const AdjustmentsApprovals: Story = {
-  name: "Adjustments & Approvals",
+  name: "Adjustments and approvals",
   render: () => (
     <div style={wrap}>
-      <PageHeader
-        category="Pattern"
-        status="Stable"
-        title="Adjustments & Approvals"
-        lead={<>The shared adjustment row used across the F4.1 / F4.2 dashboards. Every row is a neutral, click-to-expand line — <strong>Type · detail</strong> with an optional attachment-count popover and a <strong>More / Less</strong> toggle that reveals a definition-list detail panel. Some types add an inner list: Expense itemises its receipts, Per diem lists its trip coverage. The worker gets a withdraw action; the manager gets a leading checkbox + inline approve / reject; contractors use Addition / Deduction. Captured verbatim from the live prototypes.</>}
-        meta="Verbatim from live F4.1 / F4.2 · Adjustments & Approvals"
-      />
+      <PageHeader category="Pattern" status="Stable" title="Adjustments and approvals"
+        lead={<>The rows a decision is made on. Latest (PFM): the client's invoice approvals, filtered by status with Underline tabs, one Row item per invoice: who, the month and number, when it was sent and its pay date, the amount, then the status as coloured text (who decided it, once decided). An ad hoc or late invoice carries one soft tag; a returned one says who returned it and why in its Reason notice. A row opens the invoice. Below: the employee's adjustments and the manager's approvals, the same row with More / Less.</>}
+        meta="Latest: shared/F63_InvoiceApprovals (&rowstatus=1) · Components: Tabs (underline), Row item, Status text, Reason notice" />
+
+      <h3 style={eyebrow}>Invoice approvals (client, PFM) · For review</h3>
+      <div style={{ display: "flex", justifyContent: "center", padding: "8px 0" }}><div className="w-[720px] max-w-full"><InvoiceApprovals /></div></div>
+      <h3 style={eyebrow}>Ready and Returned</h3>
+      <div style={{ display: "flex", justifyContent: "center", padding: "8px 0", gap: 24, flexWrap: "wrap" }}>
+        <div className="w-[720px] max-w-full"><InvoiceApprovals initial="Ready" /></div>
+        <div className="w-[720px] max-w-full"><InvoiceApprovals initial="Returned" /></div>
+      </div>
+      <p style={{ ...note, marginTop: 4 }}>The prototype still draws this filter as the tinted segmented bar (TabsList bg-muted/30, active bg-primary/[0.08]); it moves to Underline tabs as a new version of those screens. Decided rows are white: no green or red row tint (&rowstatus=1).</p>
 
       {/* ── Employee adjustments — one of each type ── */}
       <h3 style={eyebrow}>Adjustments list (employee) — every type</h3>
@@ -297,6 +349,14 @@ export const AdjustmentsApprovals: Story = {
         ["Other", "“{reason} · PHP 1,800”", "Direction · Amount · Description · Submitted"],
         ["Contractor", "Addition / Deduction · description · amount", "Direction · Amount · Description · Submitted (deductions negative)"],
       ]} />
+      <Versions sub="Before &rowstatus=1 (23 Nov) a decided invoice row was tinted: green once approved, red once returned, with a DecisionLabel. Older captured screens still show it.">
+        <div className="w-[720px] max-w-full space-y-1.5">
+          <div className="flex w-full items-center gap-3 rounded-lg border border-accent-green/25 bg-accent-green/[0.04] px-3 py-2.5"><span className="flex-1 truncate text-xs font-semibold text-foreground">Emma Wilson</span><span className="text-sm font-medium tabular-nums">EUR 6,100.00</span><span className="text-xs text-accent-green-text">Approved · Kari Nilsen</span></div>
+          <div className="flex w-full items-center gap-3 rounded-lg border border-destructive/20 bg-destructive/[0.03] px-3 py-2.5"><span className="flex-1 truncate text-xs font-semibold text-foreground">Marcus Chen</span><span className="text-sm font-medium tabular-nums">SGD 9,200.00</span><span className="text-xs text-destructive">Returned · Fronted</span></div>
+        </div>
+      </Versions>
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(AdjustmentsApprovals);

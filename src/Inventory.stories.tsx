@@ -11,13 +11,13 @@ type Story = StoryObj;
 
 const page: React.CSSProperties = { fontFamily: "var(--ds-font-body)", color: "var(--ds-color-text)", padding: 40, maxWidth: 920, margin: "0 auto" };
 const h2: React.CSSProperties = { fontSize: 20, fontWeight: 700, margin: "34px 0 10px" };
-const th: React.CSSProperties = { textAlign: "left", padding: "9px 14px", fontSize: 11, textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ds-color-text-muted)", background: "var(--ds-color-surface-sunken)", borderBottom: "1px solid var(--ds-color-border)" };
-const td: React.CSSProperties = { padding: "9px 14px", borderBottom: "1px solid var(--ds-color-border)", fontSize: 13 };
+const th: React.CSSProperties = { textAlign: "left", padding: "10px 16px", fontFamily: "var(--ds-font-mono)", fontSize: 10.5, fontWeight: 600, textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ds-color-text-muted)", borderBottom: "1px solid var(--ds-color-border)" };
+const td: React.CSSProperties = { padding: "12px 16px", borderBottom: "1px solid var(--ds-color-border)", fontSize: 13 };
 const mono: React.CSSProperties = { fontFamily: "var(--ds-font-mono)", fontSize: 12, color: "var(--ds-color-text-muted)" };
-const Done = () => <span style={{ color: "var(--accent-green-text, #047857)", fontWeight: 700 }}>done</span>;
+const Done = () => <span style={{ color: "var(--ds-tone-green-text)", fontWeight: 700 }}>done</span>;
 
 const stat: React.CSSProperties = { flex: 1, minWidth: 130, border: "1px solid var(--ds-color-border)", borderRadius: 14, padding: "16px 18px", background: "var(--ds-color-surface)" };
-const statN: React.CSSProperties = { fontSize: 30, fontWeight: 800, lineHeight: 1, color: "var(--ds-color-heading)" };
+const statN: React.CSSProperties = { fontFamily: "var(--ds-font-heading, var(--ds-font-body))", fontSize: 22, fontWeight: 600, lineHeight: 1.1, color: "var(--ds-color-heading)", fontVariantNumeric: "tabular-nums" };
 const statL: React.CSSProperties = { fontSize: 12, color: "var(--ds-color-text-muted)", marginTop: 6 };
 
 const COMPONENTS: [string, number][] = [

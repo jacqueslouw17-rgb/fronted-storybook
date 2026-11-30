@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -17,7 +18,9 @@ import "./typography.css";
  * footer button labels/variants are verbatim from source. Primary text uses text-emphasis per
  * the system's a11y swap.
  */
-const meta: Meta = { title: "Patterns/Dashboard Dialogs", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Dashboard dialogs", { phone: "Dialogs are full width with a margin; the buttons stack, the main one on top, each full width.", tablet: "From 640 the dialog is 448px wide; the buttons sit right, side by side.", desktop: "The same 448px dialog, centred.", how: ["flex-col-reverse · w-full", "sm:max-w-md · sm:flex-row sm:justify-end", "centred"] })],
+   title: "Patterns/Dashboard dialogs", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -175,7 +178,7 @@ function SubmitNoChangesDialog() {
 const center: React.CSSProperties = { display: "flex", justifyContent: "center", padding: "8px 0" };
 
 export const DashboardDialogs: Story = {
-  name: "Dashboard Dialogs",
+  name: "Dashboard dialogs",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -228,3 +231,5 @@ export const DashboardDialogs: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(DashboardDialogs);

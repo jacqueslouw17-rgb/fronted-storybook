@@ -1,15 +1,19 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { FileText, Download, ChevronRight, ChevronLeft } from "lucide-react";
+import { FileText, Download, ChevronRight, ChevronLeft, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { StatusPill } from "@/components/patterns/status-pill";
+import { phoneOf, Versions, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Contractor Invoicing (verbatim from F4.2 Contractor dashboard v8.1:
+ * Patterns — Contractor invoicing. Latest (30 Nov): the Payments list and the paid invoice panel from
+ * contractor-dashboard-v8-3 (F42v83_InvoicesSection, F42v83_InvoiceBreakdownDrawer). Under Versions, the older v8.1 surfaces
+ * (verbatim from F4.2 Contractor dashboard v8.1:
  * F42v81_InvoicesSection, F42v81_InvoiceBreakdownDrawer, F42v81_InvoiceHistoryDrawer).
  * The invoices list (bordered shell, count toolbar, divided rows with Paid badge +
  * download, TablePagination footer), the read-only invoice breakdown drawer (receipt-
@@ -17,7 +21,13 @@ import "./typography.css";
  * of past invoices with status badges). Markup verbatim from source — status colours
  * kept exactly (paid = emerald); primary text uses text-emphasis per the a11y swap.
  */
-const meta: Meta = { title: "Patterns/Contractor Invoicing", parameters: { layout: "padded" } };
+const meta: Meta = { title: "Patterns/Contractor invoicing", parameters: { layout: "padded" },
+  decorators: [withResponsive("Contractor invoicing", {
+    phone: "Rows keep one line: chip, title and detail (truncated), amount, chevron; the status pill hides (the detail says it). A row opens the paid invoice full screen.",
+    tablet: "The status pill shows beside the amount; rows px-4; the panel slides in from the right.",
+    desktop: "The same list in the dashboard column; the paid invoice opens with the invoice left and the panel right.",
+    how: ["gap-2 px-3 · pill hidden", "sm:gap-3 sm:px-4 · sm:inline-flex", "F63_INVOICE_SHEET_CLASS"],
+  })] };
 export default meta;
 type Story = StoryObj;
 
@@ -236,19 +246,106 @@ function InvoiceHistoryDrawer() {
   );
 }
 
+/* ---- Latest (30 Nov): F42v83_InvoicesSection + F42v83_InvoiceBreakdownDrawer (contractor-dashboard-v8-3) ------ */
+type Paid = { id: string; period: string; number: string; paidDate: string; total: string };
+type Open = { number: string; amount: string; status: "submitted" | "approved" | "returned" };
+const PAID: Paid[] = [
+  { id: "p1", period: "December 2026", number: "LF-2026-012", paidDate: "31 Dec", total: "EUR 5,250.00" },
+  { id: "p2", period: "November 2026", number: "LF-2026-011", paidDate: "30 Nov", total: "EUR 5,250.00" },
+];
+const OPEN: Open[] = [{ number: "LF-2027-001A", amount: "EUR 600.00", status: "submitted" }];
+const OPEN_WORD = { submitted: "For review", approved: "Approved", returned: "Returned" } as const;
+
+/** The row both kinds share: icon chip, title and detail, amount, a soft status pill (from 640), chevron */
+function PaymentRow({ title, detail, amount, status }: { title: string; detail: string; amount: string; status: string }) {
+  return (
+    <div role="button" tabIndex={0} className="group flex items-center gap-2 sm:gap-3 rounded-lg border border-border/30 bg-card px-3 sm:px-4 py-3 cursor-pointer hover:bg-muted/30 transition-colors focus-visible:bg-muted/30 focus-visible:outline-none">
+      <div className="flex-shrink-0 w-8 h-8 rounded-md bg-primary/[0.06] border border-primary/20 flex items-center justify-center"><FileText className="h-4 w-4 text-primary/70" /></div>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium text-foreground truncate">{title}</p>
+        <p className="text-xs text-muted-foreground truncate">{detail}</p>
+      </div>
+      <p className="text-sm font-semibold text-foreground tabular-nums flex-shrink-0">{amount}</p>
+      <StatusPill className="hidden sm:inline-flex">{status}</StatusPill>
+      <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground/50 group-hover:text-muted-foreground transition-colors" />
+    </div>
+  );
+}
+
+/** Payments: the strip (heading, count, Ad hoc invoice), open ad hoc invoices first, then paid ones; empty when none */
+function PaymentsList({ paid = PAID, open = OPEN }: { paid?: Paid[]; open?: Open[] }) {
+  const n = paid.length + open.length;
+  return (
+    <div className="rounded-xl border border-border/40 bg-card/20 overflow-hidden">
+      {n > 0 && (
+        <div className="px-4 sm:px-5 py-3 border-b border-border/40 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span className="text-sm font-medium text-foreground">Payments</span>
+          <span className="text-xs text-muted-foreground tabular-nums">{n}</span>
+          <button type="button" className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"><Plus className="h-3.5 w-3.5" />Ad hoc invoice</button>
+        </div>
+      )}
+      {n === 0 ? (
+        <div className="p-4 sm:p-5">
+          <div className="flex flex-col items-center text-center py-8 px-4 -m-4 sm:-m-5 rounded-lg bg-gradient-to-br from-primary/[0.06] via-secondary/[0.04] to-accent/[0.06]">
+            <h2 className="text-lg font-semibold text-foreground mb-1">No payments yet</h2>
+            <p className="text-sm text-muted-foreground max-w-[240px]">Your payments appear here once Fronted has paid you.</p>
+            <div className="mt-5"><button type="button" className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"><Plus className="h-3.5 w-3.5" />Ad hoc invoice</button></div>
+          </div>
+        </div>
+      ) : (
+        <div className="p-3 sm:p-4 space-y-1.5">
+          {open.map((o) => <PaymentRow key={o.number} title="Ad hoc invoice" detail={`Invoice ${o.number} · ${o.status === "approved" ? "Paid with a batch, or sooner" : "Same approval as your invoice"}`} amount={o.amount} status={OPEN_WORD[o.status]} />)}
+          {paid.map((p) => <PaymentRow key={p.id} title={p.period} detail={`Invoice ${p.number} · Paid ${p.paidDate}`} amount={p.total} status="Paid" />)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A paid invoice, read only: the invoice panel's header, its lines, Download invoice (the invoice preview sits left of it on desktop) */
+function PaidInvoicePanel() {
+  const lines: [string, string][] = [["Senior Backend Engineer · December", "EUR 4,200.00"], ["VAT 25%", "EUR 1,050.00"]];
+  return (
+    <div className="w-[420px] max-w-full rounded-xl border border-border/40 bg-background shadow-sm overflow-hidden">
+      <div className="px-5 pt-4 pb-3 border-b border-border/30">
+        <p className="text-base font-semibold text-foreground">December 2026</p>
+        <p className="text-xs text-muted-foreground">Invoice LF-2026-012</p>
+        <p className="mt-3 text-xs text-muted-foreground">Total paid</p>
+        <p className="text-2xl font-semibold tabular-nums text-foreground">EUR 5,250</p>
+        <p className="text-xs text-muted-foreground">Paid on 31 Dec 2026</p>
+      </div>
+      <div className="px-5 py-4 space-y-0.5">
+        {lines.map(([l, a]) => <div key={l} className="flex items-center justify-between gap-4 py-1.5 text-sm"><span className="text-muted-foreground">{l}</span><span className="tabular-nums font-medium text-foreground">{a}</span></div>)}
+      </div>
+      <div className="flex gap-2 border-t border-border/30 px-5 py-4"><Button variant="outline" className="w-full gap-2"><Download className="h-4 w-4" />Download invoice</Button></div>
+    </div>
+  );
+}
+
 export const ContractorInvoicing: Story = {
-  name: "Contractor Invoicing",
+  name: "Contractor invoicing",
   render: () => (
     <div style={wrap}>
-      <PageHeader
-        category="Pattern"
-        status="Stable"
-        title="Contractor Invoicing"
-        lead={<>The contractor invoicing surfaces from F4.2 — the invoices list (bordered shell, count toolbar, divided rows with a Paid badge and download, and a TablePagination footer), the read-only invoice breakdown drawer (receipt-style Amount due rows and a gradient total footer), and the invoice history drawer (past invoices with status badges). Markup verbatim from F42v81_InvoicesSection, F42v81_InvoiceBreakdownDrawer and F42v81_InvoiceHistoryDrawer.</>}
-        meta="Verbatim from F4.2 · Contractor invoicing (v8.1)"
-      />
+      <PageHeader category="Pattern" status="Stable" title="Contractor invoicing"
+        lead={<>The contractor's payments under the Next payment card: one list of what they've been paid, an ad hoc invoice still open listed first, each row opening that invoice read only. The month's own invoice lives on the Next payment card (Patterns/Payout and invoice hero), not here.</>}
+        meta="Latest from contractor-dashboard-v8-3: F42v83_InvoicesSection · F42v83_InvoiceBreakdownDrawer (the F63 invoice panel)" />
 
-      <h3 style={eyebrow}>Invoices section (list)</h3>
+      <h3 style={eyebrow}>Payments, with an ad hoc invoice for review</h3>
+      <PaymentsList />
+      <h3 style={eyebrow}>Paid only</h3>
+      <PaymentsList open={[]} />
+      <h3 style={eyebrow}>Ad hoc invoice returned</h3>
+      <PaymentsList paid={PAID.slice(0, 1)} open={[{ number: "LF-2027-001A", amount: "EUR 600.00", status: "returned" }]} />
+      <h3 style={eyebrow}>Empty: nothing paid yet</h3>
+      <PaymentsList paid={[]} open={[]} />
+      <p style={{ ...note, marginTop: 10 }}>Shell rounded-xl border-border/40 bg-card/20 · strip px-4 sm:px-5 py-3 border-b: “Payments”, the count, “Ad hoc invoice” text action right · rows p-3 sm:p-4 space-y-1.5, rounded-lg border-border/30 bg-card, FileText chip bg-primary/[0.06] border-primary/20 · the status is the shared Status pill, hidden below 640 · TablePagination under 10+ rows.</p>
+
+      <h3 style={eyebrow}>A paid invoice (the panel a row opens)</h3>
+      <div style={{ display: "flex", justifyContent: "center", padding: "8px 0" }}><PaidInvoicePanel /></div>
+      <p style={{ ...note, marginTop: 10 }}>The same invoice panel Fronted has once paid (F63_InvoicePanelHeader, Components/Invoice panel header): the month, “Invoice {"{number}"}”, Total paid and Paid on, the lines with VAT, Download invoice. On desktop the invoice itself sits left of the panel; on a phone the panel is full screen.</p>
+
+      <Versions sub="v8.1 (F42v81_InvoicesSection, F42v81_InvoiceBreakdownDrawer, F42v81_InvoiceHistoryDrawer): what older captured screens still show.">
+        <h3 style={eyebrow}>Invoices section (list)</h3>
       <InvoicesSection />
       <p style={{ ...note, marginTop: 10 }}>F42v81_InvoicesSection · outer rounded-xl border-border/40 bg-card/20 · toolbar px-4 sm:px-5 pt-4 pb-3 border-b with "{"{n}"} invoices" count · rows p-3 sm:p-4 space-y-1.5, each row group rounded-lg border-border/30 bg-card hover:bg-muted/30 with a bg-primary/[0.06] border-primary/20 FileText chip (icon text-emphasis), period, amount, emerald "Paid {"{date}"}" badge, download button + ChevronRight · TablePagination footer border-t (active page bg-primary/10 text-emphasis).</p>
 
@@ -281,6 +378,9 @@ export const ContractorInvoicing: Story = {
         ["Breakdown row", "Label (+ meta) and font-mono signed amount", "flex justify-between · amount whitespace-nowrap tabular-nums font-mono · Total row font-semibold"],
         ["History drawer", "Previous invoices list with status badges", "sm:max-w-md · card p-4 rounded-lg border-border bg-card · status badge paid=emerald / processing=blue / pending=amber"],
       ]} />
+      </Versions>
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(ContractorInvoicing);

@@ -19,8 +19,8 @@ export function AuthShell({ children, fullPage = false }: { children: React.Reac
   return (
     <div className={cn(fullPage ? "min-h-screen" : "min-h-[520px]", "bg-gradient-to-br from-primary/[0.08] via-secondary/[0.05] to-accent/[0.06] relative overflow-hidden")}>
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-20 -left-24 w-[36rem] h-[36rem] rounded-full blur-3xl opacity-10" style={{ background: "linear-gradient(135deg, hsl(var(--primary) / 0.08), hsl(var(--secondary) / 0.05))" }} />
-        <div className="absolute -bottom-24 -right-28 w-[32rem] h-[32rem] rounded-full blur-3xl opacity-[0.08]" style={{ background: "linear-gradient(225deg, hsl(var(--accent) / 0.06), hsl(var(--primary) / 0.04))" }} />
+        <div className="absolute -top-20 -left-24 w-[36rem] h-[36rem] rounded-full blur-3xl opacity-10" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--ds-color-primary) 8%, transparent), color-mix(in srgb, var(--ds-color-secondary) 5%, transparent))" }} />
+        <div className="absolute -bottom-24 -right-28 w-[32rem] h-[32rem] rounded-full blur-3xl opacity-[0.08]" style={{ background: "linear-gradient(225deg, color-mix(in srgb, var(--ds-color-accent) 6%, transparent), color-mix(in srgb, var(--ds-color-primary) 4%, transparent))" }} />
       </div>
       <div className="container mx-auto px-4 py-8 relative z-10">
         <div className="flex justify-center mb-8"><Wordmark /></div>

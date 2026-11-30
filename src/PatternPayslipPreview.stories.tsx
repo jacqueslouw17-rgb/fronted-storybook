@@ -4,6 +4,7 @@ import { Download, ChevronDown, Building2, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -13,7 +14,9 @@ import "./typography.css";
  * card, three summary tiles (Gross / Deductions / Net), and earnings + deductions line items.
  * Markup verbatim from the source (primary text uses text-emphasis per the system's a11y swap).
  */
-const meta: Meta = { title: "Patterns/Payslip Preview", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Payslip preview", { phone: "The three totals (gross, deductions, net) stay three-up and wrap their amounts; earnings and deductions are label-and-amount lists; employer and worker details collapse.", tablet: "The same at full width.", desktop: "The same, in the payslip drawer.", how: ["grid-cols-3", "grid-cols-3", "in the drawer"] })],
+   title: "Patterns/Payslip preview", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -136,7 +139,7 @@ function PayslipModal() {
 }
 
 export const PayslipPreview: Story = {
-  name: "Payslip Preview",
+  name: "Payslip preview",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -163,3 +166,5 @@ export const PayslipPreview: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(PayslipPreview);

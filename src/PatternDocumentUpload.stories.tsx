@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { cn } from "@/lib/utils";
 import { DocTable, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -10,7 +11,9 @@ import "./typography.css";
  * The file-upload field used across onboarding & payroll: a dashed "add" dropzone
  * plus uploaded-file rows with done / uploading / error states and inline actions.
  */
-const meta: Meta = { title: "Patterns/Document Upload", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Document upload", { phone: "The drop area fills the width; one file row per document, the name truncated, Replace and View stay as text actions.", tablet: "The drop area up to 420px; rows as on a phone.", desktop: "The same; it sits in the drawer's column.", how: ["w-full · truncate", "max-w-[420px]", "in the drawer"] })],
+   title: "Patterns/Document upload", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -39,7 +42,7 @@ function DocRow({ name, meta: m, status = "done", error }: { name: string; meta?
 }
 
 export const DocumentUpload: Story = {
-  name: "Document Upload",
+  name: "Document upload",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -65,3 +68,5 @@ export const DocumentUpload: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(DocumentUpload);

@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { InvoiceDropzone, InvoiceMustShow, InvoiceUploadCard } from "@/components/patterns/invoice-upload";
 import { DocTable, Guidelines, KeyboardTable, Kbd, PageHeader, Section, wrap } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -10,7 +11,9 @@ import "./typography.css";
  * a small invoice card of what her invoice must show, each value copyable, then one drop zone. Same file as the prototype's
  * src/components/patterns/invoice-upload.tsx.
  */
-const meta: Meta = { title: "Patterns/Invoice Upload", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Invoice upload", { phone: "The facts (bill to, line, VAT) stack above the drop area; each value keeps its copy button; the drop area fills the width.", tablet: "From 640 the facts and the drop area sit side by side.", desktop: "The same, in the invoice panel's column.", how: ["flex-col", "sm:flex-row sm:items-center sm:gap-4", "max-w-[360px] facts"] })],
+   title: "Patterns/Invoice upload", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -29,7 +32,7 @@ const card = (extra: Partial<React.ComponentProps<typeof InvoiceUploadCard>>) =>
 );
 
 export const InvoiceUploadPage: Story = {
-  name: "Invoice Upload",
+  name: "Invoice upload",
   render: () => (
     <div style={wrap}>
       <PageHeader category="Patterns" status="Beta" title="Invoice upload"
@@ -113,3 +116,5 @@ export const InvoiceUploadPage: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(InvoiceUploadPage);

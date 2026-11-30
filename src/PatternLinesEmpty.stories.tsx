@@ -6,11 +6,11 @@ import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Lines empty. An invoice with no lines yet (PFM review 2, Jacques, 23 Nov): one component, never a notice
+ * Components — Lines empty. An invoice with no lines yet (PFM review 2, Jacques, 23 Nov): one component, never a notice
  * plus a separate box. Verbatim from PfmInvoiceWorkspace (&uploadv2=1): S19B08, S19RD03-04, S19UL08, S19ND02.
  */
 const meta: Meta<typeof LinesEmpty> = {
-  title: "Patterns/Lines empty",
+  title: "Components/Lines empty",
   component: LinesEmpty,
   parameters: { layout: "padded" },
   argTypes: {
@@ -29,7 +29,7 @@ export const LinesEmptyPage: Story = {
   name: "Lines empty",
   render: () => (
     <div style={wrap}>
-      <PageHeader category="Patterns" status="Beta" title="Lines empty"
+      <PageHeader category="Components" status="Beta" title="Lines empty"
         lead={<>An invoice with no lines yet, in its Line items. "No lines yet" with the warning glyph in front and Add row as a real button inside. A warning only when the missing lines are what stops sending.</>} />
       <Section title="States" sub="Every state the prototype shows.">
         <DocTable head={["State", "Example", "Where it comes from"]} rows={[

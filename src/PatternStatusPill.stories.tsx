@@ -6,7 +6,7 @@ import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Status Pill. One pill for every status the screens show (src/components/patterns/status-pill.tsx, the
+ * Components — Status Pill. One pill for every status the screens show (src/components/patterns/status-pill.tsx, the
  * same file the prototype imports). It replaces six local PILL_TONE copies in the prototype that disagreed on "muted"
  * and "neutral", and fixes the blue "Being paid out" pill (bg-sky-500/12 drew no fill).
  */
@@ -31,7 +31,7 @@ const TOKENS: Record<StatusTone, string> = {
 };
 
 const meta: Meta<typeof StatusPill> = {
-  title: "Patterns/Status Pill",
+  title: "Components/Status Pill",
   component: StatusPill,
   parameters: { layout: "padded" },
   argTypes: {
@@ -50,8 +50,9 @@ export const StatusPillPage: Story = {
   name: "Status Pill",
   render: () => (
     <div style={wrap}>
-      <PageHeader category="Patterns" status="Beta" title="Status Pill"
-        lead={<>The soft tag that says a row's or a card's status: a light fill, no border, 11px medium, sentence case. The tone says what the status means, so the same status reads the same on every screen.</>} />
+      <PageHeader category="Components" status="Beta" title="Status pill"
+        lead={<>The soft tag that says a row's or a card's status: a light fill, no border, 11px medium, sentence case. The tone says what the status means, so the same status reads the same on every screen.</>} 
+        hero={<div style={{ display: "grid", gap: 14, justifyItems: "center" }}><div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>{["Not sent", "For review", "Processing", "Approved", "Paid", "Returned"].map((x) => <StatusPill key={x}>{x}</StatusPill>)}</div><div style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>{["For review", "Processing", "Paid", "Returned"].map((x) => <StatusText key={x}>{x}</StatusText>)}</div></div>} />
       <Section title="Every status" sub="Grouped by tone. A status not listed takes neutral.">
         <DocTable head={["Tone", "Statuses", "Means · tokens"]} rows={TONES.map((t): [React.ReactNode, React.ReactNode, React.ReactNode] => [
           t,

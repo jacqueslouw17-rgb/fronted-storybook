@@ -1,87 +1,66 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { cn } from "@/lib/utils";
-import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
-import { Guidance } from "./guidance";
+import { Segmented, YES_NO } from "@/components/patterns/segmented";
+import { DocTable, Guidelines, PageHeader, Section, wrap } from "./_docTable";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Components — Segmented Toggle.
- * The per-module access control (View / Edit / Full) from the live People access panel.
- * Verbatim from demofronted.live: a 3-column grid track (rounded-md border border-border/40
- * bg-background p-0.5); the active segment is a SOLID bg-primary fill, inactive segments are
- * muted text. Single-select.
+ * Components — Segmented toggle (30 Nov, matched to the prototype). src/components/patterns/segmented.tsx, the same file
+ * the prototype's Yes / No uses (F2v23 YesNo: Add worker, the details forms). The older solid-fill copy from
+ * demofronted.live is gone: the prototype is what's built.
  */
-const meta: Meta = { title: "Components/Segmented Toggle", parameters: { layout: "padded" } };
+const meta: Meta<typeof Segmented> = {
+  title: "Components/Segmented toggle",
+  component: Segmented,
+  parameters: { layout: "padded" },
+  tags: ["choice", "toggle", "radio"],
+  argTypes: { onChange: { control: false }, options: { control: false } },
+};
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof Segmented>;
 
-/** Verbatim live classes: grid grid-cols-N track, segment text-[11px] px-3 py-1 rounded. */
-function Segmented({ options, value, onChange }: { options: string[]; value: string; onChange: (v: string) => void }) {
-  return (
-    <div className={cn("grid rounded-md border border-border/40 bg-background p-0.5", options.length === 2 ? "grid-cols-2" : "grid-cols-3")}>
-      {options.map((o) => (
-        <button key={o} onClick={() => onChange(o)} className={cn(
-          "text-[11px] px-3 py-1 rounded transition-colors",
-          o === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
-        )}>{o}</button>
-      ))}
-    </div>
-  );
+const ACCESS = [{ value: "view", label: "View" }, { value: "edit", label: "Edit" }, { value: "full", label: "Full" }];
+function Live({ options = YES_NO, start, label = "Registered for VAT?", disabled }: { options?: typeof YES_NO; start?: string; label?: string; disabled?: boolean }) {
+  const [v, setV] = React.useState(start);
+  return <Segmented options={options} value={v} onChange={setV} label={label} disabled={disabled} />;
 }
 
-function AccessRow({ label, desc, def }: { label: string; desc: string; def: string }) {
-  const [v, setV] = React.useState(def);
-  return (
-    <div className="flex items-center justify-between gap-4 px-5 py-3.5">
-      <div className="min-w-0 flex-1"><div className="text-sm font-medium text-foreground">{label}</div><p className="text-xs text-muted-foreground mt-0.5">{desc}</p></div>
-      <div className="flex items-center gap-1.5 shrink-0"><Segmented options={["View", "Edit", "Full"]} value={v} onChange={setV} /></div>
-    </div>
-  );
-}
-
-export const SegmentedToggleStory: Story = {
-  name: "Segmented Toggle",
+export const SegmentedTogglePage: Story = {
+  name: "Segmented toggle",
   render: () => (
     <div style={wrap}>
-      <PageHeader
-        category="Components"
-        status="Stable"
-        title="Segmented Toggle"
-        lead={<>
-        The per-module access control (View / Edit / Full) from the live People access panel. A 3-column grid
-        track with a border; the active segment is a <strong>solid primary fill</strong>. All classes verbatim
-        from demofronted.live.
-        </>}
-      />
-
-      <h3 style={eyebrow}>Segment states</h3>
-      <DocTable head={["State", "Example", "classes"]} w0={120} rows={[
-        ["Active", <div className="grid grid-cols-1 rounded-md border border-border/40 bg-background p-0.5 w-fit"><button className="text-[11px] px-3 py-1 rounded bg-primary text-primary-foreground">Edit</button></div>, "bg-primary text-primary-foreground (solid fill)"],
-        ["Default", <div className="grid grid-cols-1 rounded-md border border-border/40 bg-background p-0.5 w-fit"><button className="text-[11px] px-3 py-1 rounded text-muted-foreground">Edit</button></div>, "text-muted-foreground"],
-        ["Hover", <div className="grid grid-cols-1 rounded-md border border-border/40 bg-background p-0.5 w-fit"><button className="text-[11px] px-3 py-1 rounded text-foreground">Edit</button></div>, "hover:text-foreground"],
-      ]} />
-
-      <h3 style={eyebrow}>Variants (option counts)</h3>
-      <DocTable head={["Variant", "Example", "classes"]} w0={140} rows={[
-        ["3-up (access)", <Segmented options={["View", "Edit", "Full"]} value="Edit" onChange={() => {}} />, "grid grid-cols-3 · segment text-[11px] px-3 py-1 rounded"],
-        ["2-up", <Segmented options={["Monthly", "Weekly"]} value="Monthly" onChange={() => {}} />, "grid grid-cols-2 · same segment classes"],
-      ]} />
-
-      <h3 style={eyebrow}>In the People access panel (live F1)</h3>
-      <div className="w-full max-w-[520px]">
-        <div className="mb-1"><div className="text-sm font-semibold text-foreground">Access</div><p className="text-xs text-muted-foreground">Each module inherits the role baseline. Tune access per module.</p></div>
-        <div className="rounded-xl border border-border/40 bg-card overflow-hidden divide-y divide-border/40">
-          <AccessRow label="Worker Management" desc="Drive the pipeline" def="Edit" />
-          <AccessRow label="Contract Management" desc="The agreement lifecycle" def="Edit" />
-          <AccessRow label="Payroll Management" desc="Run & approve" def="Edit" />
-          <AccessRow label="Client End-user Access" desc="End-client admins & approvals" def="Edit" />
-          <AccessRow label="User Management" desc="Members & roles" def="View" />
+      <PageHeader category="Components" status="Stable" title="Segmented toggle"
+        lead="Pick one of two or three short options, side by side. The chosen one has a light primary tint and a thin ring; the others are muted text. A radio group underneath." 
+        hero={<div style={{ display: "grid", gap: 14, justifyItems: "center" }}><Live start="yes" /><Live options={ACCESS} start="edit" label="Access" /></div>} />
+      <Section title="States">
+        <DocTable head={["State", "Example", "Notes"]} rows={[
+          ["Nothing chosen", <Live />, "Both muted: the form asks, nothing is assumed"],
+          ["Chosen", <Live start="yes" />, "bg-primary/10, ring-1 ring-inset ring-primary/40, text-foreground"],
+          ["Three options", <Live options={ACCESS} start="edit" label="Access" />, "View / Edit / Full: the same track"],
+          ["Disabled", <Live start="no" disabled />, "60% opacity, not focusable"],
+        ]} />
+      </Section>
+      <Section title="In a form" sub="As on Add worker (S18A08): the question above, the toggle under it, a one-line note when it matters.">
+        <div style={{ maxWidth: 420, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
+          <span className="text-sm font-medium text-foreground">Registered for VAT?</span>
+          <Live />
+          <span className="text-xs text-muted-foreground">Their invoices also state "Godkänd för F-skatt".</span>
         </div>
-      </div>
-      <p style={{ ...note, marginTop: 12 }}>track grid grid-cols-3 rounded-md border border-border/40 bg-background p-0.5 · active bg-primary text-primary-foreground · row flex justify-between px-5 py-3.5</p>
-      <Guidance k="segmented" />
+      </Section>
+      <Section title="Responsive and adaptive" sub="It stays inline at every width: the options are short. Each option is 32px high and at least 56px wide; three options fit in 200px.">
+        <div style={{ maxWidth: 390, border: "1px solid var(--ds-color-border)", borderRadius: 14, padding: 16 }}><Live options={ACCESS} start="view" label="Access" /></div>
+      </Section>
+      <Section title="Usage">
+        <Guidelines dos={["Two or three short options (Yes / No, View / Edit / Full)", "Start with nothing chosen when the answer matters", "Say the question above it; the label goes to screen readers too"]}
+          donts={["Four or more options: use a select", "Switching what a page shows: use Pill tabs", "Turning a setting on or off right away: use a Switch"]} />
+      </Section>
+      <Section title="Accessibility">
+        <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>A Radix radio group: Tab moves into it, the arrow keys move between options and choose, the focus ring is visible. The group is named by its label.</p>
+      </Section>
     </div>
   ),
 };
+
+export const Phone: Story = { name: "Phone", parameters: { viewport: { defaultViewport: "mobile" } }, render: () => <div style={{ padding: 16 }}><Live /></div> };
+export const Playground: Story = { args: { options: YES_NO, label: "Registered for VAT?", value: "yes", disabled: false }, render: (a) => { const [v, setV] = React.useState(a.value); return <Segmented {...a} value={v} onChange={setV} />; } };

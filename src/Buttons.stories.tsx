@@ -57,7 +57,8 @@ export const Buttons: Story = {
         The interactive control from the First-Launch flows. Outline for supporting actions,
         the blue→purple gradient for the single primary action, ghost for tertiary. Size <b>sm</b> in cards.
         </>}
-      />
+      
+        hero={<div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}><Button>Continue to payout</Button><Button variant="outline">Cancel</Button><Button variant="ghost"><Plus className="h-4 w-4" />Ad hoc invoice</Button></div>} />
 
       <div style={{ border: "1px solid var(--ds-color-border)", borderRadius: 16, overflow: "hidden", boxShadow: "0 1px 2px 0 rgba(0,0,0,0.03)" }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>

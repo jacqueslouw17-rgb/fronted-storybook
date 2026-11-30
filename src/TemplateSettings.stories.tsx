@@ -6,19 +6,22 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Settings (verbatim from the LIVE F1 Fronted admin client settings).
+ * Screens/Templates — Settings (verbatim from the LIVE F1 Fronted admin client settings).
  * Reached from the company switcher's gear. In the interim prototype it has exactly two
  * surfaces: a Settings landing (Company + Managers cards), the Company details form (with a
  * documents list), and the Managers assignment list (mark workers as managers). No
  * Administrators / Team Members / Roles & Permissions / Country Templates exist in the live
  * interim build — those are not included. Markup captured verbatim from the live DOM.
  */
-const meta: Meta = { title: "Patterns/Settings", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Settings", { phone: "Cards fill the width (max-w-full); the form's fields stack, one per row.", tablet: "Cards 520px, centred.", desktop: "The same 520px column, centred.", how: ["max-w-full", "w-[520px]", "centred"] })],
+   title: "Screens/Templates/Settings", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -62,7 +65,7 @@ export const Settings: Story = {
   render: () => (
     <div style={wrap}>
       <PageHeader
-        category="Pattern"
+        category="Template"
         status="Stable"
         title="Settings"
         lead={<>The Fronted admin client settings, reached from the company switcher's gear. In the interim prototype it is exactly two surfaces — a landing with <strong>Company</strong> and <strong>Managers</strong>, the Company details form (with a documents list), and the Managers assignment list. Captured verbatim from demofronted.live. <em>Administrators, Team Members, Roles &amp; Permissions and Country Templates are not in the interim build, so they are not shown here.</em></>}
@@ -132,3 +135,5 @@ export const Settings: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(Settings);

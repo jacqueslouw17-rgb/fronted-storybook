@@ -13,12 +13,12 @@ const meta: Meta = { title: "Governance", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
-const wrap: React.CSSProperties = { fontFamily: "var(--ds-font-body)", color: "var(--ds-color-text)", maxWidth: 1040, padding: "8px 8px 80px" };
+const wrap: React.CSSProperties = { fontFamily: "var(--ds-font-body)", color: "var(--ds-color-text)", maxWidth: 1120, margin: "0 auto", padding: "24px 8px 80px" };
 
 function Step({ n, title, body }: { n: number; title: string; body: React.ReactNode }) {
   return (
     <div style={{ display: "flex", gap: 16, padding: "16px 0", borderTop: "1px solid var(--ds-color-border)" }}>
-      <div style={{ flex: "none", width: 30, height: 30, borderRadius: 999, background: "var(--ds-color-surface-sunken)", border: "1px solid var(--ds-color-border)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: "var(--ds-color-heading)" }}>{n}</div>
+      <div style={{ flex: "none", width: 30, font: "600 12px/1.6 var(--ds-font-mono)", color: "var(--ds-color-text-muted)" }}>{n}</div>
       <div>
         <div style={{ fontSize: 14.5, fontWeight: 600, color: "var(--ds-color-heading)" }}>{title}</div>
         <div style={{ fontSize: 13.5, lineHeight: 1.6, color: "var(--ds-color-text-muted)", marginTop: 3 }}>{body}</div>

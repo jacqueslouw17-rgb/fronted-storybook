@@ -2,18 +2,21 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { TrackerLoading as Loading } from "@/components/flows/tracker-loading";
 import { wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
 /**
  * Patterns — Tracker Loading (verbatim from components/flows/shared/TrackerLoadingState).
  */
-const meta: Meta = { title: "Patterns/Tracker Loading", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Tracker loading", { phone: "Skeleton tiles one per row, then the skeleton list.", tablet: "Tiles two per row.", desktop: "Tiles four per row.", how: ["grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-4"] })],
+   title: "Patterns/Tracker loading", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
 export const TrackerLoading: Story = {
-  name: "Tracker Loading",
+  name: "Tracker loading",
   render: () => (
     <div style={{ ...wrap, maxWidth: 1240 }}>
       <PageHeader
@@ -31,3 +34,5 @@ export const TrackerLoading: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(TrackerLoading);

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
 import { PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 
 /**
  * Patterns — Pay Breakdown drawer (live F1 payroll approval).
@@ -14,7 +15,9 @@ import { PageHeader } from "./_docTable";
  * PENDING badge or a green ✓ (approved), plus an attachment chip; deductions are
  * negative. Footer has two states: Reject all / Approve all → Ready for payroll · Undo.
  */
-const meta: Meta = { title: "Patterns/Pay Breakdown", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Pay breakdown", { phone: "One column: label left, amount right, long labels wrap; the total stays at the bottom.", tablet: "The same, up to 380px wide in its drawer.", desktop: "The same 380px column in the drawer.", how: ["flex justify-between", "max-w-[380px]", "in the drawer"] })],
+   title: "Patterns/Pay breakdown", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -91,7 +94,7 @@ function Drawer({ children }: { children: React.ReactNode }) {
 }
 
 export const PayBreakdown: Story = {
-  name: "Pay Breakdown",
+  name: "Pay breakdown",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -135,3 +138,5 @@ export const PayBreakdown: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(PayBreakdown);

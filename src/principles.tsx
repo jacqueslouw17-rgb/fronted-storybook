@@ -1,4 +1,5 @@
 import * as React from "react";
+import { LookPage, LookLabel } from "./_look";
 
 /**
  * Design Strategy — principle registry (single source of truth).
@@ -646,9 +647,9 @@ export const storyHref = (storyId: string) => `/?path=/story/${storyId}`;
 export const PATTERN_STORY: Record<string, string> = {
   "Pay Breakdown": "patterns-pay-breakdown--pay-breakdown",
   "Signing Progress": "patterns-signing-progress--signing-progress",
-  "Contract Preview": "patterns-contract-preview--contract-preview",
+  "Contract Preview": "screens-templates-contract-preview--contract-preview",
   "Document Upload": "patterns-document-upload--document-upload",
-  "Tag Input": "patterns-tag-input--tag-input",
+  "Tag Input": "components-tag-input--tag-input",
   "Attachments & Loading": "patterns-attachments-loading--attachments-loading",
 };
 
@@ -703,160 +704,65 @@ function StageBody({ val }: { val?: string | string[] }) {
 }
 
 /* ================================================================== *
- * View — Overview card grid
+ * Views (30 Nov): the screen pages' look. The overview is two labelled panels of hairline rows (number, name, intent;
+ * tier on the right); a principle is eyebrow, title, intent, then its anatomy and where it's applied as rows.
  * ================================================================== */
-function PrincipleCard({ p }: { p: Principle }) {
+function PrincipleRow({ p }: { p: Principle }) {
   const active = p.status === "active";
-  const pats = patternsForPrinciple(p.n);
   return (
-    <a href={storyHref(p.storyId)} target="_top"
-       style={{ position: "relative", display: "flex", flexDirection: "column", gap: 8, textDecoration: "none", color: "var(--ds-color-text)", background: "var(--ds-color-surface)", border: "1px solid var(--ds-color-border)", borderRadius: 16, padding: "18px 20px", minHeight: 176, overflow: "hidden", transition: "border-color .15s, transform .15s, box-shadow .15s" }}
-       onMouseEnter={(e) => { const el = e.currentTarget; el.style.transform = "translateY(-3px)"; el.style.boxShadow = "0 10px 26px -12px rgba(0,0,0,0.18)"; el.style.borderColor = "var(--ds-color-border-strong)"; }}
-       onMouseLeave={(e) => { const el = e.currentTarget; el.style.transform = "none"; el.style.boxShadow = "none"; el.style.borderColor = "var(--ds-color-border)"; }}>
-      <span aria-hidden style={{ position: "absolute", top: 2, right: 14, fontSize: 62, fontWeight: 800, lineHeight: 1, color: "var(--ds-color-border)", letterSpacing: "-0.04em", userSelect: "none" }}>{String(p.n).padStart(2, "0")}</span>
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 8, position: "relative", zIndex: 1 }}>
-        <span style={{ fontFamily: "var(--ds-font-mono)", fontSize: 10, fontWeight: 700, letterSpacing: ".1em", color: "var(--ds-color-text-muted)" }}>{p.n <= 4 ? "BEHAVIOUR" : "PRODUCT"}</span>
-        {!active && <span style={soonTag}>Soon</span>}
-      </div>
-      <div className="ds-h5" style={{ margin: 0, color: "var(--ds-color-heading)", position: "relative", zIndex: 1, maxWidth: 215 }}>{p.name}</div>
-      <div style={{ fontSize: 13, lineHeight: 1.55, color: "var(--ds-color-text-muted)", flex: 1, position: "relative", zIndex: 1 }}>{p.intent}</div>
-      {active && pats.length ? (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4, position: "relative", zIndex: 1 }}>
-          {pats.map((a) => <span key={a.pattern} style={chipStyle}>{a.pattern}</span>)}
-        </div>
-      ) : null}
+    <a className="lk-row" href={storyHref(p.storyId)} target="_top">
+      <div><b>{String(p.n).padStart(2, "0")} · {p.name}</b><small>{p.intent}</small></div>
+      <span>{active ? (p.n <= 4 ? "Behaviour" : "Product") : "Soon"}</span>
     </a>
   );
 }
 
-function TierHeading({ kicker, title, sub }: { kicker: string; title: string; sub: string }) {
-  return (
-    <div style={{ marginBottom: 14 }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-        <span style={{ fontFamily: "var(--ds-font-mono)", fontSize: 11, fontWeight: 700, letterSpacing: ".1em", color: "var(--ds-color-text-muted)" }}>{kicker.toUpperCase()}</span>
-        <h3 className="ds-h4" style={{ margin: 0 }}>{title}</h3>
-      </div>
-      <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--ds-color-text-muted)", maxWidth: 640 }}>{sub}</p>
-    </div>
-  );
-}
-
 export function PrincipleCardGrid() {
-  const grid: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(272px, 1fr))", gap: 16, alignItems: "stretch" };
+  const A = PRINCIPLES.filter((p) => p.n <= 4), B = PRINCIPLES.filter((p) => p.n > 4);
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-      <section>
-        <TierHeading kicker="Tier A" title="How a screen behaves" sub="Interaction-level principles that shape every component and pattern." />
-        <div style={grid}>{PRINCIPLES.filter((p) => p.n <= 4).map((p) => <PrincipleCard key={p.id} p={p} />)}</div>
-      </section>
-      <section>
-        <TierHeading kicker="Tier B" title="What an EOR product must be" sub="Product-level commitments that set Fronted apart from other EOR tools." />
-        <div style={grid}>{PRINCIPLES.filter((p) => p.n > 4).map((p) => <PrincipleCard key={p.id} p={p} />)}</div>
-      </section>
-    </div>
-  );
-}
-
-/* ================================================================== *
- * View — principle page (tabbed anatomy + per-pattern contextual)
- * ================================================================== */
-function TabBar({ active, onPick }: { active: StageKey; onPick: (k: StageKey) => void }) {
-  return (
-    <div role="tablist" style={{ display: "inline-flex", flexWrap: "wrap", gap: 4, padding: 4, background: "var(--p-neutral-100)", border: "1px solid var(--ds-color-border)", borderRadius: 9999 }}>
-      {STAGES.map((s) => {
-        const on = s.key === active;
-        return (
-          <button key={s.key} role="tab" aria-selected={on} onClick={() => onPick(s.key)}
-            style={{ display: "inline-flex", alignItems: "center", gap: 7, border: 0, cursor: "pointer", borderRadius: 9999, padding: "6px 14px", fontFamily: "var(--ds-font-body)", fontSize: 13, fontWeight: on ? 600 : 500, color: on ? "var(--ds-color-text)" : "var(--ds-color-text-muted)", background: on ? "var(--ds-color-surface)" : "transparent", boxShadow: on ? "var(--p-shadow-sm)" : "none" }}>
-            <span style={{ width: 8, height: 8, borderRadius: 9999, background: s.bd, flex: "none" }} />
-            {s.label}
-          </button>
-        );
-      })}
-    </div>
+    <>
+      <LookLabel n={A.length}>Tier A · How a screen behaves</LookLabel>
+      <div className="lk-panel">{A.map((p) => <PrincipleRow key={p.id} p={p} />)}</div>
+      <LookLabel n={B.length}>Tier B · What an EOR product must be</LookLabel>
+      <div className="lk-panel">{B.map((p) => <PrincipleRow key={p.id} p={p} />)}</div>
+    </>
   );
 }
 
 export function PrinciplePage({ p }: { p: Principle }) {
   const tier = p.n <= 4 ? "A" : "B";
   const pats = patternsForPrinciple(p.n);
-  const anatomy = STAGES.filter((s) => s.key !== "intent");
-
+  const anatomy = STAGES.filter((s) => s.key !== "intent" && p[s.key]);
   return (
-    <div style={{ ...sWrap, maxWidth: 880 }}>
-      <a href="/?path=/story/design-strategy--overview" target="_top" style={{ ...backLink, padding: "7px 12px", border: "1px solid var(--ds-color-border)", borderRadius: 9999, background: "var(--ds-color-surface)" }}>← Back to all principles</a>
-
-      <div style={{ ...sMono, margin: "16px 0 6px" }}>Principle {String(p.n).padStart(2, "0")} · Tier {tier} · {tier === "A" ? "Behaviour" : "Product"}</div>
-      <h2 className="ds-h2" style={{ margin: "0 0 12px", fontSize: 34, lineHeight: 1.15 }}>{p.name}</h2>
-      <p style={{ fontSize: 18, lineHeight: 1.5, color: "var(--ds-color-text)", margin: "0 0 16px", maxWidth: 680 }}>{p.intent}</p>
-      {p.grounding ? <span style={groundChip}>Grounded in · {p.grounding}</span> : null}
-
-      <h3 style={sEyebrow}>The anatomy</h3>
-      <div style={{ border: "1px solid var(--ds-color-border)", borderRadius: 16, overflow: "hidden", background: "var(--ds-color-surface)" }}>
-        {anatomy.map((s, i) => {
-          const val = p[s.key];
-          if (!val) return null;
-          return (
-            <div key={s.key} style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: 20, padding: "18px 20px", borderTop: i ? "1px solid var(--ds-color-border)" : "none" }}>
-              <div style={{ display: "flex", alignItems: "flex-start", gap: 9 }}>
-                <span style={{ width: 8, height: 8, borderRadius: 9999, background: s.bd, flex: "none", marginTop: 5 }} />
-                <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ds-color-text-muted)" }}>{s.label}</span>
-              </div>
-              <div style={{ color: "var(--ds-color-text)" }}><StageBody val={val} /></div>
-            </div>
-          );
-        })}
-      </div>
-
-      {pats.length ? (
-        <>
-          <h3 style={sEyebrow}>Applied in these patterns</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 12 }}>
-            {pats.map((a) => (
-              <a key={a.pattern} href={storyHref(PATTERN_STORY[a.pattern] ?? "")} target="_top" style={patCard}
-                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--ds-color-border-strong)"; }}
-                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--ds-color-border)"; }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                  <span style={{ fontWeight: 600, fontSize: 14, color: "var(--ds-color-heading)" }}>{a.pattern}</span>
-                  <span style={{ fontSize: 13, color: "var(--ds-color-text-muted)" }}>↗</span>
-                </div>
-                <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--ds-color-text-muted)", marginTop: 6 }}>{a.why}</div>
-              </a>
-            ))}
+    <LookPage eyebrow={["Principle " + String(p.n).padStart(2, "0"), "Tier " + tier, tier === "A" ? "Behaviour" : "Product"]} title={p.name} lead={p.intent}
+      links={<><a className="lk-a" href="?path=/story/design-strategy--overview" target="_top">All principles</a>{p.grounding && <span className="lk-mono">Grounded in {p.grounding}</span>}</>}>
+      <LookLabel n={anatomy.length}>The anatomy</LookLabel>
+      <div className="lk-panel">
+        {anatomy.map((s) => (
+          <div key={s.key} className="lk-row" style={{ alignItems: "flex-start", display: "grid", gridTemplateColumns: "minmax(120px, 180px) 1fr", gap: 16 }}>
+            <span style={{ font: "600 10.5px/1.6 var(--ds-font-mono)", textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ds-color-text-muted)" }}>{s.label}</span>
+            <div style={{ color: "var(--ds-color-text)", fontWeight: 400 }}><StageBody val={p[s.key]} /></div>
           </div>
-        </>
-      ) : null}
-
-      {p.edge ? (
-        <div style={{ marginTop: 24, background: "var(--ds-color-surface-sunken)", border: "1px solid var(--ds-color-border)", borderRadius: 14, padding: "16px 18px", borderLeft: "3px solid var(--ds-color-border-strong)" }}>
-          <div style={{ ...sMono, margin: "0 0 4px" }}>Why ours is strongest</div>
-          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--ds-color-text)" }}>{p.edge}</p>
-        </div>
-      ) : null}
-    </div>
+        ))}
+      </div>
+      {pats.length > 0 && <>
+        <LookLabel n={pats.length}>Applied in</LookLabel>
+        <div className="lk-panel">{pats.map((a) => <a key={a.pattern} className="lk-row" href={storyHref(PATTERN_STORY[a.pattern] ?? "")} target="_top"><div><b>{a.pattern}</b><small>{a.why}</small></div><span>Pattern</span></a>)}</div>
+      </>}
+      {p.edge && <>
+        <LookLabel>Why ours is strongest</LookLabel>
+        <div className="lk-panel lk-panel-pad" style={{ padding: "14px 16px" }}><p style={{ margin: 0, fontSize: 14, lineHeight: 1.55 }}>{p.edge}</p></div>
+      </>}
+    </LookPage>
   );
 }
 
-/* ================================================================== *
- * View — coming-soon principle page
- * ================================================================== */
 export function ComingSoon({ p }: { p: Principle }) {
   return (
-    <div style={sWrap}>
-      <div style={{ ...sMono, marginBottom: 4 }}>Principle {p.n}</div>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-        <h2 className="ds-h2" style={{ margin: 0 }}>{p.name}</h2>
-        <span style={soonTag}>Coming soon</span>
-      </div>
-      <div style={{ ...intentBand, marginBottom: 20 }}>{p.intent}</div>
-      <p className="ds-body" style={{ color: "var(--ds-color-text-muted)", maxWidth: 620 }}>
-        This principle is scoped but not yet written up. It’ll follow the same tabbed anatomy — Why, When it matters, Trade-offs, Measures, Default rules — with a contextual breakdown per pattern.
-      </p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
-        {STAGES.map((s) => (
-          <div key={s.key} style={{ border: "1px dashed var(--ds-color-border-strong)", borderRadius: 9999, padding: "8px 16px", color: "var(--ds-color-text-disabled)", fontSize: 13, fontWeight: 500 }}>{s.label}</div>
-        ))}
-      </div>
-    </div>
+    <LookPage eyebrow={["Principle " + String(p.n).padStart(2, "0"), "Coming soon"]} title={p.name} lead={p.intent}
+      links={<a className="lk-a" href="?path=/story/design-strategy--overview" target="_top">All principles</a>}>
+      <LookLabel n={STAGES.length}>Its anatomy, to be written</LookLabel>
+      <div className="lk-panel">{STAGES.map((s) => <div key={s.key} className="lk-row"><b style={{ fontWeight: 500, color: "var(--ds-color-text-muted)" }}>{s.label}</b></div>)}</div>
+    </LookPage>
   );
 }

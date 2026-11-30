@@ -84,10 +84,10 @@ export function Background({ absolute = false }: { absolute?: boolean }) {
       <div className={absolute ? "absolute inset-0 pointer-events-none overflow-hidden" : "fixed inset-0 pointer-events-none overflow-hidden"}>
         <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.03] via-secondary/[0.02] to-accent/[0.03]" />
         <div className="absolute -top-20 -left-24 w-[36rem] h-[36rem] rounded-full blur-3xl opacity-10"
-             style={{ background: "linear-gradient(135deg, hsl(var(--primary) / 0.08), hsl(var(--secondary) / 0.05))" }} />
+             style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--ds-color-primary) 8%, transparent), color-mix(in srgb, var(--ds-color-secondary) 5%, transparent))" }} />
         {/* `opacity-8` is not in the scale, so it renders at full opacity in the app too. */}
         <div className="absolute -bottom-24 -right-28 w-[32rem] h-[32rem] rounded-full blur-3xl opacity-8"
-             style={{ background: "linear-gradient(225deg, hsl(var(--accent) / 0.06), hsl(var(--primary) / 0.04))" }} />
+             style={{ background: "linear-gradient(225deg, color-mix(in srgb, var(--ds-color-accent) 6%, transparent), color-mix(in srgb, var(--ds-color-primary) 4%, transparent))" }} />
       </div>
     </>
   );

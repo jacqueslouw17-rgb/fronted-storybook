@@ -1,8 +1,9 @@
 import * as React from "react";
-import { ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { StatusPill, statusTone as statusToneOf, type StatusTone } from "@/components/patterns/status-pill";
+import { type StatusTone } from "@/components/patterns/status-pill";
+import { RowItem } from "@/components/patterns/row-item";
+import { ReasonNotice } from "@/components/patterns/reason-notice";
+import { UnderlineTabs } from "@/components/patterns/tabs";
 
 /**
  * Pay Dashboard tabs — To do | In progress | Done, the tabbed list on the contractor's, the employee's and Cadana's
@@ -10,7 +11,8 @@ import { StatusPill, statusTone as statusToneOf, type StatusTone } from "@/compo
  *   StatusFilterTab   shared/F63_InvoiceApprovals F63_STATUS_FILTER (underline tabs, 13 screens)
  *   ReasonNote        shared/F63_InvoiceApprovals F63_ReasonNote (who returned it and why, 8 screens)
  *   StatusPill        the shared pattern, patterns/status-pill (was PayDashboardTabs PILL / PILL_TONE)
- *   PayDashboardTabs  pay-dashboard/PayDashboardTabs (without the ?view=tabs switch)
+ *   PayDashboardTabs  pay-dashboard/PayDashboardTabs, its newest version (&rowstatus=1, 30 Nov): Underline tabs +
+ *                     Row item, as DPD07 (without the ?view=tabs switch)
  */
 
 /** Underline tab classes: the status filter above every list and table */
@@ -22,11 +24,8 @@ export const statusFilterTab = (active: boolean) => cn(
 /* The pill is the shared StatusPill pattern (src/components/patterns/status-pill.tsx) */
 export { StatusPill, STATUS_TONE, statusTone, type StatusTone } from "@/components/patterns/status-pill";
 
-export function ReasonNote({ who, text, className }: { who: string; text: string; className?: string }) {
-  return (
-    <p className={`rounded-md border-l-2 border-destructive/60 bg-destructive/[0.04] px-3 py-2 text-xs text-foreground ${className || ""}`}><span className="font-medium">{who}:</span> {text}</p>
-  );
-}
+/** The reason notice is the shared Components/Reason notice */
+export const ReasonNote = ReasonNotice;
 
 export type PayTab = "todo" | "processing" | "paid";
 export interface PayTabRow {
@@ -56,37 +55,16 @@ export function PayDashboardTabs({ todo, processing, done, initial, empty, label
   const cur: PayTab = tab ?? initial ?? (todo.length ? "todo" : processing.length ? "processing" : "paid");
   const shown = cur === "todo" ? todo : cur === "processing" ? processing : done;
   return (
-    <section className="rounded-xl border border-border/40 bg-card/20 p-4 sm:p-5">
-      <div className="mb-4 flex items-center gap-3">
-        <div role="tablist" aria-label={label} className="flex items-center gap-4">
-          {tabs.map(([k, name, list]) => (
-            <button key={k} type="button" role="tab" aria-selected={cur === k} onClick={() => setTab(k)} className={statusFilterTab(cur === k)}>
-              {name} <span className="tabular-nums">{list.length}</span>
-            </button>
-          ))}
-        </div>
+    <section data-ds="patterns-payout-invoice-tabs--payout-invoice-tabs" className="rounded-xl border border-border/40 bg-card/20 p-4 sm:p-5">
+      <div className="mb-4">
+        <UnderlineTabs label={label} value={cur} onChange={(v) => setTab(v as PayTab)} items={tabs.map(([k, name, list]) => ({ value: k, label: name, count: list.length }))} />
       </div>
       <div role="tabpanel" className="space-y-2">
         {shown.length === 0 ? (
           <p className="rounded-lg border border-dashed border-border/50 px-4 py-6 text-center text-sm text-muted-foreground">{empty[cur]}</p>
         ) : shown.map((r) => (
-          <div key={r.key} className={cn("rounded-lg border transition-colors", (r.tag?.tone || (r.tag && statusToneOf(r.tag.label))) === "danger" ? "border-destructive/20 bg-destructive/[0.03]" : "border-border/30 bg-card")}>
-            <div role={r.cta || !r.onClick ? undefined : "button"} tabIndex={r.cta || !r.onClick ? undefined : 0} onClick={r.cta ? undefined : r.onClick}
-              onKeyDown={(e) => { if (!r.cta && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.onClick?.(); } }}
-              className={cn("group flex w-full items-center gap-3 px-3 py-2.5 text-left", !r.cta && r.onClick && "cursor-pointer rounded-lg hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>
-              <span className="flex min-w-0 flex-1 items-center gap-2 pr-2">
-                <span className="shrink-0 truncate text-xs font-semibold text-foreground">{r.title}</span>
-                <span className="hidden shrink-0 text-xs text-muted-foreground/40 sm:inline">·</span>
-                <span className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground sm:inline">{r.meta}</span>
-              </span>
-              <span className="shrink-0 whitespace-nowrap text-sm font-medium tabular-nums text-foreground">{r.amount}</span>
-              {r.tag && <StatusPill tone={r.tag.tone}>{r.tag.label}</StatusPill>}
-              {r.cta ? <Button size="sm" onClick={r.onClick} className="h-7 shrink-0 min-w-[104px] text-xs">{r.cta}</Button>
-                : r.onClick ? <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/50 group-hover:text-muted-foreground" /> : null}
-            </div>
-            {r.note && <p className="-mt-0.5 px-3 pb-2.5 text-xs text-muted-foreground">{r.note}</p>}
-            {r.reason && <ReasonNote className="mx-3 mb-3" who={r.reason.who} text={r.reason.text} />}
-          </div>
+          <RowItem key={r.key} title={r.title} meta={r.meta} amount={r.amount} status={r.tag && { label: r.tag.label, tone: r.tag.tone }}
+            action={r.cta ? { label: r.cta, onClick: r.onClick } : undefined} onOpen={r.onClick} note={r.note} reason={r.reason} />
         ))}
       </div>
     </section>

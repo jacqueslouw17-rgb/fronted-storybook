@@ -4,6 +4,7 @@ import { StateCard } from "@/components/flows/state-card";
 import { BalanceTiles } from "@/components/flows/balance-tiles";
 import { Button } from "@/components/ui/button";
 import { DocTable, Guidelines, PageHeader, Section, wrap } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -11,7 +12,9 @@ import "./typography.css";
  * Patterns — State Card and Balance Tiles, from the client's Payouts (Cadana) screens. Verbatim from
  * cadana/CadanaPayouts StatusCard and cadana/CadanaPayoutsDash Tiles.
  */
-const meta: Meta = { title: "Patterns/State Card", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("State card", { phone: "The state card fills the width; its heading and tag stay on one line, the actions wrap under the line; balance tiles one per row.", tablet: "Balance tiles three per row from 640.", desktop: "The same; the card sits in its column at that column's width.", how: ["w-full · grid-cols-1", "sm:grid-cols-3", "column width"] })],
+   title: "Patterns/State card", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -19,7 +22,7 @@ const frame: React.CSSProperties = { maxWidth: 640 };
 const head = "PropFirmMatch's account at Cadana";
 
 export const StateCardPage: Story = {
-  name: "State Card",
+  name: "State card",
   render: () => (
     <div style={wrap}>
       <PageHeader category="Patterns" status="Beta" title="State card"
@@ -43,7 +46,7 @@ export const StateCardPage: Story = {
 };
 
 export const BalanceTilesStory: Story = {
-  name: "Balance Tiles",
+  name: "Balance tiles",
   render: () => (
     <div style={wrap}>
       <PageHeader category="Patterns" status="Beta" title="Balance tiles"
@@ -57,3 +60,5 @@ export const BalanceTilesStory: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(StateCardPage);

@@ -7,18 +7,21 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Worker Onboarding (verbatim from the LIVE F3 flow,
+ * Screens/Templates — Worker Onboarding (verbatim from the LIVE F3 flow,
  * demofronted.live/flows/worker-onboarding-v2-1). The self-onboarding form the worker
  * completes after signing: a single page with two accordion sections — Sign in (credentials)
  * and Bank Details, which stays locked until sign-in. Only these two sections exist in the
  * live prototype. Markup verbatim from the live DOM / SectionAccordion.
  */
-const meta: Meta = { title: "Patterns/Worker Onboarding", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Worker onboarding", { phone: "The form fills the width (max-w-full); one section open at a time, fields full width.", tablet: "The form is 560px, centred.", desktop: "The same 560px column under the frosted header.", how: ["max-w-full", "w-[560px]", "centred"] })],
+   title: "Screens/Templates/Worker onboarding", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -64,11 +67,11 @@ function Header() {
 }
 
 export const WorkerOnboarding: Story = {
-  name: "Worker Onboarding",
+  name: "Worker onboarding",
   render: () => (
     <div style={wrap}>
       <PageHeader
-        category="Pattern"
+        category="Template"
         status="Stable"
         title="Worker Onboarding"
         lead={<>The self-onboarding form the worker completes after signing — a single page with two accordion sections: <strong>Sign in</strong> (credentials from the onboarding email) and <strong>Bank Details</strong>, which stays locked until sign-in. These are the only two sections in the live prototype. Markup verbatim from demofronted.live/flows/worker-onboarding-v2-1.</>}
@@ -127,3 +130,5 @@ export const WorkerOnboarding: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(WorkerOnboarding);

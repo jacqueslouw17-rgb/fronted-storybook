@@ -1,45 +1,64 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { DashboardHeader as Header, type DashboardTab } from "@/components/flows/dashboard-header";
-import { wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { DashboardHeader as Header, DASHBOARD_TABS, type DashboardTab } from "@/components/flows/dashboard-header";
+import { DocTable, Section, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, Versions, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Dashboard Header (verbatim from AgentHeader + the Workers | Payroll toggle in
- * F1v61_FrontedAdminDashboard, or Workers | Payroll | Payments in F1v63).
+ * Patterns — Dashboard header: the top of every admin dashboard, one greeting and the dashboard's main switch.
+ * Latest (30 Nov) from F1v63_FrontedAdminDashboard and F6v43_CompanyAdminDashboard (PFM): "Hi Joe, here's your team at
+ * Acme Corp", role-free, then Workers | Invoices | Payments (Fronted) or Workers | Approvals | Payments (the client).
  */
-const meta: Meta = { title: "Patterns/Dashboard Header", parameters: { layout: "padded" } };
+const meta: Meta = {
+  title: "Patterns/Dashboard header", parameters: { layout: "padded" },
+  decorators: [withResponsive("Dashboard header", {
+    phone: "The greeting wraps to two lines at text-xl; the switch fills the width (max-w-full), three equal tabs.",
+    tablet: "Greeting text-2xl on one line; the switch 380px, centred.",
+    desktop: "Greeting text-3xl; the switch 380px, centred above the content.",
+    how: ["text-xl · TabsList max-w-full grid-cols-3", "sm:text-2xl · w-[380px]", "md:text-3xl"],
+  })],
+};
 export default meta;
 type Story = StoryObj;
 
-function Live({ payments = false }: { payments?: boolean }) {
-  const [tab, setTab] = React.useState<DashboardTab>("tracker");
-  return <Header payments={payments} tab={tab} onTabChange={setTab} />;
+function Live({ items, initial }: { items: readonly { value: string; label: string }[]; initial: DashboardTab }) {
+  const [tab, setTab] = React.useState<DashboardTab>(initial);
+  return <Header items={items} tab={tab} onTabChange={setTab} />;
 }
 
 export const DashboardHeader: Story = {
-  name: "Dashboard Header",
+  name: "Dashboard header",
   render: () => (
     <div style={wrap}>
-      <PageHeader
-        category="Pattern"
-        status="Stable"
-        title="Dashboard Header"
-        lead={<>The top of the F1 admin dashboard: a centred welcome line naming the company, and the Workers | Payroll switch below it. Composed from Tabs.</>}
-        meta="Verbatim from AgentHeader (showPulse off, showInput off) · Workers | Payroll toggle from F1v61_FrontedAdminDashboard"
-      />
+      <PageHeader category="Pattern" status="Stable" title="Dashboard header"
+        lead={<>The top of every admin dashboard: one greeting, the same on every dashboard and role-free (“Hi Joe, here's your team at Acme Corp”), and under it the dashboard's main switch. The switch moves between kinds of content, so it is the page's one row of primary tabs.</>}
+        meta="Latest from F1v63_FrontedAdminDashboard and F6v43_CompanyAdminDashboard (PFM) · AgentHeader without pulse or input" />
 
-      <h3 style={eyebrow}>Workers selected</h3>
-      <div className="py-6"><Live /></div>
+      <h3 style={eyebrow}>Fronted admin (PFM)</h3>
+      <div className="py-6"><Live items={DASHBOARD_TABS.frontedPfm} initial="tracker" /></div>
 
-      <h3 style={eyebrow}>Payroll selected</h3>
-      <div className="py-6"><Header tab="payroll" /></div>
+      <h3 style={eyebrow}>Client admin (PFM)</h3>
+      <div className="py-6"><Live items={DASHBOARD_TABS.clientPfm} initial="approvals" /></div>
 
-      <h3 style={eyebrow}>With Payments (contractors paid apart from employees)</h3>
-      <div className="py-6"><Live payments /></div>
+      <h3 style={eyebrow}>Fronted admin (v6.3, employees and contractors)</h3>
+      <div className="py-6"><Live items={DASHBOARD_TABS.fronted} initial="payments" /></div>
 
-      <p style={{ ...note, marginTop: 16 }}>h1 text-xl sm:text-2xl md:text-3xl font-bold, centred · empty subtitle row kept for spacing · TabsList grid w-[280px] grid-cols-2 (w-[380px] grid-cols-3 with Payments), mt-1 pb-3. The company name uses a non-breaking space ("Acme&nbsp;Corp").</p>
+      <Section title="Parts">
+        <DocTable head={["Part", "What", "Classes"]} rows={[
+          ["Greeting", "Hi {first name}, here's your team at {company}. The company name keeps a non-breaking space.", "h1 text-xl sm:text-2xl md:text-3xl font-bold, centred"],
+          ["Switch", "Three tabs, equal width; the chosen one is the white pill", "TabsList grid w-[380px] max-w-full grid-cols-3 · mt-1 pb-3"],
+        ]} />
+        <p style={{ ...note, marginTop: 12 }}>The switch is the Radix Tabs list the prototype draws. Components/Tabs → Pill tabs does the same job (primary tabs); new pages use Pill tabs.</p>
+      </Section>
+
+      <Versions>
+        <p style={{ ...note, margin: "0 0 8px" }}>v6.1 (Workers | Payroll), with the greeting it had before 22 Nov.</p>
+        <div className="py-6"><Header title="Welcome Joe, get to work at Acme Corp!" items={DASHBOARD_TABS.v61} tab="payroll" /></div>
+      </Versions>
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(DashboardHeader);

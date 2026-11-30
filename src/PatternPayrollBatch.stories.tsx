@@ -4,6 +4,7 @@ import { Search, ChevronRight, ChevronDown, CheckCircle2, Plus, Loader2, Clock, 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -13,7 +14,9 @@ import "./typography.css";
  * History) with a lifecycle status (In review → Processing → Paid), a header (N employees +
  * search + Continue to payout), and the row list. Markup lifted from the live DOM.
  */
-const meta: Meta = { title: "Patterns/Payroll Batch", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Payroll batch", { phone: "The period selector centred above; the head stacks: count, search, Continue to payout full width; rows keep avatar, name and flag, amount, the pending count and chevron.", tablet: "From 640 the head is one line, the search 176px; rows as on a phone with more room for names.", desktop: "The same card at the page column's width; the row's breakdown opens in the drawer from the right.", how: ["flex-col · w-full", "sm:flex-row · sm:w-44 · sm:p-4", "Sheet from the right"] })],
+   title: "Patterns/Payroll batch", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -173,7 +176,7 @@ function BatchCard() {
 }
 
 export const PayrollBatch: Story = {
-  name: "Payroll Batch",
+  name: "Payroll batch",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -299,3 +302,5 @@ export const PayrollBatch: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(PayrollBatch);

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
@@ -18,7 +19,9 @@ import "./typography.css";
  * per adjustment), step two is a per-worker review summary of what made it into the batch.
  * Markup verbatim from the source (primary text uses text-emphasis per the system's a11y swap).
  */
-const meta: Meta = { title: "Patterns/Off-cycle Run", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Off-cycle run", { phone: "The card head stacks: title, then search and actions full width; rows keep name and amount, the avatar and type tag hide; the panel is full screen.", tablet: "From 640 the head is one line (search 176px), the avatar and type tag show.", desktop: "The same card at the column's width; the panel slides in from the right.", how: ["flex-col · w-full · avatar hidden", "sm:flex-row · sm:w-44 · sm:flex", "Sheet from the right"] })],
+   title: "Patterns/Off-cycle run", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -154,7 +157,7 @@ function ReviewView() {
 }
 
 export const OffCycleRun: Story = {
-  name: "Off-cycle Run",
+  name: "Off-cycle run",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -193,3 +196,5 @@ export const OffCycleRun: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(OffCycleRun);

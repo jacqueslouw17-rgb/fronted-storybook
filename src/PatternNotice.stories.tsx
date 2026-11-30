@@ -6,11 +6,11 @@ import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Notice. The reddish one-line notice that says what stops the next step (25 prototype screens), and its
+ * Components — Notice. The reddish one-line notice that says what stops the next step (25 prototype screens), and its
  * amber warning. Verbatim from LeanSendNotice / CadanaPayoutsDash Notice / ClassificationBlockNotice.
  */
 const meta: Meta<typeof Notice> = {
-  title: "Patterns/Notice",
+  title: "Components/Notice",
   component: Notice,
   parameters: { layout: "padded" },
   argTypes: {
@@ -32,8 +32,9 @@ export const NoticePage: Story = {
   name: "Notice",
   render: () => (
     <div style={wrap}>
-      <PageHeader category="Patterns" status="Beta" title="Notice"
-        lead={<>One short line at the top of a drawer or page, under the name and total, that says what stops the next step. The action it blocks stays visible and off, with nothing under the button. One notice slot per panel.</>} />
+      <PageHeader category="Components" status="Beta" title="Notice"
+        lead={<>One short line at the top of a drawer or page, under the name and total, that says what stops the next step. The action it blocks stays visible and off, with nothing under the button. One notice slot per panel.</>} 
+        hero={<div style={{ ...box, display: "grid", gap: 10, width: "100%" }}><Notice tone="warning">Lucas Ferreira's classification check is Pending. You can't approve until Legal clears them.</Notice><Notice align="center">Add each line on your invoice to send.</Notice></div>} />
       <Section title="States" sub="Every state the prototype shows. No dismiss, no link, no action inside.">
         <DocTable head={["State", "Example", "Where it comes from"]} rows={[
           ["Blocked", <div style={box}><Notice>Classification Pending: approve until Legal clears Lucas.</Notice></div>, "border-destructive/20 bg-destructive/5 · AlertTriangle text-destructive · ClassificationBlockNotice top"],

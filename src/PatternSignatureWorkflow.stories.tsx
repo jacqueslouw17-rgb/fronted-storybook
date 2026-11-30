@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { CheckCircle2, Clock, Circle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DocTable, wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import { cn } from "@/lib/utils";
 import "./tokens.css";
 import "./typography.css";
@@ -15,7 +16,9 @@ import "./typography.css";
  * A completed step keeps the system's settled GREY treatment (matching Signing Progress),
  * not the source's green; active uses text-emphasis per the a11y swap.
  */
-const meta: Meta = { title: "Patterns/Signature Workflow", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Signature workflow", { phone: "The drawer is full screen; each signature step is a full-width row: icon, step, line, then its action (Sign, Resend) on the right.", tablet: "The drawer is 576px from the right.", desktop: "The same 576px drawer over the pipeline.", how: ["Sheet w-full", "w-[576px]", "Sheet side right"] })],
+   title: "Patterns/Signature workflow", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -65,7 +68,7 @@ function Drawer({ pct, children }: { pct: number; children: React.ReactNode }) {
 }
 
 export const SignatureWorkflow: Story = {
-  name: "Signature Workflow",
+  name: "Signature workflow",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -128,3 +131,5 @@ export const SignatureWorkflow: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(SignatureWorkflow);

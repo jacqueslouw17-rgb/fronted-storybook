@@ -8,12 +8,12 @@ import "./tokens.css";
 import "./typography.css";
 
 /**
- * Patterns — Invoice Panel Header: the drawer header with name, flag, subtitle and total, on every invoice panel
+ * Components — Invoice Panel Header: the drawer header with name, flag, subtitle and total, on every invoice panel
  * (12 prototype files), with the one notice slot under it. Verbatim from UxInvoicePanelHeader (Latest) and
  * ClassificationPanelHeader. Shown in a static Sheet root so SheetTitle has its dialog context; nothing portals.
  */
 const meta: Meta<typeof InvoicePanelHeader> = {
-  title: "Patterns/Invoice Panel Header",
+  title: "Components/Invoice Panel Header",
   component: InvoicePanelHeader,
   parameters: { layout: "padded" },
   argTypes: {
@@ -45,7 +45,7 @@ export const InvoicePanelHeaderPage: Story = {
   name: "Invoice Panel Header",
   render: () => (
     <div style={wrap}>
-      <PageHeader category="Patterns" status="Beta" title="Invoice Panel Header"
+      <PageHeader category="Components" status="Beta" title="Invoice Panel Header"
         lead={<>The top of every invoice drawer: who, which invoice, and the total. One sentence-case label ("Total"); the state is the one line under it. Under the header sits the panel's one notice slot.</>} />
       <Section title="States">
         <DocTable head={["State", "Example", "Props"]} wLast={240} rows={[

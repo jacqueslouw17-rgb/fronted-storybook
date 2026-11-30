@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { ChevronDown, Pencil, Trash2, X, ListPlus, type LucideIcon } from "lucide-react";
 import { PageHeader } from "./_docTable";
+import { TokenTable, bar, box, shadow, sample } from "./_tokenTables";
 import "./tokens.css";
 import "./typography.css";
 
@@ -18,7 +19,7 @@ const wrap: React.CSSProperties = { fontFamily: "var(--ds-font-body)", color: "v
 const grid = (min = 150): React.CSSProperties => ({ display: "grid", gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))`, gap: 14 });
 const card: React.CSSProperties = { border: "1px solid var(--ds-color-border)", borderRadius: 12, overflow: "hidden", background: "#fff" };
 const mono: React.CSSProperties = { fontFamily: "var(--ds-font-mono)", fontSize: 11, color: "var(--ds-color-text-muted)" };
-const eyebrow: React.CSSProperties = { fontSize: 13, textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ds-color-text-muted)", margin: "26px 0 10px" };
+const eyebrow: React.CSSProperties = { fontFamily: "var(--ds-font-mono)", fontSize: 10.5, fontWeight: 600, textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ds-color-text-muted)", margin: "32px 0 10px" };
 
 /* readable label colour on a swatch */
 function darkOn(hex: string) {
@@ -205,9 +206,28 @@ export const Colors: Story = {
         ))}
       </div>
 
+      <h3 style={eyebrow}>Roles in Tailwind</h3>
+      <p style={{ fontSize: 13, lineHeight: 1.6, color: "var(--ds-color-text)", maxWidth: 720, margin: "0 0 10px" }}>
+        Every Tailwind colour reads a <code>--ds-color-*</code> token, so there is one source per brand. <code>bg-primary/10</code> and other opacity modifiers still work (the token is mixed with transparent).
+      </p>
+      <div style={grid(170)}>
+        {[["bg-background", "--ds-color-bg"], ["text-foreground", "--ds-color-text"], ["bg-card", "--ds-color-surface"], ["bg-muted", "--ds-color-surface-sunken"], ["text-muted-foreground", "--ds-color-text-muted"], ["border-border", "--ds-color-border"], ["border-input", "--ds-color-input"], ["ring-ring", "--ds-color-focus-ring"], ["bg-primary", "--ds-color-primary"], ["text-primary-foreground", "--ds-color-primary-fg"], ["text-emphasis", "--ds-color-emphasis"], ["bg-secondary", "--ds-color-secondary"], ["bg-accent", "--ds-color-accent"], ["bg-destructive", "--ds-color-danger"], ["bg-success", "--ds-color-success"], ["bg-warning", "--ds-color-warning"]].map(([cls, v]) => <SemSwatch key={cls} name={cls} varName={v} />)}
+      </div>
+
+      <h3 style={eyebrow}>Tones — status and role tags</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text)", margin: "0 0 10px", maxWidth: 700 }}>Fill, outline and text for each hue, the same in both brands (statuses don't rebrand). Tailwind: <code>bg-accent-green-fill</code>, <code>border-accent-green-outline</code>, <code>text-accent-green-text</code>.</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+        {["green", "yellow", "amber", "blue", "purple"].map((h) => (
+          <span key={h} style={{ display: "inline-flex", flexDirection: "column", gap: 6, alignItems: "flex-start" }}>
+            <span style={{ fontSize: 12, padding: "2px 10px", borderRadius: 999, background: `var(--ds-tone-${h}-fill)`, color: `var(--ds-tone-${h}-text)`, border: `1px solid color-mix(in srgb, var(--ds-tone-${h}-outline) 30%, transparent)` }}>{h[0].toUpperCase() + h.slice(1)}</span>
+            <span style={mono}>--ds-tone-{h}-*</span>
+          </span>
+        ))}
+      </div>
+
       <h3 style={eyebrow}>Usage rules</h3>
       <ul style={{ fontSize: 13, lineHeight: 1.7, color: "var(--ds-color-text)", paddingLeft: 18, maxWidth: 720 }}>
-        <li>Components reference <b>semantic</b> tokens (<code>--ds-*</code>) only; never raw ramps in component CSS.</li>
+        <li>Components reference <b>semantic</b> tokens (<code>--ds-*</code>, or the Tailwind roles that read them) only; never raw ramps, hex or <code>hsl(var(--…))</code> in component CSS.</li>
         <li>Primary (yellow) carries <b>black / teal text only</b> — never white (1.18:1 fails).</li>
         <li>Muted text needs ≥4.5:1 — keep it on white / neutral-50; on tinted bars use <code>--ds-color-text</code>.</li>
         <li>Feedback <code>fg</code> shades are pre-picked for AA on their <code>bg</code>. Decorative accents (400/500) take a dark foreground.</li>
@@ -280,6 +300,19 @@ export const Typography: Story = {
           <div style={mono}>{t.track}</div>
         </div>
       ))}
+      <h3 style={eyebrow}>Type scale (tokens)</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>What text-xs … text-4xl mean in both repos: size, line height and tracking are --ds tokens; both Tailwind configs read them.</p>
+      <TokenTable rows={[{ token: "--ds-text-xs", use: "text-xs", preview: sample("text-xs") }, { token: "--ds-text-sm", use: "text-sm", preview: sample("text-sm") }, { token: "--ds-text-base", use: "text-base", preview: sample("text-base") }, { token: "--ds-text-lg", use: "text-lg", preview: sample("text-lg") }, { token: "--ds-text-xl", use: "text-xl", preview: sample("text-xl") }, { token: "--ds-text-2xl", use: "text-2xl", preview: sample("text-2xl") }, { token: "--ds-text-3xl", use: "text-3xl", preview: sample("text-3xl") }, { token: "--ds-text-4xl", use: "text-4xl", preview: sample("text-4xl") }]} />
+      <div style={{ height: 14 }} />
+      <TokenTable rows={[{ token: "--ds-leading-xs", use: "text-xs" }, { token: "--ds-tracking-xs", use: "text-xs" }, { token: "--ds-leading-sm", use: "text-sm" }, { token: "--ds-tracking-sm", use: "text-sm" }, { token: "--ds-leading-base", use: "text-base" }, { token: "--ds-tracking-base", use: "text-base" }, { token: "--ds-leading-lg", use: "text-lg" }, { token: "--ds-tracking-lg", use: "text-lg" }, { token: "--ds-leading-xl", use: "text-xl" }, { token: "--ds-tracking-xl", use: "text-xl" }, { token: "--ds-leading-2xl", use: "text-2xl" }, { token: "--ds-tracking-2xl", use: "text-2xl" }, { token: "--ds-leading-3xl", use: "text-3xl" }, { token: "--ds-tracking-3xl", use: "text-3xl" }, { token: "--ds-leading-4xl", use: "text-4xl" }, { token: "--ds-tracking-4xl", use: "text-4xl" }]} />
+      <div style={{ height: 14 }} />
+      <TokenTable rows={[{ token: "--ds-leading-tight" }, { token: "--ds-leading-snug" }, { token: "--ds-leading-normal" }, { token: "--ds-leading-relaxed" }, { token: "--ds-tracking-tight" }, { token: "--ds-tracking-normal" }, { token: "--ds-tracking-wide" }]} />
+      <h3 style={eyebrow}>Weights</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>font-normal, font-medium, font-semibold, font-bold.</p>
+      <TokenTable rows={[{ token: "--ds-weight-regular", preview: (v) => <span style={{ fontWeight: v as unknown as number }}>Pay date 28 Feb</span> }, { token: "--ds-weight-medium", preview: (v) => <span style={{ fontWeight: v as unknown as number }}>Pay date 28 Feb</span> }, { token: "--ds-weight-semibold", preview: (v) => <span style={{ fontWeight: v as unknown as number }}>Pay date 28 Feb</span> }, { token: "--ds-weight-bold", preview: (v) => <span style={{ fontWeight: v as unknown as number }}>Pay date 28 Feb</span> }]} />
+      <h3 style={eyebrow}>Headings</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>Content headings (h1, h2, .ds-heading). The brands differ here: Fronted in Clash Display, First Launch in Inter, tighter.</p>
+      <TokenTable rows={[{ token: "--ds-heading-font" }, { token: "--ds-heading-weight" }, { token: "--ds-heading-tracking" }, { token: "--ds-font-ui", use: "body and controls" }, { token: "--ds-font-mono" }]} />
     </div>
   ),
 };
@@ -381,9 +414,59 @@ export const SpacingAndRadii: Story = {
             </div>
           ))}
         </div>
+        <h3 style={eyebrow}>Spacing tokens</h3>
+        <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>The 2pt grid both Tailwind configs read (p-4, gap-2.5, h-9 …). The same in both brands.</p>
+        <TokenTable rows={[{ token: "--ds-space-0", use: "0", preview: bar }, { token: "--ds-space-0-5", use: "0.5", preview: bar }, { token: "--ds-space-1", use: "1", preview: bar }, { token: "--ds-space-1-5", use: "1.5", preview: bar }, { token: "--ds-space-2", use: "2", preview: bar }, { token: "--ds-space-2-5", use: "2.5", preview: bar }, { token: "--ds-space-3", use: "3", preview: bar }, { token: "--ds-space-3-5", use: "3.5", preview: bar }, { token: "--ds-space-4", use: "4", preview: bar }, { token: "--ds-space-5", use: "5", preview: bar }, { token: "--ds-space-6", use: "6", preview: bar }, { token: "--ds-space-7", use: "7", preview: bar }, { token: "--ds-space-8", use: "8", preview: bar }, { token: "--ds-space-9", use: "9", preview: bar }, { token: "--ds-space-10", use: "10", preview: bar }, { token: "--ds-space-11", use: "11", preview: bar }, { token: "--ds-space-12", use: "12", preview: bar }, { token: "--ds-space-14", use: "14", preview: bar }, { token: "--ds-space-16", use: "16", preview: bar }, { token: "--ds-space-18", use: "18", preview: bar }, { token: "--ds-space-20", use: "20", preview: bar }, { token: "--ds-space-24", use: "24", preview: bar }, { token: "--ds-space-28", use: "28", preview: bar }, { token: "--ds-space-32", use: "32", preview: bar }, { token: "--ds-space-36", use: "36", preview: bar }, { token: "--ds-space-40", use: "40", preview: bar }, { token: "--ds-space-44", use: "44", preview: bar }, { token: "--ds-space-48", use: "48", preview: bar }, { token: "--ds-space-52", use: "52", preview: bar }, { token: "--ds-space-56", use: "56", preview: bar }, { token: "--ds-space-60", use: "60", preview: bar }, { token: "--ds-space-64", use: "64", preview: bar }, { token: "--ds-space-72", use: "72", preview: bar }, { token: "--ds-space-80", use: "80", preview: bar }, { token: "--ds-space-96", use: "96", preview: bar }]} />
+        <h3 style={eyebrow}>Radius tokens</h3>
+        <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>The scale (rounded-sm … rounded-2xl) and the role radii, per brand. The role radii are where the brands differ.</p>
+        <TokenTable rows={[{ token: "--ds-radius-scale-none", use: "rounded-none", preview: box }, { token: "--ds-radius-scale-sm", use: "rounded-sm", preview: box }, { token: "--ds-radius-scale-default", use: "rounded", preview: box }, { token: "--ds-radius-scale-md", use: "rounded-md", preview: box }, { token: "--ds-radius-scale-lg", use: "rounded-lg", preview: box }, { token: "--ds-radius-scale-xl", use: "rounded-xl", preview: box }, { token: "--ds-radius-scale-2xl", use: "rounded-2xl", preview: box }, { token: "--ds-radius-scale-full", use: "rounded-full", preview: box }, { token: "--ds-radius-button", use: "rounded-button", preview: box }, { token: "--ds-radius-chip", use: "rounded-chip", preview: box }, { token: "--ds-radius-input", use: "rounded-input", preview: box }, { token: "--ds-radius-control", use: "rounded-control", preview: box }, { token: "--ds-radius-card", use: "rounded-card", preview: box }, { token: "--ds-radius-sheet", use: "rounded-sheet", preview: box }]} />
       </div>
     );
   },
+};
+
+/* Elevation (30 Nov): the four shadows, as tokens */
+export const Elevation: Story = {
+  render: () => (
+    <div style={wrap}>
+      <PageHeader category="Foundations" title="Elevation" lead="Four shadows, lightest to heaviest. Most surfaces sit flat on a border; a shadow means the thing floats above the page." meta="--ds-shadow-* · .shadow-subtle / card / elevated / overlay" />
+      <div style={{ ...grid(200), marginTop: 20 }}>
+        {[["subtle", "Inputs, quiet controls"], ["card", "Cards that lift on hover"], ["elevated", "Menus, popovers"], ["overlay", "Sheets, dialogs"]].map(([k, use]) => (
+          <div key={k} style={{ background: "var(--ds-color-surface)", borderRadius: "var(--ds-radius-card)", boxShadow: `var(--ds-shadow-${k})`, padding: 18 }}>
+            <div style={{ fontSize: 13, fontWeight: 600 }}>{k}</div>
+            <div style={{ fontSize: 12, color: "var(--ds-color-text-muted)", margin: "4px 0 10px" }}>{use}</div>
+            <div style={mono}>--ds-shadow-{k}</div>
+          </div>
+        ))}
+      </div>
+        <h3 style={eyebrow}>Shadow tokens</h3>
+        <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>shadow-subtle, shadow-card, shadow-elevated, shadow-overlay (plain utilities). The same in both brands; the prototype\'s dark mode deepens them.</p>
+      <TokenTable rows={[{ token: "--ds-shadow-subtle", preview: shadow }, { token: "--ds-shadow-card", preview: shadow }, { token: "--ds-shadow-elevated", preview: shadow }, { token: "--ds-shadow-overlay", preview: shadow }]} />
+    </div>
+  ),
+};
+
+/* Motion & sizes (30 Nov): every other decision both Tailwind configs read from tokens.css */
+export const MotionAndSizes: Story = {
+  name: "Motion & sizes",
+  render: () => (
+    <div style={wrap}>
+      <PageHeader category="Foundations" title="Motion & sizes"
+        lead="Motion, control sizes, borders, the disabled state, layers and breakpoints: each a token both repos read, the same in both brands today." />
+      <h3 style={eyebrow}>Motion</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>transition (duration-150 by default), duration-200, duration-300; ease-in-out (the default), ease-out, ease-in.</p>
+      <TokenTable rows={[{ token: "--ds-duration-fast", use: "duration-150, the default" }, { token: "--ds-duration-base", use: "duration-200" }, { token: "--ds-duration-slow", use: "duration-300" }, { token: "--ds-ease-standard", use: "ease-in-out" }, { token: "--ds-ease-out", use: "ease-out" }, { token: "--ds-ease-in", use: "ease-in" }]} />
+      <h3 style={eyebrow}>Control sizes</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>h-control-sm / md / lg (button and input heights), h-row, size-icon-sm / md / lg.</p>
+      <TokenTable rows={[{ token: "--ds-size-control-sm", use: "small button", preview: bar }, { token: "--ds-size-control-md", use: "button", preview: bar }, { token: "--ds-size-control-lg", use: "large button, input", preview: bar }, { token: "--ds-size-row", use: "list row", preview: bar }, { token: "--ds-size-icon-sm", use: "icon in text", preview: bar }, { token: "--ds-size-icon-md", use: "icon", preview: bar }, { token: "--ds-size-icon-lg", use: "icon, large", preview: bar }]} />
+      <h3 style={eyebrow}>Borders, disabled, layers</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>border (1px) and border-2; opacity-disabled; z-raised … z-toast.</p>
+      <TokenTable rows={[{ token: "--ds-border-width", use: "border" }, { token: "--ds-border-width-strong", use: "border-2" }, { token: "--ds-opacity-disabled", use: "opacity-disabled" }, { token: "--ds-z-raised", use: "z-raised" }, { token: "--ds-z-sticky", use: "z-sticky" }, { token: "--ds-z-dropdown", use: "z-dropdown" }, { token: "--ds-z-overlay", use: "z-overlay" }, { token: "--ds-z-dialog", use: "z-dialog" }, { token: "--ds-z-toast", use: "z-toast" }]} />
+      <h3 style={eyebrow}>Breakpoints</h3>
+      <p style={{ fontSize: 13, color: "var(--ds-color-text-muted)", margin: "0 0 10px", maxWidth: 680 }}>sm, md, lg, xl, 2xl: both Tailwind configs build their screens from these.</p>
+      <TokenTable rows={[{ token: "--ds-bp-sm", use: "sm:" }, { token: "--ds-bp-md", use: "md:" }, { token: "--ds-bp-lg", use: "lg:" }, { token: "--ds-bp-xl", use: "xl:" }, { token: "--ds-bp-2xl", use: "2xl:" }]} />
+    </div>
+  ),
 };
 
 type IconRow = { C: LucideIcon; name: string; use: string };
@@ -495,6 +578,9 @@ export const Icons: Story = {
 
 const THEME_ROLES: { label: string; varName: string }[] = [
   { label: "Focus ring", varName: "--ds-color-focus-ring" },
+  { label: "Emphasis text", varName: "--ds-color-emphasis" },
+  { label: "Secondary", varName: "--ds-color-secondary" },
+  { label: "Accent", varName: "--ds-color-accent" },
   { label: "Accent surface", varName: "--ds-color-surface-accent" },
   { label: "Page background", varName: "--ds-color-bg" },
   { label: "Text", varName: "--ds-color-text" },
@@ -504,6 +590,43 @@ const THEME_ROLES: { label: string; varName: string }[] = [
   { label: "Danger", varName: "--ds-feedback-danger-solid" },
   { label: "Info", varName: "--ds-feedback-info-solid" },
 ];
+
+/* Responsive and adaptive (30 Nov): breakpoints, what scales, and what changes layout. Every story is checked at phone,
+   tablet and desktop (toolbar → Viewport). */
+const BPS: [string, string, string][] = [["Phone", "< 640px", "One column. 16px gutter. Cards pad 20px. Tables become stacked rows. Drawers fill the screen."], ["sm", "≥ 640px", "24px gutter. Row meta (number, dates) shows beside the title."], ["md", "≥ 768px", "Section gap 32px. Tables show as tables. Two-column forms."], ["lg", "≥ 1024px", "32px gutter. Side navigation and drawers sit beside the page."], ["xl", "≥ 1280px", "Content stops growing at its max width and centres."]];
+const RULES: [string, string, string][] = [["Row item", "Title · meta, amount, status, action on one line", "Title and meta, then amount and status, then the action as a full-width button"], ["Data table", "Columns", "Each row becomes a card: name and status on top, label · value lines below"], ["Tabs", "All tabs in one row", "The row scrolls sideways; the active tab stays in view"], ["Drawer / sheet", "576px panel on the right", "Full screen, slides up"], ["Dialog", "Centred, 440–560px", "Bottom sheet, buttons stacked full width"], ["Stat tiles", "Up to 4 in a row", "2 in a row, then 1"], ["Form", "Two columns where fields pair", "One column; the primary button full width at the bottom"]];
+export const Responsive: Story = {
+  name: "Responsive & adaptive",
+  render: () => {
+    const th: React.CSSProperties = { textAlign: "left", fontFamily: "var(--ds-font-mono)", fontSize: 10.5, fontWeight: 600, textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ds-color-text-muted)", padding: "8px 12px", borderBottom: "1px solid var(--ds-color-border)" };
+    const td: React.CSSProperties = { fontSize: 13, padding: "10px 12px", borderBottom: "1px solid var(--ds-color-border)", verticalAlign: "top" };
+    return (
+      <div style={wrap}>
+        <PageHeader category="Foundations" title="Responsive & adaptive" lead={<><b>Responsive</b>: spacing and type scale with the screen. <b>Adaptive</b>: below a breakpoint a component changes its layout, not just its size. Every component, pattern and screen is checked at phone (390px), tablet (768px) and desktop (1280px).</>} meta="--ds-bp-* · --ds-page-gutter · --ds-section-gap · --ds-card-pad · Toolbar → Viewport" />
+        <h3 style={eyebrow}>Breakpoints</h3>
+        <div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", width: "100%", minWidth: 520 }}>
+          <thead><tr><th style={th}>Name</th><th style={th}>Width</th><th style={th}>What changes</th></tr></thead>
+          <tbody>{BPS.map(([n, w, c]) => <tr key={n}><td style={{ ...td, fontWeight: 600 }}>{n}</td><td style={{ ...td, ...mono }}>{w}</td><td style={td}>{c}</td></tr>)}</tbody>
+        </table></div>
+        <h3 style={eyebrow}>Tokens that scale — live at this width</h3>
+        <div style={grid(180)}>
+          {[["--ds-page-gutter", "16 → 24 → 32"], ["--ds-section-gap", "24 → 32"], ["--ds-card-pad", "20 → 24"]].map(([v, steps]) => (
+            <div key={v} style={{ ...card, padding: 12 }}>
+              <div style={{ height: 12, width: `var(${v})`, background: "var(--ds-color-primary)", borderRadius: 3 }} />
+              <div style={{ fontSize: 12, fontWeight: 600, marginTop: 8 }}>{v}</div>
+              <div style={mono}>{steps}px</div>
+            </div>
+          ))}
+        </div>
+        <h3 style={eyebrow}>Adaptive rules — what changes on a phone</h3>
+        <div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", width: "100%", minWidth: 560 }}>
+          <thead><tr><th style={th}>Component</th><th style={th}>Tablet and desktop</th><th style={th}>Phone</th></tr></thead>
+          <tbody>{RULES.map(([n, d, m]) => <tr key={n}><td style={{ ...td, fontWeight: 600 }}>{n}</td><td style={td}>{d}</td><td style={td}>{m}</td></tr>)}</tbody>
+        </table></div>
+      </div>
+    );
+  },
+};
 
 export const Themes: Story = {
   render: () => (
@@ -558,3 +681,4 @@ export const Themes: Story = {
     </div>
   ),
 };
+

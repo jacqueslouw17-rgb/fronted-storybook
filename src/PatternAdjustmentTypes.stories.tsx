@@ -9,6 +9,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { Clock, Plane, Receipt, CalendarOff, Gift, MoreHorizontal, Upload, type LucideIcon } from "lucide-react";
 import { wrap, eyebrow, note, PageHeader } from "./_docTable";
+import { phoneOf, withResponsive } from "./_patternDocs";
 import "./tokens.css";
 import "./typography.css";
 
@@ -21,7 +22,9 @@ import "./typography.css";
  * card (`p-4 rounded-xl border border-border/60 bg-card/50 space-y-3`), fields carry the real
  * Label / helper-text / control classes, and the a11y text-primary → text-emphasis swap is applied.
  */
-const meta: Meta = { title: "Patterns/Adjustment Request", parameters: { layout: "padded" } };
+const meta: Meta = {
+  decorators: [withResponsive("Adjustment request", { phone: "The request panel fills the width (max-w-full); the type picker is one card per row; paired fields (date and shift type) stay two-up, the rest stack.", tablet: "The panel is 440px wide.", desktop: "The same 440px panel beside the dashboard.", how: ["max-w-full · grid-cols-1", "w-[440px]", "grid-cols-2 for paired fields"] })],
+   title: "Patterns/Adjustment request", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -466,7 +469,7 @@ function Panel({ title, desc, children }: { title: string; desc: string; childre
 }
 
 export const AdjustmentTypes: Story = {
-  name: "Adjustment Request",
+  name: "Adjustment request",
   render: () => (
     <div style={wrap}>
       <PageHeader
@@ -505,3 +508,5 @@ export const AdjustmentTypes: Story = {
     </div>
   ),
 };
+
+export const Phone: Story = phoneOf(AdjustmentTypes);
