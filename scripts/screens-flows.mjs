@@ -40,7 +40,7 @@ JR.rules.forEach((r) => { if (r.replaces) gone[r.replaces] = r.id; });
 const JIRA = "https://fronted-tech.atlassian.net/browse/";
 const RULES = [];
 for (const r of arr(ra, ri + 1)) {
-  const c = cov[r.id]; if (c && c.covered && c.covered.length) continue;
+  const c = cov[r.id]; if (c && c.covered && c.covered.length) continue; if (c && c.dropped) continue;   /* Angel, 1 Dec */
   const deferred = /^Deferred \u00b7 /.test(r.title) || /^Deferred · /.test(r.title);
   RULES.push({ id: r.id, title: r.title.replace(/^Deferred · /, ""), text: r.text || "", status: deferred ? "deferred" : c && c.notInTicket ? "notInTicket" : r.status === "agreed" ? "agreed" : "confirm",
     kind: "rule", ticket: "", source: "Canvas rule", screens: [], at: [...new Set([...(r.collect || []), ...(r.shows || [])])] });
