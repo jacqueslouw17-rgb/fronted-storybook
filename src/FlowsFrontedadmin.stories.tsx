@@ -54,3 +54,4 @@ export const FLW_146: Story = { name: "FLW-146 Fronted sets a contractor’s pay
 export const FLW_147: Story = { name: "FLW-147 Fronted changes a contractor’s pay cycle", render: () => <FlowPage id="FLW-147" /> };
 export const FLW_148: Story = { name: "FLW-148 A batch for each pay cycle", render: () => <FlowPage id="FLW-148" /> };
 export const FLW_149: Story = { name: "FLW-149 PFM’s existing contractors moved in by a script", render: () => <FlowPage id="FLW-149" /> };
+export const FLW_151: Story = { name: "FLW-151 Contractor details form fields", render: () => <FlowPage id="FLW-151" /> };

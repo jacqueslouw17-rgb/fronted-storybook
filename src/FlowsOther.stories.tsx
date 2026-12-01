@@ -26,4 +26,5 @@ export const FLW_112: Story = { name: "FLW-112 Stories without an epic", render:
 export const FLW_113: Story = { name: "FLW-113 Control Center", render: () => <FlowPage id="FLW-113" /> };
 export const FLW_114: Story = { name: "FLW-114 One product, one voice", render: () => <FlowPage id="FLW-114" /> };
 export const FLW_150: Story = { name: "FLW-150 Each worker recorded as contracted by Fronted or the client", render: () => <FlowPage id="FLW-150" /> };
-export const FLW_151: Story = { name: "FLW-151 Contractor details form fields", render: () => <FlowPage id="FLW-151" /> };
+export const FLW_152: Story = { name: "FLW-152 Worker offboarded flag", render: () => <FlowPage id="FLW-152" /> };
+export const FLW_153: Story = { name: "FLW-153 Fronted marks a worker offboarded", render: () => <FlowPage id="FLW-153" /> };

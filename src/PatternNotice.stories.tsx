@@ -26,7 +26,7 @@ const meta: Meta<typeof Notice> = {
 export default meta;
 type Story = StoryObj<typeof Notice>;
 
-const box: React.CSSProperties = { maxWidth: 480 };
+const box: React.CSSProperties = { maxWidth: 640 };   /* 1 Dec (Jacques): wide enough that a one-sentence notice reads on one line */
 
 export const NoticePage: Story = {
   name: "Notice",

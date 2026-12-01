@@ -48,18 +48,20 @@ export interface NoticeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
 export function Notice({ tone = "blocked", role = "note", title, action, glyph = "md", align = "start", version, testId, className, children, ...rest }: NoticeProps) {
   const latest = useLatest(version);
   const centred = !!action || (align === "center" && !title);
-  const glyphClass = cn(centred ? "" : "mt-0.5", glyph === "sm" ? "h-3.5 w-3.5" : "h-4 w-4", "shrink-0", (latest ? GLYPH : CAPTURED_GLYPH)[tone]);
+  const glyphClass = cn(glyph === "sm" ? "h-3.5 w-3.5" : "h-4 w-4", (latest ? GLYPH : CAPTURED_GLYPH)[tone]);
   return (
     <div role={role} data-testid={testId} data-ds="components-notice--notice-page" data-tone={tone} {...rest}
       className={cn("flex rounded-lg border", centred ? "items-center" : "items-start", title ? "p-3" : "px-3 py-2", (latest ? BOX : CAPTURED_BOX)[tone], className)}>
-      <AlertTriangle className={glyphClass} aria-hidden="true" />
+      {/* 1 Dec (Jacques): the icon sits in a box one text line tall (text-xs/16px), centred on the first line, so icon and
+          text line up whether the notice has one line or several; no nudging margins */}
+      <span className="flex h-4 shrink-0 items-center" aria-hidden="true"><AlertTriangle className={glyphClass} /></span>
       {title ? (
         <div className="space-y-0.5">
-          <p className={cn("text-xs font-medium", (latest ? TITLE : CAPTURED_TITLE)[tone])}>{title}</p>
+          <p className={cn("text-xs leading-4 font-medium", (latest ? TITLE : CAPTURED_TITLE)[tone])}>{title}</p>
           {children}
         </div>
       ) : (
-        <p className={cn("text-xs text-foreground", action && "flex-1")}>{children}</p>
+        <p className={cn("text-xs leading-4 text-foreground", action && "flex-1")}>{children}</p>
       )}
       {action}
     </div>
