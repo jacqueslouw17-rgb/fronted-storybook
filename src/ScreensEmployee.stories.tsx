@@ -12,3 +12,4 @@ export const SCR_153: Story = { name: "SCR-153 Invoice review (as an Approver)",
 export const SCR_154: Story = { name: "SCR-154 Onboarding: sign in, payment, Terms of Use", render: () => <ScreenPage id="SCR-154" /> };
 export const SCR_155: Story = { name: "SCR-155 Updated Terms of Use", render: () => <ScreenPage id="SCR-155" /> };
 export const SCR_156: Story = { name: "SCR-156 Emails", render: () => <ScreenPage id="SCR-156" /> };
+export const SCR_407: Story = { name: "SCR-407 Profile details", render: () => <ScreenPage id="SCR-407" /> };

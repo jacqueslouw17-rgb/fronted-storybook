@@ -56,3 +56,5 @@ export const FLW_138: Story = { name: "FLW-138 Added straight to Ready: sign in,
 export const FLW_142: Story = { name: "FLW-142 The contractor sees Processing, then every paid invoice", render: () => <FlowPage id="FLW-142" /> };
 export const FLW_144: Story = { name: "FLW-144 An ad hoc invoice, paid and named as one", render: () => <FlowPage id="FLW-144" /> };
 export const FLW_145: Story = { name: "FLW-145 Monthly invoice choice hidden", render: () => <FlowPage id="FLW-145" /> };
+export const FLW_154: Story = { name: "FLW-154 Worker profile details", render: () => <FlowPage id="FLW-154" /> };
+export const FLW_163: Story = { name: "FLW-163 Worker profile details", render: () => <FlowPage id="FLW-163" /> };
