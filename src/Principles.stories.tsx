@@ -27,3 +27,4 @@ export const P9: Story = { name: "P9 · Compliance in Context", render: page(8) 
 export const P10: Story = { name: "P10 · Worker-Grade Mobile", render: page(9) };
 export const P11: Story = { name: "P11 · Make the Money Moment Feel Good", render: page(10) };
 export const P12: Story = { name: "P12 · One Product, Two Clean Tracks", render: page(11) };
+export const P13: Story = { name: "P13 · Say What's Missing", render: page(12) };

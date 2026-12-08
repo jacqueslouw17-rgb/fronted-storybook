@@ -631,6 +631,44 @@ export const PRINCIPLES: Principle[] = [
       "Same solution to the same problem across both tracks",
     ],
   },
+  {
+    id: "p13",
+    storyId: "design-strategy-principles--p-13",
+    n: 13,
+    name: "Say What's Missing",
+    intent: "A form's main button stays active; pressing it shows exactly which fields are missing, where, and how to fix them.",
+    status: "active",
+    grounding: "Nielsen 1, 5 and 9 (status, error prevention, recovery); WCAG 3.3.1 Error Identification and 3.3.3 Error Suggestion.",
+    edge: "A greyed-out button tells no one why. Saying what is missing turns a dead end into one clear next step (Jacques, 7 Dec 2026).",
+    why: "Worker and payment forms are long and split into sections. A disabled button hides the reason; people hunt for the field. Naming it, at the field, removes the guesswork.",
+    when: [
+      "Adding a worker (Fronted's Add worker and Ready to pay, the client's add form)",
+      "The worker's own details form and onboarding",
+      "Editing a record, Configure, any form with required fields",
+    ],
+    tradeoffs: [
+      "Errors show only after the first press, so nothing shouts while people are still filling in",
+      "Every required field needs its own message, written as an instruction",
+    ],
+    measures: [
+      "Presses on the main button that end in errors",
+      "Time from first error to a successful save",
+      "Support questions about a button that does nothing",
+    ],
+    rules: [
+      "Untagged fields are required; optional ones carry the Optional tag",
+      "The main button is always active",
+      "On press: each missing field gets the error state (red border and ring) and its message under it, replacing the hint",
+      "The first section with a missing field opens and scrolls to that field",
+      "Messages are instructions: Enter…, Choose…, Add…; a message goes once its field is filled",
+      "A section is tagged Optional only while nothing inside it can become required",
+    ],
+    applications: [
+      { target: "Fields", summary: "Input, Select and the upload area carry the error state: red border, red ring, the message under the field." },
+      { target: "Form Validation", isPattern: true, summary: "The whole form: active button, errors on press, the first missing section opened.",
+        rules: ["Use useRequiredFields(items, openSection)", "Mark each field wrapper data-field and data-invalid", "Messages from the field's own rule (bank details from the country's rule)"] },
+    ],
+  },
 ];
 
 /* ---------------- helpers ---------------- */
@@ -651,6 +689,7 @@ export const PATTERN_STORY: Record<string, string> = {
   "Document Upload": "patterns-document-upload--document-upload",
   "Tag Input": "components-tag-input--tag-input",
   "Attachments & Loading": "patterns-attachments-loading--attachments-loading",
+  "Form Validation": "patterns-form-validation--form-validation",
 };
 
 /** which patterns each principle shows up in, and why it lives there. */
