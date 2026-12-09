@@ -36,7 +36,7 @@ export interface RowItemProps {
 export function RowItem({ title, meta, amount, status, action, onOpen, note, reason, extra, testId, className }: RowItemProps) {
   const opens = !action && !!onOpen;
   return (
-    <div data-ds="components-row-item--row-item-page" data-testid={testId} className={cn("rounded-lg border border-border/30 bg-card transition-colors", className)}>
+    <div data-ds="design-system-row-item--row-item-page" data-testid={testId} className={cn("rounded-lg border border-border/30 bg-card transition-colors", className)}>
       <div role={opens ? "button" : undefined} tabIndex={opens ? 0 : undefined} onClick={opens ? onOpen : undefined}
         onKeyDown={opens ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen?.(); } } : undefined}
         className={cn("group flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 text-left sm:flex-nowrap", opens && "cursor-pointer rounded-lg hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>

@@ -10,7 +10,7 @@ import "./typography.css";
  * Patterns — Frosted header: the bar over the full-page flows (contract, onboarding): the Fronted logo and a close button,
  * pinned to the top; it frosts once the page scrolls (shared/FrostedHeader).
  */
-const meta: Meta = { title: "Patterns/Frosted header", parameters: { layout: "padded" }, globals: { theme: "interim" },
+const meta: Meta = { id: "design-system-frosted-header", title: "Patterns/Frosted header", parameters: { layout: "padded" }, globals: { theme: "interim" },
   decorators: [withResponsive("Frosted header", {
     phone: "px-6 py-4; logo h-5; the close button h-8 w-8, still a 32px target with its padding.",
     tablet: "From 640: px-8 py-6; logo h-6; close h-10 w-10.",

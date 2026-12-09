@@ -8,7 +8,7 @@ import "./typography.css";
 
 /** Components — Group header (30 Nov). Source: src/components/patterns/group-header.tsx, the same file in the prototype.
  *  As the lock dialog heads its list ("Not in this batch 3"). */
-const meta: Meta<typeof GroupHeader> = { title: "Components/Group header", component: GroupHeader, tags: ["heading", "list"], parameters: { layout: "padded" }, argTypes: { action: { control: false } } };
+const meta: Meta<typeof GroupHeader> = { id: "design-system-group-header", title: "Components/Group header", component: GroupHeader, tags: ["heading", "list"], parameters: { layout: "padded" }, argTypes: { action: { control: false } } };
 export default meta;
 type Story = StoryObj<typeof GroupHeader>;
 const box: React.CSSProperties = { maxWidth: 640 };

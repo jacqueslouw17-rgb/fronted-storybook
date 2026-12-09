@@ -13,7 +13,7 @@ import { Guidance } from "./guidance";
  * The expand/collapse section from drawers and forms. Trigger is a full-width row
  * (justify-between, hover:bg-muted/30) with a chevron that rotates when open.
  */
-const meta: Meta = { title: "Components/Collapsible", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-collapsible", title: "Components/Collapsible", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

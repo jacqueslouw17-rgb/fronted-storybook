@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ScreenPage } from "./_screensFlows";
 
-const meta: Meta = { title: "Screens/Internal", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } }, tags: ["screen"] };
+const meta: Meta = { id: "design-system-screen-internal", title: "Screens/Internal", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } }, tags: ["screen"] };
 export default meta;
 type Story = StoryObj;
 

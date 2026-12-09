@@ -23,7 +23,7 @@ export interface StatTileProps {
 }
 export function StatTile({ label, value, sub, icon, empty, className, testId }: StatTileProps) {
   return (
-    <div data-ds="components-stat-tile--stat-tile-page" data-testid={testId} className={cn("flex flex-col items-start rounded-xl border border-border/40 bg-card/20 p-4", className)}>
+    <div data-ds="design-system-stat-tile--stat-tile-page" data-testid={testId} className={cn("flex flex-col items-start rounded-xl border border-border/40 bg-card/20 p-4", className)}>
       <span className="flex w-full items-center justify-between text-xs text-muted-foreground">
         <span>{label}</span>
         {icon && <span className="flex h-6 w-6 items-center justify-center"><Icon icon={icon} size="md" tone="muted" /></span>}

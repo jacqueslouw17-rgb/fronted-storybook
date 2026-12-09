@@ -18,7 +18,7 @@ import "./typography.css";
  * "Next payout / Next invoice" tile. Markup verbatim from source (primary text uses
  * text-emphasis per the system's a11y swap; bg-primary/* and border-primary/* fills kept).
  */
-const meta: Meta = { title: "Patterns/Payout & invoice hero", parameters: { layout: "padded" },
+const meta: Meta = { id: "design-system-payout-invoice-hero", title: "Patterns/Payout & invoice hero", parameters: { layout: "padded" },
   decorators: [withResponsive("Payout and invoice hero", {
     phone: "The two cards stack, Next payment first; the amount text-2xl; the button fills the width.",
     tablet: "Still stacked below 768; from 768 the two cards sit side by side.",

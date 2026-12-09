@@ -7,7 +7,7 @@ import type { Meta, StoryObj } from "@storybook/react";
  * Distilled from the CEO's "This is Fronted" (Notion · Company Overview) and fronted.com.
  * Read-only mirror — the living source stays in Notion. Locked to the Fronted brand identity.
  */
-const meta: Meta = { title: "Brand", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } } };
+const meta: Meta = { id: "design-system-brand", title: "Brand", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } } };
 export default meta;
 type Story = StoryObj;
 

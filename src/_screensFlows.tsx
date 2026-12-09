@@ -22,8 +22,8 @@ const G = thread as unknown as { screens: Record<string, { flows: string[]; tick
 
 const storyHref = (id: string) => `?path=/story/${id}`;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-const flowStory = (id: string) => { const f = D.flows.find((x) => x.id === id); return f ? `flows-${(f.role || "other").toLowerCase().replace(/[^a-z]+/g, "-")}--${slug(id)}` : ""; };
-const screenStory = (scr: string) => { const s = D.screens.find((x) => x.id === scr); return s ? `screens-${s.role.toLowerCase().replace(/[^a-z]+/g, "-")}--${slug(scr)}` : ""; };
+const flowStory = (id: string) => { const f = D.flows.find((x) => x.id === id); return f ? `design-system-flow-${(f.role || "other").toLowerCase().replace(/[^a-z]+/g, "-")}--${slug(id)}` : ""; };
+const screenStory = (scr: string) => { const s = D.screens.find((x) => x.id === scr); return s ? `design-system-screen-${s.role.toLowerCase().replace(/[^a-z]+/g, "-")}--${slug(scr)}` : ""; };
 const cleanName = (n: string) => n.replace(/\s*\(DEV-\d+\)$/, "");
 const STATUS: Record<Rule["status"], [string, string]> = { agreed: ["Agreed", "ok"], confirm: ["To confirm", "q"], notInTicket: ["Not in a ticket", "q"], deferred: ["Deferred", "df"] };
 const KIND: Record<string, string> = { ac: "Acceptance criterion", rule: "Rule", decision: "Decision", changed: "Changed in a comment" };

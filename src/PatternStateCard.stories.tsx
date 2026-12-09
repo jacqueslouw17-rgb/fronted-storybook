@@ -14,7 +14,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("State card", { phone: "The state card fills the width; its heading and tag stay on one line, the actions wrap under the line; balance tiles one per row.", tablet: "Balance tiles three per row from 640.", desktop: "The same; the card sits in its column at that column's width.", how: ["w-full · grid-cols-1", "sm:grid-cols-3", "column width"] })],
-   title: "Patterns/State card", parameters: { layout: "padded" } };
+   id: "design-system-state-card", title: "Patterns/State card", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

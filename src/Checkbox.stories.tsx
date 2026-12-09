@@ -12,7 +12,7 @@ import { Guidance } from "./guidance";
  * Checked / indeterminate fill with primary; focus shows a 1px ring; disabled 50%.
  * The box has no hover — hover lives on the selectable row.
  */
-const meta: Meta = { title: "Components/Checkbox", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-checkbox", title: "Components/Checkbox", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

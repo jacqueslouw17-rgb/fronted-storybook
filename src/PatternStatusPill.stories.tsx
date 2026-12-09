@@ -31,7 +31,7 @@ const TOKENS: Record<StatusTone, string> = {
 };
 
 const meta: Meta<typeof StatusPill> = {
-  title: "Components/Status Pill",
+  id: "design-system-status-pill", title: "Components/Status Pill",
   component: StatusPill,
   parameters: { layout: "padded" },
   argTypes: {

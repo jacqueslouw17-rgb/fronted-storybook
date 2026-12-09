@@ -21,7 +21,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Off-cycle run", { phone: "The card head stacks: title, then search and actions full width; rows keep name and amount, the avatar and type tag hide; the panel is full screen.", tablet: "From 640 the head is one line (search 176px), the avatar and type tag show.", desktop: "The same card at the column's width; the panel slides in from the right.", how: ["flex-col · w-full · avatar hidden", "sm:flex-row · sm:w-44 · sm:flex", "Sheet from the right"] })],
-   title: "Patterns/Off-cycle run", parameters: { layout: "padded" } };
+   id: "design-system-off-cycle-run", title: "Patterns/Off-cycle run", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

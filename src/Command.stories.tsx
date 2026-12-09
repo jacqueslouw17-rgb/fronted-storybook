@@ -16,7 +16,7 @@ import "./typography.css";
  * inside a Popover as a combobox: CommandInput (h-10) + CommandList (max-h-[200px])
  * with a Check that fades in on the selected CommandItem.
  */
-const meta: Meta = { title: "Components/Command", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-command", title: "Components/Command", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

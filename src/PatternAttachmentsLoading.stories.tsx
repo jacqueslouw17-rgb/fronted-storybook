@@ -15,7 +15,7 @@ import { phoneOf, withResponsive } from "./_patternDocs";
  */
 const meta: Meta = {
   decorators: [withResponsive("Attachments and loading", { phone: "Attachment rows fill the width, the file name truncates, the action stays visible; skeletons keep the shape of what loads.", tablet: "The same rows, with the search 176px beside the count.", desktop: "The same; the drawer around them is 360px to 520px.", how: ["min-w-0 truncate", "sm:flex-row · sm:w-44", "max-w-[520px]"] })],
-   title: "Patterns/Attachments & loading", parameters: { layout: "padded" } };
+   id: "design-system-attachments-loading", title: "Patterns/Attachments & loading", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

@@ -21,7 +21,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Settings", { phone: "Cards fill the width (max-w-full); the form's fields stack, one per row.", tablet: "Cards 520px, centred.", desktop: "The same 520px column, centred.", how: ["max-w-full", "w-[520px]", "centred"] })],
-   title: "Screens/Templates/Settings", parameters: { layout: "padded" } };
+   id: "design-system-template-settings", title: "Screens/Templates/Settings", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

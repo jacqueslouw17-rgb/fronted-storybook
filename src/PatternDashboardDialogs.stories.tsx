@@ -20,7 +20,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Dashboard dialogs", { phone: "Dialogs are full width with a margin; the buttons stack, the main one on top, each full width.", tablet: "From 640 the dialog is 448px wide; the buttons sit right, side by side.", desktop: "The same 448px dialog, centred.", how: ["flex-col-reverse · w-full", "sm:max-w-md · sm:flex-row sm:justify-end", "centred"] })],
-   title: "Patterns/Dashboard dialogs", parameters: { layout: "padded" } };
+   id: "design-system-dashboard-dialogs", title: "Patterns/Dashboard dialogs", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

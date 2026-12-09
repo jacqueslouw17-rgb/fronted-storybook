@@ -33,7 +33,7 @@ export interface ConfirmDialogProps {
 export function ConfirmDialog({ open, onCancel, onConfirm, title, description, children, confirmLabel, cancelLabel = "Cancel", tone = "default", className }: ConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={(o) => { if (!o) onCancel(); }}>
-      <AlertDialogContent data-ds="components-confirm-dialog--confirm-dialog-page" className={cn("sm:max-w-md", className)} onDismiss={onCancel}>
+      <AlertDialogContent data-ds="design-system-confirm-dialog--confirm-dialog-page" className={cn("sm:max-w-md", className)} onDismiss={onCancel}>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           {description && <AlertDialogDescription>{description}</AlertDialogDescription>}

@@ -7,7 +7,7 @@ import "./typography.css";
 
 /** Components — Text action (30 Nov). Source: src/components/patterns/text-action.tsx, the same file in the prototype
  *  (F42v83_InvoiceList: "Email Fronted support", the client's support email). */
-const meta: Meta<typeof TextAction> = { title: "Components/Text action", component: TextAction, tags: ["link", "action"], parameters: { layout: "padded" }, argTypes: { onClick: { control: false } } };
+const meta: Meta<typeof TextAction> = { id: "design-system-text-action", title: "Components/Text action", component: TextAction, tags: ["link", "action"], parameters: { layout: "padded" }, argTypes: { onClick: { control: false } } };
 export default meta;
 type Story = StoryObj<typeof TextAction>;
 const line = "text-xs text-muted-foreground";

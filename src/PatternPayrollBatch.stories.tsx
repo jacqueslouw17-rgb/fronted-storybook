@@ -16,7 +16,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Payroll batch", { phone: "The period selector centred above; the head stacks: count, search, Continue to payout full width; rows keep avatar, name and flag, amount, the pending count and chevron.", tablet: "From 640 the head is one line, the search 176px; rows as on a phone with more room for names.", desktop: "The same card at the page column's width; the row's breakdown opens in the drawer from the right.", how: ["flex-col · w-full", "sm:flex-row · sm:w-44 · sm:p-4", "Sheet from the right"] })],
-   title: "Patterns/Payroll batch", parameters: { layout: "padded" } };
+   id: "design-system-payroll-batch", title: "Patterns/Payroll batch", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

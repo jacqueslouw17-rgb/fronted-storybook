@@ -9,7 +9,7 @@ import "./typography.css";
 
 /** Components — Confirm dialog (30 Nov). Source: src/components/patterns/confirm-dialog.tsx, the same file in the
  *  prototype (F1v63_ConfirmDecisionDialog: Fronted approves on the client's behalf). The lock dialogs follow it. */
-const meta: Meta<typeof ConfirmDialog> = { title: "Components/Confirm dialog", component: ConfirmDialog, tags: ["dialog", "confirm"], parameters: { layout: "padded" }, argTypes: { onCancel: { control: false }, onConfirm: { control: false }, children: { control: false } } };
+const meta: Meta<typeof ConfirmDialog> = { id: "design-system-confirm-dialog", title: "Components/Confirm dialog", component: ConfirmDialog, tags: ["dialog", "confirm"], parameters: { layout: "padded" }, argTypes: { onCancel: { control: false }, onConfirm: { control: false }, children: { control: false } } };
 export default meta;
 type Story = StoryObj<typeof ConfirmDialog>;
 

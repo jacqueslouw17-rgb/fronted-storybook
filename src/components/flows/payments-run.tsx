@@ -12,9 +12,9 @@ import { Part } from "@/components/flows/flow-page";
 
 /** The pattern stories these layers are documented in (portalled, so they mark themselves). */
 const PANEL = {
-  review: { id: "patterns-payments-run--invoice-review", label: "Patterns/Payments Run · Invoice review" },
-  payout: { id: "patterns-payments-run--invoice-payout", label: "Patterns/Payments Run · Invoice payout" },
-  lock:   { id: "patterns-payments-run--lock-dialog", label: "Patterns/Payments Run · Lock dialog" },
+  review: { id: "design-system-payments-run--invoice-review", label: "Patterns/Payments Run · Invoice review" },
+  payout: { id: "design-system-payments-run--invoice-payout", label: "Patterns/Payments Run · Invoice payout" },
+  lock:   { id: "design-system-payments-run--lock-dialog", label: "Patterns/Payments Run · Lock dialog" },
 };
 
 /**

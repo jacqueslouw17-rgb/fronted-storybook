@@ -20,7 +20,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Payout table", { phone: "The head stacks (count, search full width); rows keep avatar, name, amount and status; the payout panel is full screen.", tablet: "From 640 the head is one line; the search 176px.", desktop: "Every column; the payout panel 440px from the right.", how: ["flex-col", "sm:flex-row · sm:w-44", "sm:w-[440px]"] })],
-   title: "Patterns/Payout table", parameters: { layout: "padded" } };
+   id: "design-system-payout-table", title: "Patterns/Payout table", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

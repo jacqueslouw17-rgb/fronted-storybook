@@ -11,7 +11,7 @@ import "./typography.css";
  * Source: fronted.com (Webflow). Components consume the SEMANTIC layer
  * (--ds-*); primitives (--p-*) are the raw ramps.
  */
-const meta: Meta = { title: "Foundations", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-tokens", title: "Foundations", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

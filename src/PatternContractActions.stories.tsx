@@ -13,7 +13,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Contract editor", { phone: "The editor toolbar wraps to a second line; every button stays reachable.", tablet: "The upload dialog is 460px wide, buttons side by side; the toast bottom right.", desktop: "The same, the editor at the contract's width.", how: ["toolbar flex (no wrap) · dialog w-full", "sm:max-w-[460px]", "toast bottom-right"] })],
-   title: "Patterns/Contract actions", parameters: { layout: "padded" }, globals: { theme: "interim" } };
+   id: "design-system-contract-actions", title: "Patterns/Contract actions", parameters: { layout: "padded" }, globals: { theme: "interim" } };
 export default meta;
 type Story = StoryObj;
 

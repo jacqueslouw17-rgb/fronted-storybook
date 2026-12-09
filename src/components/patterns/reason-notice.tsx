@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  */
 export function ReasonNotice({ who, text, className }: { who: string; text: React.ReactNode; className?: string }) {
   return (
-    <p data-ds="components-reason-notice--reason-notice-page" className={cn("rounded-md border-l-2 border-destructive/60 bg-destructive/[0.04] px-3 py-2 text-xs text-foreground", className)}>
+    <p data-ds="design-system-reason-notice--reason-notice-page" className={cn("rounded-md border-l-2 border-destructive/60 bg-destructive/[0.04] px-3 py-2 text-xs text-foreground", className)}>
       <span className="font-medium">{who}:</span> {text}
     </p>
   );

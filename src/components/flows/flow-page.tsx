@@ -25,20 +25,20 @@ export function Part({ of, children }: { of: PartInfo; children: React.ReactNode
 
 /** The components a page is built from, keyed by the data-ds mark each one renders. */
 export const COMPONENTS: Record<string, PartInfo> = {
-  wordmark: { id: "brand--brand-page", label: "Brand/Wordmark" },
-  button:   { id: "components-button--buttons", label: "Components/Button" },
-  input:    { id: "components-input--input-story", label: "Components/Input" },
-  label:    { id: "components-label--label-story", label: "Components/Label" },
-  avatar:   { id: "components-avatar--avatar-story", label: "Components/Avatar" },
-  tabs:     { id: "components-tabs--tabs-story", label: "Components/Tabs" },
-  card:     { id: "components-card--card-story", label: "Components/Card" },
-  badge:    { id: "components-badge--badges", label: "Components/Badge" },
-  skeleton: { id: "components-skeleton--skeleton-story", label: "Components/Skeleton" },
-  sheet:    { id: "components-sheet--sheet-story", label: "Components/Sheet" },
-  dialog:   { id: "components-dialog--dialog-story", label: "Components/Dialog" },
-  checkbox: { id: "components-checkbox--checkbox-story", label: "Components/Checkbox" },
-  select:   { id: "components-select--select-story", label: "Components/Select" },
-  collapsible: { id: "components-collapsible--collapsible-story", label: "Components/Collapsible" },
+  wordmark: { id: "design-system-brand--brand-page", label: "Brand/Wordmark" },
+  button:   { id: "design-system-button--buttons", label: "Components/Button" },
+  input:    { id: "design-system-input--input-story", label: "Components/Input" },
+  label:    { id: "design-system-label--label-story", label: "Components/Label" },
+  avatar:   { id: "design-system-avatar--avatar-story", label: "Components/Avatar" },
+  tabs:     { id: "design-system-tabs--tabs-story", label: "Components/Tabs" },
+  card:     { id: "design-system-card--card-story", label: "Components/Card" },
+  badge:    { id: "design-system-badge--badges", label: "Components/Badge" },
+  skeleton: { id: "design-system-skeleton--skeleton-story", label: "Components/Skeleton" },
+  sheet:    { id: "design-system-sheet--sheet-story", label: "Components/Sheet" },
+  dialog:   { id: "design-system-dialog--dialog-story", label: "Components/Dialog" },
+  checkbox: { id: "design-system-checkbox--checkbox-story", label: "Components/Checkbox" },
+  select:   { id: "design-system-select--select-story", label: "Components/Select" },
+  collapsible: { id: "design-system-collapsible--collapsible-story", label: "Components/Collapsible" },
 };
 
 type Box = { l: number; t: number; r: number; b: number };

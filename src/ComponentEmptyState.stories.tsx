@@ -7,7 +7,7 @@ import "./typography.css";
 
 /** Components — Empty state (30 Nov). Source: src/components/patterns/empty-state.tsx, the same file in the prototype
  *  (PayDashboardTabs, F42v83_InvoiceList, FinDirectInvoiceList). */
-const meta: Meta<typeof EmptyState> = { title: "Components/Empty state", component: EmptyState, tags: ["empty", "list"], parameters: { layout: "padded" }, argTypes: { action: { control: false } } };
+const meta: Meta<typeof EmptyState> = { id: "design-system-empty-state", title: "Components/Empty state", component: EmptyState, tags: ["empty", "list"], parameters: { layout: "padded" }, argTypes: { action: { control: false } } };
 export default meta;
 type Story = StoryObj<typeof EmptyState>;
 const box: React.CSSProperties = { maxWidth: 640 };

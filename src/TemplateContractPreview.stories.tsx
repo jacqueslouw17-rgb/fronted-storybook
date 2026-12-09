@@ -11,7 +11,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Contract preview", { phone: "The candidate card collapses above the contract; the contract full width; Back and Confirm at the bottom.", tablet: "The same one column, with more room for the contract.", desktop: "From 1024 the candidate card is a 320px sidebar beside the contract (700px tall, scrolls inside).", how: ["flex-col", "sm:px-8", "lg:flex-row · w-80 · lg:h-[700px]"] })],
-   title: "Screens/Templates/Contract preview", parameters: { layout: "padded" }, globals: { theme: "interim" } };
+   id: "design-system-template-contract-preview", title: "Screens/Templates/Contract preview", parameters: { layout: "padded" }, globals: { theme: "interim" } };
 export default meta;
 type Story = StoryObj;
 

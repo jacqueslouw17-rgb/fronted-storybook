@@ -17,7 +17,7 @@ import { Guidance } from "./guidance";
  * required is never marked. In checkbox/switch rows the label is `font-normal` and
  * clickable (htmlFor) so tapping the text toggles the control.
  */
-const meta: Meta = { title: "Components/Label", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-label", title: "Components/Label", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

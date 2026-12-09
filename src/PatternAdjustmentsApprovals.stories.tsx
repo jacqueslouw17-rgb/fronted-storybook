@@ -22,7 +22,7 @@ import "./typography.css";
  * More / Less toggle that reveals a definition-list detail panel (some types add an inner
  * items / coverage list). Captured verbatim from the live DOM.
  */
-const meta: Meta = { title: "Patterns/Adjustments & approvals", parameters: { layout: "padded" },
+const meta: Meta = { id: "design-system-adjustments-approvals", title: "Patterns/Adjustments & approvals", parameters: { layout: "padded" },
   decorators: [withResponsive("Adjustments and approvals", {
     phone: "Underline tabs scroll sideways in one line; each Row item stacks: name and detail, then amount and status; the detail panel opens under the row.",
     tablet: "Rows on one line from 640: name · detail (truncated), amount, status, tag; the manager's bulk bar wraps above the list.",

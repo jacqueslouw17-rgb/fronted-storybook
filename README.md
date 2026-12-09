@@ -11,8 +11,16 @@ standalone preview are gone). What is here now:
   (PageHeader, Section, DocTable, Guidelines) and `guidance.tsx` (when to use, do / don't, keyboard, a11y).
 - `src/tokens.css` / `tokens.json` — primitives (`--p-*`) and semantic tokens (`--ds-*`); `data-theme="fronted"` and
   `data-theme="interim"` (First Launch). See Foundations in the sidebar.
-- `src/component-ids.json` — a component ID per story; run `node scripts/component-ids.mjs http://localhost:6009`
-  with Storybook up after adding stories.
+- Story ids are fixed (9 Dec 2026, as Prakash suggested): every story file's meta sets
+  `id: "design-system-<name>"`, so URLs (`?path=/story/design-system-button--buttons`) don't change when a title or
+  folder does. `<name>` is the component's name in kebab case; a kind word only where names would clash:
+  components and patterns `design-system-<name>` · Foundations `design-system-tokens` · templates
+  `design-system-template-<name>` · screens `design-system-screen-<role>` (stories `--scr-201`) · flows
+  `design-system-flow-<role>` (stories `--flw-015`) · docs pages `design-system-<page>`. The variant after `--` is the
+  story's export name. The "Component ID" tag on a component, pattern or template story is that full story id.
+  `node scripts/component-ids.mjs` checks every story file has a unique id (run it after adding a story file) and writes
+  the redirect in `.storybook/manager-head.html` / `preview-head.html`, which sends old links (title-derived ids and the
+  old random IDs like `button-default-9001`, in `src/story-id-redirects.json`, frozen) to the new ids.
 
 Run: `npx storybook dev -p 6009` (the canvas and agents expect :6009; `npm run storybook` uses 6006). Build:
 `npm run build-storybook`.

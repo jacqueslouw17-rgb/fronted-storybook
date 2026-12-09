@@ -8,7 +8,7 @@ import "./typography.css";
 
 /** Components — Stat tile (30 Nov). Source: src/components/patterns/stat-tile.tsx, the same file in the prototype
  *  (cadana/CadanaPayoutsDash: the balance per currency). */
-const meta: Meta<typeof StatTile> = { title: "Components/Stat tile", component: StatTile, tags: ["tile", "kpi", "summary"], parameters: { layout: "padded" }, argTypes: { icon: { control: false } } };
+const meta: Meta<typeof StatTile> = { id: "design-system-stat-tile", title: "Components/Stat tile", component: StatTile, tags: ["tile", "kpi", "summary"], parameters: { layout: "padded" }, argTypes: { icon: { control: false } } };
 export default meta;
 type Story = StoryObj<typeof StatTile>;
 

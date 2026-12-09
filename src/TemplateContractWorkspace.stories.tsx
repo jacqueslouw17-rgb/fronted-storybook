@@ -12,7 +12,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Contract workspace", { phone: "Sections stack full width; fields one per row; Review agreement full width.", tablet: "Sections full width; inputs h-10, text-sm.", desktop: "From 1024 the form sits beside the candidate card.", how: ["flex-col", "sm:h-10 · sm:text-sm · sm:p-6", "lg:flex-row"] })],
-   title: "Screens/Templates/Contract workspace", parameters: { layout: "padded" }, globals: { theme: "interim" } };
+   id: "design-system-template-contract-workspace", title: "Screens/Templates/Contract workspace", parameters: { layout: "padded" }, globals: { theme: "interim" } };
 export default meta;
 type Story = StoryObj;
 

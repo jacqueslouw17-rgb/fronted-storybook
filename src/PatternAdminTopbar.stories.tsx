@@ -12,7 +12,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Admin topbar", { phone: "h-14, px-3; the back button 32px; the company switcher 140px with its name truncated; the avatar menu on the right.", tablet: "From 640: h-16, px-6, the switcher 280px, back button 40px.", desktop: "The same bar, pinned to the top (fixed) across the page.", how: ["h-14 · w-[140px] · h-8 w-8", "sm:h-16 · sm:w-[280px] · sm:h-10 sm:w-10", "fixed left-0 right-0"] })],
-   title: "Patterns/Admin topbar", parameters: { layout: "padded" } };
+   id: "design-system-admin-topbar", title: "Patterns/Admin topbar", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

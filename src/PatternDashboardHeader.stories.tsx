@@ -12,7 +12,7 @@ import "./typography.css";
  * Acme Corp", role-free, then Workers | Invoices | Payments (Fronted) or Workers | Approvals | Payments (the client).
  */
 const meta: Meta = {
-  title: "Patterns/Dashboard header", parameters: { layout: "padded" },
+  id: "design-system-dashboard-header", title: "Patterns/Dashboard header", parameters: { layout: "padded" },
   decorators: [withResponsive("Dashboard header", {
     phone: "The greeting wraps to two lines at text-xl; the switch fills the width (max-w-full), three equal tabs.",
     tablet: "Greeting text-2xl on one line; the switch 380px, centred.",

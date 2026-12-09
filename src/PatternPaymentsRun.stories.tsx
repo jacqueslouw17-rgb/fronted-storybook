@@ -16,7 +16,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Review table", { phone: "The table's head stacks: the count, search full width, then Continue to payout full width; each row keeps avatar, name (truncated), amount, pending count and chevron; the invoice panel is full screen.", tablet: "From 640 the head is one line: count left, search (176px) and the button right; the panel slides in from the right.", desktop: "Every column at full width; the invoice panel 440px from the right.", how: ["flex-col · w-full", "sm:flex-row sm:justify-between · sm:w-44", "Sheet sm:max-w-[440px]"] })],
-   title: "Patterns/Payments run", parameters: { layout: "padded" }, globals: { theme: "interim" } };
+   id: "design-system-payments-run", title: "Patterns/Payments run", parameters: { layout: "padded" }, globals: { theme: "interim" } };
 export default meta;
 type Story = StoryObj;
 

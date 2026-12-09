@@ -11,7 +11,7 @@ import "./typography.css";
  * demofronted.live is gone: the prototype is what's built.
  */
 const meta: Meta<typeof Segmented> = {
-  title: "Components/Segmented toggle",
+  id: "design-system-segmented-toggle", title: "Components/Segmented toggle",
   component: Segmented,
   parameters: { layout: "padded" },
   tags: ["choice", "toggle", "radio"],

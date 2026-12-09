@@ -6,7 +6,7 @@ import "./tokens.css";
 import "./typography.css";
 
 /** Components — Reason notice (30 Nov). Was F63_ReasonNote; the same file in the prototype. */
-const meta: Meta<typeof ReasonNotice> = { title: "Components/Reason notice", component: ReasonNotice, tags: ["notice", "status"], parameters: { layout: "padded" } };
+const meta: Meta<typeof ReasonNotice> = { id: "design-system-reason-notice", title: "Components/Reason notice", component: ReasonNotice, tags: ["notice", "status"], parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj<typeof ReasonNotice>;
 

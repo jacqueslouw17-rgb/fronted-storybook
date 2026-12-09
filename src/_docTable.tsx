@@ -36,7 +36,7 @@ export function ResponsiveChip() { return <span>Responsive</span>; }
 type GT = { components: Record<string, { key: string; name: string; kind: string; stories: { story: string; id: string | null }[]; tokens: string[]; screens: string[] }>; screens: Record<string, { id: string; name: string; role: string }> };
 const GTD = thread as unknown as GT;
 const storyNow = () => { try { return new URLSearchParams(window.location.search).get("id") || ""; } catch { return ""; } };
-const screenStoryOf = (s: { id: string; role: string }) => `screens-${s.role.toLowerCase().replace(/[^a-z]+/g, "-")}--${s.id.toLowerCase()}`;
+const screenStoryOf = (s: { id: string; role: string }) => `design-system-screen-${s.role.toLowerCase().replace(/[^a-z]+/g, "-")}--${s.id.toLowerCase()}`;
 /* Used on (30 Nov, show don't tell): the screens this component is on, as thumbnails that open the screen's page; the
    tokens it uses fold away under them */
 function Facts() {

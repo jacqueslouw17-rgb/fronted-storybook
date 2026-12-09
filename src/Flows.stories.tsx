@@ -7,7 +7,7 @@ import sf from "./data/screens-flows.json";
  * Flows · Overview (30 Nov, was "Product Flows"): every main flow by role, its flow ID on the right, each opening its own
  * page under Flows/<role>; then the prototype builds the flows run in. In the screen pages' look.
  */
-const meta: Meta = { title: "Flows/Overview", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } } };
+const meta: Meta = { id: "design-system-flow-overview", title: "Flows/Overview", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } } };
 export default meta;
 type Story = StoryObj;
 
@@ -15,7 +15,7 @@ type F = { id: string; name: string; role?: string; goal: string; steps: { img: 
 const FLOWS = (sf as unknown as { flows: F[] }).flows;
 const ROLES = ["Contractor", "Employee", "Client admin", "Fronted admin", "Internal", "Other"];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
-const story = (f: F) => `?path=/story/flows-${slug(f.role || "other")}--${f.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const story = (f: F) => `?path=/story/design-system-flow-${slug(f.role || "other")}--${f.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const clean = (n: string) => n.replace(/\s*\(DEV-\d+\)$/, "");
 
 const FL_CSS = `

@@ -8,7 +8,7 @@ import "./typography.css";
 /**
  * Components — Feedback Bubble (verbatim from components/FeedbackBubble.tsx).
  */
-const meta: Meta = { title: "Components/Feedback Bubble", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-feedback-bubble", title: "Components/Feedback Bubble", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

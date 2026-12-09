@@ -21,7 +21,7 @@ import "./typography.css";
  * of past invoices with status badges). Markup verbatim from source — status colours
  * kept exactly (paid = emerald); primary text uses text-emphasis per the a11y swap.
  */
-const meta: Meta = { title: "Patterns/Contractor invoicing", parameters: { layout: "padded" },
+const meta: Meta = { id: "design-system-contractor-invoicing", title: "Patterns/Contractor invoicing", parameters: { layout: "padded" },
   decorators: [withResponsive("Contractor invoicing", {
     phone: "Rows keep one line: chip, title and detail (truncated), amount, chevron; the status pill hides (the detail says it). A row opens the paid invoice full screen.",
     tablet: "The status pill shows beside the amount; rows px-4; the panel slides in from the right.",

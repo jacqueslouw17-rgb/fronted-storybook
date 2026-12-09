@@ -10,7 +10,7 @@ import "./typography.css";
  * Screens/Templates — Contract review: the last step of drafting, every drafted contract then Send for signature
  * (contract-flow/ContractReviewBoard, F1 v6.1).
  */
-const meta: Meta = { title: "Screens/Templates/Contract review", parameters: { layout: "padded" }, globals: { theme: "interim" },
+const meta: Meta = { id: "design-system-template-contract-review", title: "Screens/Templates/Contract review", parameters: { layout: "padded" }, globals: { theme: "interim" },
   decorators: [withResponsive("Review board", {
     phone: "One card per contract, full width; name and fee stack; Previous and Send for signature full width at the bottom.",
     tablet: "Cards full width in one column; the buttons sit right, side by side.",

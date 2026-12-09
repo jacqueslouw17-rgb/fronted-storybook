@@ -8,7 +8,7 @@ import { Typography, type TypographyColor, type TypographyVariant } from "./typo
  * everything else in Inter; sizes and line heights from typography.css, colour from semantic tokens.
  */
 const meta: Meta<typeof Typography> = {
-  title: "Components/Typography",
+  id: "design-system-typography", title: "Components/Typography",
   component: Typography,
   tags: ["autodocs", "text", "heading", "body", "label", "caption", "atom"],
   parameters: { layout: "padded" },

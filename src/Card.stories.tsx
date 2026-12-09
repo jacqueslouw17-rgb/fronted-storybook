@@ -19,7 +19,7 @@ import "./typography.css";
  *   1. Section container  rounded-xl border-border/40 bg-card/20 !shadow-none  (~30×)
  *   2. Worker card        border-border/40 bg-card group/wcard  (pipeline column)
  */
-const meta: Meta = { title: "Components/Card", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-card", title: "Components/Card", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

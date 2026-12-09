@@ -14,7 +14,7 @@ import "./typography.css";
  * then the chosen tab's content. The frame itself is AdminDashboardShell, from F1v61/F1v63_FrontedAdminDashboard.
  */
 const meta: Meta = {
-  title: "Screens/Templates/Admin dashboard", parameters: { layout: "padded" },
+  id: "design-system-template-admin-dashboard", title: "Screens/Templates/Admin dashboard", parameters: { layout: "padded" },
   decorators: [withResponsive("Admin dashboard", {
     phone: "Topbar h-14 with the company switcher at 140px; content full width with page padding; the switch fills the width.",
     tablet: "Topbar h-16, switcher 280px; content full width.",

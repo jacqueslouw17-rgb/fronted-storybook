@@ -14,7 +14,7 @@ import "./typography.css";
 export const ReadOnlyCard = ({ title, rows }: { title?: string; rows: [string, string][] }) => <DetailsList title={title} rows={rows} />;
 
 const meta: Meta<typeof ReadOnlyCard> = {
-  title: "Components/Read-only details card",
+  id: "design-system-read-only-details-card", title: "Components/Read-only details card",
   component: ReadOnlyCard,
   parameters: { layout: "padded" },
 };

@@ -64,7 +64,7 @@ export function InvoiceMustShow({ billTo, line, vat, note, title = "Your invoice
   const [open, setOpen] = React.useState(!collapsible || defaultOpen);
   React.useEffect(() => { if (!all) return; const t = window.setTimeout(() => setAll(false), 1500); return () => window.clearTimeout(t); }, [all]);
   return (
-    <div className={className} data-ds="patterns-invoice-upload--invoice-upload-page">
+    <div className={className} data-ds="design-system-invoice-upload--invoice-upload-page">
       <section aria-label={title} className="rounded-xl border border-border/60 bg-card shadow-sm">
         <div className={cn("flex items-center justify-between gap-3 px-4 py-2.5", open && "border-b border-border/50")}>
           {collapsible ? (
@@ -246,7 +246,7 @@ export function InvoiceUploadCard({ facts, sub, note, inputId, accept, hint, sta
   const b = facts?.billTo;
 
   return (
-    <section aria-label={facts ? "Your invoice must show" : "Upload your invoice"} data-state={s} data-ds="patterns-invoice-upload--invoice-upload-page"
+    <section aria-label={facts ? "Your invoice must show" : "Upload your invoice"} data-state={s} data-ds="design-system-invoice-upload--invoice-upload-page"
       onDragOver={(e) => { e.preventDefault(); if (s !== "uploading") setOver(true); }}
       onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
       onDrop={(e) => { e.preventDefault(); setOver(false); if (s !== "uploading") take(e.dataTransfer.files); }}

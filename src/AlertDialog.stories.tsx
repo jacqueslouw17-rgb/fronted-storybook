@@ -16,7 +16,7 @@ import "./typography.css";
  *   • Reject request (F6 approvals) — destructive action + a required reason textarea.
  * A custom ✕ close (top-4 right-4) + onOverlayClick both dismiss.
  */
-const meta: Meta = { title: "Components/Alert Dialog", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-alert-dialog", title: "Components/Alert Dialog", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

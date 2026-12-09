@@ -12,7 +12,7 @@ import "./typography.css";
  * payroll rows and the signed-in user (top-right). No photo avatars. A brand tint
  * (bg-primary/10) appears only in Team Members / Roles views.
  */
-const meta: Meta = { title: "Components/Avatar", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-avatar", title: "Components/Avatar", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

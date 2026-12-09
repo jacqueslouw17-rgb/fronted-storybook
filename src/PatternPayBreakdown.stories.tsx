@@ -17,7 +17,7 @@ import { phoneOf, withResponsive } from "./_patternDocs";
  */
 const meta: Meta = {
   decorators: [withResponsive("Pay breakdown", { phone: "One column: label left, amount right, long labels wrap; the total stays at the bottom.", tablet: "The same, up to 380px wide in its drawer.", desktop: "The same 380px column in the drawer.", how: ["flex justify-between", "max-w-[380px]", "in the drawer"] })],
-   title: "Patterns/Pay breakdown", parameters: { layout: "padded" } };
+   id: "design-system-pay-breakdown", title: "Patterns/Pay breakdown", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

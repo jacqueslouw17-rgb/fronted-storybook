@@ -24,7 +24,7 @@ export interface SegmentedProps {
 export function Segmented({ options, value, onChange, label, id, disabled, className }: SegmentedProps) {
   return (
     <RadioGroupPrimitive.Root id={id} value={value ?? ""} onValueChange={onChange} aria-label={label} disabled={disabled}
-      data-ds="components-segmented-toggle--segmented-toggle-page"
+      data-ds="design-system-segmented-toggle--segmented-toggle-page"
       className={cn("inline-flex gap-1 rounded-lg border border-border/70 bg-background p-0.5", disabled && "opacity-60", className)}>
       {options.map((o) => (
         <RadioGroupPrimitive.Item key={o.value} value={o.value}

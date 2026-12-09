@@ -7,7 +7,7 @@ import "./typography.css";
 
 /** Components — Tag (30 Nov). Source: src/components/patterns/tag.tsx, the same file in the prototype (the invoice
  *  form's "Optional": F42v83_InvoiceWorkspace, PfmInvoiceWorkspace, DirectInvoiceWorkspace). */
-const meta: Meta<typeof Tag> = { title: "Components/Tag", component: Tag, tags: ["label", "tag"], parameters: { layout: "padded" } };
+const meta: Meta<typeof Tag> = { id: "design-system-tag", title: "Components/Tag", component: Tag, tags: ["label", "tag"], parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj<typeof Tag>;
 const label: React.CSSProperties = { display: "flex", alignItems: "center", gap: 6 };

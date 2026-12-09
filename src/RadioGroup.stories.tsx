@@ -12,7 +12,7 @@ import { Guidance } from "./guidance";
  * Single choice from a small set — verbatim from the worker onboarding "device
  * provided?" step. Label is font-normal and clickable; selected shows a filled dot.
  */
-const meta: Meta = { title: "Components/Radio Group", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-radio-group", title: "Components/Radio Group", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

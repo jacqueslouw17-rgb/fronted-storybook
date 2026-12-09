@@ -21,7 +21,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Worker onboarding", { phone: "The form fills the width (max-w-full); one section open at a time, fields full width.", tablet: "The form is 560px, centred.", desktop: "The same 560px column under the frosted header.", how: ["max-w-full", "w-[560px]", "centred"] })],
-   title: "Screens/Templates/Worker onboarding", parameters: { layout: "padded" } };
+   id: "design-system-template-worker-onboarding", title: "Screens/Templates/Worker onboarding", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

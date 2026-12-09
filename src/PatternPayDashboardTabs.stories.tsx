@@ -9,11 +9,11 @@ import "./typography.css";
 /**
  * Patterns — Payout Invoice Tabs (the Pay Dashboard tabs): To do | In progress | Done with the same rows on the
  * contractor's, the employee's and Cadana's contractor dashboards. Verbatim from pay-dashboard/PayDashboardTabs.
- * The title and export match the prototype's data-ds="patterns-payout-invoice-tabs--payout-invoice-tabs".
+ * The title and export match the prototype's data-ds="design-system-payout-invoice-tabs--payout-invoice-tabs".
  */
 const meta: Meta = {
   decorators: [withResponsive("Payout invoice tabs", { phone: "Underline tabs scroll in one line; each Row item stacks: title and meta, amount and status, then the button full width.", tablet: "Rows on one line from 640; the button 104px.", desktop: "The same list in the dashboard column.", how: ["overflow-x-auto · flex-wrap · h-9 w-full", "sm:flex-nowrap · sm:min-w-[104px]", "p-5"] })],
-   title: "Patterns/Payout invoice tabs", parameters: { layout: "padded" } };
+   id: "design-system-payout-invoice-tabs", title: "Patterns/Payout invoice tabs", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

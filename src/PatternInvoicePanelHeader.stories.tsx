@@ -13,7 +13,7 @@ import "./typography.css";
  * ClassificationPanelHeader. Shown in a static Sheet root so SheetTitle has its dialog context; nothing portals.
  */
 const meta: Meta<typeof InvoicePanelHeader> = {
-  title: "Components/Invoice Panel Header",
+  id: "design-system-invoice-panel-header", title: "Components/Invoice Panel Header",
   component: InvoicePanelHeader,
   parameters: { layout: "padded" },
   argTypes: {

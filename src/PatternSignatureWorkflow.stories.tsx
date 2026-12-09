@@ -18,7 +18,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Signature workflow", { phone: "The drawer is full screen; each signature step is a full-width row: icon, step, line, then its action (Sign, Resend) on the right.", tablet: "The drawer is 576px from the right.", desktop: "The same 576px drawer over the pipeline.", how: ["Sheet w-full", "w-[576px]", "Sheet side right"] })],
-   title: "Patterns/Signature workflow", parameters: { layout: "padded" } };
+   id: "design-system-signature-workflow", title: "Patterns/Signature workflow", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

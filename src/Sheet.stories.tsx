@@ -16,7 +16,7 @@ import "./typography.css";
  * ([&>button.absolute]:top-[19px] right-5), sets width per drawer and p-0 with a flex
  * column for a sticky header + scrolling body + footer.
  */
-const meta: Meta = { title: "Components/Sheet", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-sheet", title: "Components/Sheet", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

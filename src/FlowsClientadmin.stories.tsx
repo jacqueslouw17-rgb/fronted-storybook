@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { FlowPage } from "./_screensFlows";
 
-const meta: Meta = { title: "Flows/Client admin", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } }, tags: ["flow"] };
+const meta: Meta = { id: "design-system-flow-client-admin", title: "Flows/Client admin", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } }, tags: ["flow"] };
 export default meta;
 type Story = StoryObj;
 

@@ -13,7 +13,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Invoice upload", { phone: "The facts (bill to, line, VAT) stack above the drop area; each value keeps its copy button; the drop area fills the width.", tablet: "From 640 the facts and the drop area sit side by side.", desktop: "The same, in the invoice panel's column.", how: ["flex-col", "sm:flex-row sm:items-center sm:gap-4", "max-w-[360px] facts"] })],
-   title: "Patterns/Invoice upload", parameters: { layout: "padded" } };
+   id: "design-system-invoice-upload", title: "Patterns/Invoice upload", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

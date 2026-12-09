@@ -13,7 +13,7 @@ import sf from "./data/screens-flows.json";
  * Introduction (30 Nov, in the screen pages' look): the front door. Live counts from the golden thread and the screens and
  * flows data plus Storybook's own index, then the layers in order, each a row with its count, and the two brands.
  */
-const meta: Meta = { title: "Introduction", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } } };
+const meta: Meta = { id: "design-system-introduction", title: "Introduction", parameters: { layout: "fullscreen", options: { showPanel: false }, controls: { disable: true } } };
 export default meta;
 type Story = StoryObj;
 
@@ -64,20 +64,20 @@ function Intro() {
   const nTpl = titles("Screens/Templates/").length;
   const nFlows = SF.flows.length, nWays = SF.flows.reduce((n, f) => n + (f.ways || []).length, 0);
   const stats: [number | string, string, string][] = [
-    [Object.keys(G.tokens).length, "Tokens", "foundations--colors"],
-    [nComp, "Components", first("Components/", "components-button--buttons")],
+    [Object.keys(G.tokens).length, "Tokens", "design-system-tokens--colors"],
+    [nComp, "Components", first("Components/", "design-system-button--buttons")],
     [nPat, "Patterns", first("Patterns/", "patterns-status-pill--status-pill-page")],
-    [nTpl || "–", "Templates", first("Screens/Templates/", "screens-templates-login--login")],
-    [SF.screens.length, "Screens", "screens-contractor--scr-101"],
-    [nFlows, "Flows", first("Flows/", "flows-contractor--flw-011")],
+    [nTpl || "–", "Templates", first("Screens/Templates/", "design-system-template-login--login")],
+    [SF.screens.length, "Screens", "design-system-screen-contractor--scr-101"],
+    [nFlows, "Flows", first("Flows/", "design-system-flow-contractor--flw-011")],
   ];
   const layers: [string, string, string, string][] = [
-    ["Foundations", "Colour, type, spacing, radii, elevation, icons, responsive, themes", Object.keys(G.tokens).length + " tokens", "foundations--colors"],
-    ["Components", "The parts every screen is built from: row item, tabs, status, notices, inputs", nComp + " pages", first("Components/", "components-button--buttons")],
+    ["Foundations", "Colour, type, spacing, radii, elevation, icons, responsive, themes", Object.keys(G.tokens).length + " tokens", "design-system-tokens--colors"],
+    ["Components", "The parts every screen is built from: row item, tabs, status, notices, inputs", nComp + " pages", first("Components/", "design-system-button--buttons")],
     ["Patterns", "Parts reused across screens: lists with tabs, panels, tables, run steps", nPat + " pages", first("Patterns/", "patterns-status-pill--status-pill-page")],
-    ["Templates", "Whole pages put together from patterns", (nTpl || "–") + " pages", first("Screens/Templates/", "screens-templates-login--login")],
-    ["Screens", "Every screen ID with its states, Spec, rules and components", SF.screens.length + " screens", "screens-contractor--scr-101"],
-    ["Flows", "Every flow ID, step by step, with its subflows and edge cases", `${nFlows} flows · ${nWays} branches`, first("Flows/", "flows-contractor--flw-011")],
+    ["Templates", "Whole pages put together from patterns", (nTpl || "–") + " pages", first("Screens/Templates/", "design-system-template-login--login")],
+    ["Screens", "Every screen ID with its states, Spec, rules and components", SF.screens.length + " screens", "design-system-screen-contractor--scr-101"],
+    ["Flows", "Every flow ID, step by step, with its subflows and edge cases", `${nFlows} flows · ${nWays} branches`, first("Flows/", "design-system-flow-contractor--flw-011")],
   ];
   const flowImgs = stepsOf("FLW-011");
   const THUMB: Record<string, React.ReactNode> = {
@@ -88,7 +88,7 @@ function Intro() {
     Screens: imgOf("SCR-101") ? <img src={imgOf("SCR-101") as string} alt="" loading="lazy" /> : null,
     Flows: <div className="in-strip">{flowImgs.map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</div>,
   };
-  const more: [string, string][] = [["Brand", "brand--brand-page"], ["Principles", "design-strategy--overview"], ["Inventory", "inventory--page"], ["Governance", "governance--overview"]];
+  const more: [string, string][] = [["Brand", "design-system-brand--brand-page"], ["Principles", "design-system-design-strategy--overview"], ["Inventory", "design-system-inventory--page"], ["Governance", "design-system-governance--overview"]];
   return (
     <LookPage eyebrow={["Fronted design system", "Two brands"]} title="Fronted design system"
       lead="Foundations to flows, the same code the prototype runs."

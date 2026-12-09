@@ -254,7 +254,7 @@ const loadThumbs = () => (THUMBS = THUMBS || import("./data/screens-flows.json")
   const d = (m as unknown as { default: { screens: { id: string; role: string; name: string; states: { img: string | null }[] }[] } }).default;
   return Object.fromEntries(d.screens.map((s) => [s.id, { id: s.id, role: s.role, name: s.name, img: (s.states.find((x) => x.img) || { img: null }).img }]));
 }));
-const screenStory = (s: { id: string; role: string }) => `screens-${s.role.toLowerCase().replace(/[^a-z]+/g, "-")}--${s.id.toLowerCase()}`;
+const screenStory = (s: { id: string; role: string }) => `design-system-screen-${s.role.toLowerCase().replace(/[^a-z]+/g, "-")}--${s.id.toLowerCase()}`;
 
 export function UsedOn({ ids }: { ids: string[] }) {
   const [t, setT] = React.useState<Record<string, ScreenThumb> | null>(null);

@@ -20,7 +20,7 @@ import { Guidance } from "./guidance";
  * grouped sections — Active Runs, Off-Cycle Batches, a Create Off-Cycle Batch form,
  * and paid History. Every className below is copied verbatim from the flow source.
  */
-const meta: Meta = { title: "Components/Popover", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-popover", title: "Components/Popover", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

@@ -9,7 +9,7 @@ import "./typography.css";
 /** Components — Row item (30 Nov). One row of a list, as DPD07 draws it. Source: src/components/patterns/row-item.tsx,
  *  the same file in the prototype (PayDashboardTabs, F42v83_InvoiceList with &rowstatus=1). */
 const meta: Meta<typeof RowItem> = {
-  title: "Components/Row item",
+  id: "design-system-row-item", title: "Components/Row item",
   component: RowItem,
   tags: ["list-item", "row", "status"],
   parameters: { layout: "padded" },

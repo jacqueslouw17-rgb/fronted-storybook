@@ -9,7 +9,7 @@ import "./typography.css";
  * versioning, ownership and the definition of done. The "we operate a system,
  * not a folder of components" layer.
  */
-const meta: Meta = { title: "Governance", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-governance", title: "Governance", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

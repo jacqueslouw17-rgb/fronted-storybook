@@ -16,7 +16,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Login", { phone: "The glass card fills the width with a margin; fields and the button full width.", tablet: "The card is 448px, centred on the gradient.", desktop: "The same 448px card, centred.", how: ["w-full", "max-w-md", "centred"] })],
-   title: "Screens/Templates/Login", parameters: { layout: "padded" } };
+   id: "design-system-template-login", title: "Screens/Templates/Login", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

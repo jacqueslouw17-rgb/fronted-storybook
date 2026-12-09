@@ -13,7 +13,7 @@ import "./typography.css";
  * The kebab / actions menu. Content min-width tracks the number of items
  * (min-w-[140px]–[200px] in the flows). Destructive items use text-destructive.
  */
-const meta: Meta = { title: "Components/Dropdown Menu", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-dropdown-menu", title: "Components/Dropdown Menu", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

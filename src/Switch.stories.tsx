@@ -13,7 +13,7 @@ import { Guidance } from "./guidance";
  * `<Switch checked onCheckedChange />` — usually paired with a label in a row.
  * On = bg-primary, off = bg-input; the thumb slides.
  */
-const meta: Meta = { title: "Components/Switch", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-switch", title: "Components/Switch", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

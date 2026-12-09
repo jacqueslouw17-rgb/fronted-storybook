@@ -14,7 +14,7 @@ import "./typography.css";
  * F1v6_ApproveConfirmationModal: sm:max-w-sm p-5 sm:p-6, left-aligned header, flex-row
  * footer. DialogContent ships the ✕ close in the top-right by default.
  */
-const meta: Meta = { title: "Components/Dialog", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-dialog", title: "Components/Dialog", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

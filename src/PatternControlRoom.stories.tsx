@@ -17,7 +17,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("KPI tiles", { phone: "Tiles one per row; pipeline cards keep their 184px width and sit two per row; To do full width.", tablet: "Tiles three per row, then two.", desktop: "Five tiles in one row (the whole room is Screens/Templates/Control room).", how: ["repeat(auto-fit, minmax(180px, 1fr))", "same", "same"] })],
-   title: "Patterns/Control room", tags: ["dashboard", "pipeline", "kpi", "filter", "list"], parameters: { layout: "padded" } };
+   id: "design-system-control-room", title: "Patterns/Control room", tags: ["dashboard", "pipeline", "kpi", "filter", "list"], parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

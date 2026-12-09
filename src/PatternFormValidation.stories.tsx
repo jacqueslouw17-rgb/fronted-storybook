@@ -14,7 +14,7 @@ import "./typography.css";
  * with a missing field and scrolls to it. In the prototype: src/components/flows/shared/requiredFields.ts
  * (useRequiredFields) with data-field / data-invalid on each field; first used on the add-to-Ready-to-pay form.
  */
-const meta: Meta = { title: "Patterns/Form Validation", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-form-validation", title: "Patterns/Form Validation", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

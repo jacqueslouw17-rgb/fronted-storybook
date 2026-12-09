@@ -21,6 +21,6 @@ export interface TextActionProps {
 export function TextAction({ children, onClick, href, external, className, testId }: TextActionProps) {
   const cls = cn("-my-1.5 inline-block py-1.5 font-medium text-primary hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:my-0 sm:py-0", className);
   return href
-    ? <a data-ds="components-text-action--text-action-page" data-testid={testId} href={href} onClick={onClick} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{children}</a>
-    : <button data-ds="components-text-action--text-action-page" data-testid={testId} type="button" onClick={onClick} className={cls}>{children}</button>;
+    ? <a data-ds="design-system-text-action--text-action-page" data-testid={testId} href={href} onClick={onClick} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{children}</a>
+    : <button data-ds="design-system-text-action--text-action-page" data-testid={testId} type="button" onClick={onClick} className={cls}>{children}</button>;
 }

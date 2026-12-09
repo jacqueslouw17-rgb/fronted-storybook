@@ -11,7 +11,7 @@ import { Guidance } from "./guidance";
  * The thin divider. Used bare — <Separator /> — horizontal by default (1px bg-border),
  * vertical for inline separation.
  */
-const meta: Meta = { title: "Components/Separator", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-separator", title: "Components/Separator", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

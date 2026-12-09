@@ -11,7 +11,7 @@ import { Guidance } from "./guidance";
  * The flows use a custom labelled bar (not the Radix <Progress>): a h-1.5 bg-muted/40
  * track whose fill is bg-primary in progress, bg-accent-green-text when complete.
  */
-const meta: Meta = { title: "Components/Progress", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-progress", title: "Components/Progress", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

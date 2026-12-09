@@ -14,7 +14,7 @@ export function GroupHeader({ title, count, action, className, testId }: {
   testId?: string;
 }) {
   return (
-    <div data-ds="components-group-header--group-header-page" data-testid={testId} className={cn("flex items-center justify-between gap-3 px-1 py-1.5 text-xs", className)}>
+    <div data-ds="design-system-group-header--group-header-page" data-testid={testId} className={cn("flex items-center justify-between gap-3 px-1 py-1.5 text-xs", className)}>
       <span className="flex min-w-0 items-baseline gap-2">
         <span className="truncate font-medium text-foreground">{title}</span>
         {count != null && <span className="shrink-0 tabular-nums text-muted-foreground">{count}</span>}

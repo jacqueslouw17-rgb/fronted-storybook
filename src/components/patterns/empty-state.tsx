@@ -15,7 +15,7 @@ export function EmptyState({ children, action, className, testId }: {
   testId?: string;
 }) {
   return (
-    <div data-ds="components-empty-state--empty-state-page" data-testid={testId}
+    <div data-ds="design-system-empty-state--empty-state-page" data-testid={testId}
       className={cn("rounded-lg border border-dashed border-border/50 px-4 py-6 text-center text-sm text-muted-foreground", className)}>
       <p>{children}</p>
       {action && <button type="button" onClick={action.onClick} className="mt-1.5 text-xs font-medium text-primary hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{action.label}</button>}

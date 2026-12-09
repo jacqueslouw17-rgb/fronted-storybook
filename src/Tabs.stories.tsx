@@ -12,7 +12,7 @@ import { Guidance } from "./guidance";
  * Section switcher. TabsList is h-8 bg-muted/30 p-0.5 (scrollable on mobile). Two
  * active styles: neutral (bg-background) and primary-highlighted (bg-primary/[0.08]).
  */
-const meta: Meta = { title: "Components/Tabs", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-tabs", title: "Components/Tabs", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 
@@ -83,7 +83,7 @@ export const PillTabsPage: Story = {
       <PageHeader category="Components" status="Beta" title="Pill tabs"
         lead="Primary tabs: switch between kinds of content on a page (Invoices | Employee requests). A rounded track; the chosen one is a white pill. One row of them per page, at the top of what they switch."
         meta="src/components/patterns/tabs.tsx · PillTabs" 
-        hero={<Pill items={[{ value: "inv", label: "Invoices", count: 4 }, { value: "req", label: "Employee requests", count: 2 }]} />} phoneStory="components-tabs--phone" />
+        hero={<Pill items={[{ value: "inv", label: "Invoices", count: 4 }, { value: "req", label: "Employee requests", count: 2 }]} />} phoneStory="design-system-tabs--phone" />
       <Section title="States">
         <DocTable head={["State", "Example", "Notes"]} wLast={240} rows={[
           ["Two kinds", <Pill items={[{ value: "inv", label: "Invoices", count: 4 }, { value: "req", label: "Employee requests", count: 2 }]} />, "Client admin's Approvals (F63_ApprovalsSwitch)"],
@@ -105,7 +105,7 @@ export const UnderlineTabsPage: Story = {
       <PageHeader category="Components" status="Beta" title="Underline tabs"
         lead="Secondary tabs: filter one list by status. Text with a thin underline under the chosen one, each with its count. Lighter than pill tabs, so they sit under them when a page has both."
         meta="src/components/patterns/tabs.tsx · UnderlineTabs (was F63_STATUS_FILTER)" 
-        hero={<Underline items={PAY} />} phoneStory="components-tabs--phone" />
+        hero={<Underline items={PAY} />} phoneStory="design-system-tabs--phone" />
       <Section title="States">
         <DocTable head={["State", "Example", "Notes"]} wLast={240} rows={[
           ["Pay Dashboard", <Underline items={PAY} />, "To do | In progress | Done (DPD07)"],

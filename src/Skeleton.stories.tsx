@@ -11,7 +11,7 @@ import { Guidance } from "./guidance";
  * Loading placeholder — animate-pulse rounded-md bg-muted. Sized to the content it
  * stands in for; compose whole layouts, not single bars.
  */
-const meta: Meta = { title: "Components/Skeleton", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-skeleton", title: "Components/Skeleton", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

@@ -1,27 +1,59 @@
-/* Component IDs: every story under Components/ and Patterns/ gets one, as <component>-<variant>-<4 digits>
-   (e.g. accordion-expand-4821), kept in src/component-ids.json. An ID never changes once given; new stories get
-   one the next time this runs. Run with Storybook up: node scripts/component-ids.mjs [http://localhost:6009] */
+/* Story ids (9 Dec 2026, as Prakash suggested): every story file fixes its Storybook id in its meta, so URLs and story
+   ids never change when a title or folder does:
+     const meta: Meta = { id: "design-system-button", title: "Components/Button", ... };
+   Story ids are then <meta id>--<export name>, e.g. design-system-button--buttons, and that full story id is the
+   "Component ID" tag on component, pattern and template stories (.storybook/preview.ts).
+
+   The rule, one for everything: "design-system-" + the kebab-case name of the component, pattern, page, screen or flow
+   (today's name; the layer folder is not in it). A kind word only where names would clash:
+     components, patterns   design-system-<name>              design-system-status-pill, design-system-worker-drawer
+     Foundations (tokens)   design-system-tokens              design-system-tokens--colors
+     templates              design-system-template-<name>     design-system-template-control-room--control-room
+     screens (SCR)          design-system-screen-<role>       design-system-screen-client-admin--scr-201
+     flows (FLW)            design-system-flow-<role>         design-system-flow-contractor--flw-011
+     docs pages             design-system-<page>              design-system-introduction, design-system-principles--p-1
+   Once given, an id stays even if the title changes. A new story file needs its own id (this script fails without).
+
+   This script: checks every src/**\/*.stories.tsx has a unique design-system-* meta id, and writes the redirect that
+   sends old links (title-derived ids from before 9 Dec, and the old random IDs like button-default-9001, kept frozen
+   in src/story-id-redirects.json) to the new ids, into .storybook/manager-head.html (?path=) and preview-head.html
+   (iframe.html?id=). Run: node scripts/component-ids.mjs */
 import fs from "node:fs";
-const SB = process.argv[2] || "http://localhost:6009";
-const FILE = new URL("../src/component-ids.json", import.meta.url);
-const kebab = (s) => s.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const index = await (await fetch(SB + "/index.json")).json();
-const ids = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : {};
-const taken = new Set(Object.values(ids).map((x) => x.split("-").pop()));
-const num = () => { let n; do n = String(1000 + Math.floor(Math.random() * 9000)); while (taken.has(n)); taken.add(n); return n; };
-let added = 0;
-const stories = Object.values(index.entries).filter((e) => e.type === "story" && /^(Components|Patterns)\//.test(e.title));
-for (const e of stories) {
-  if (ids[e.id]) continue;
-  const component = kebab(e.title.split("/").pop());
-  /* a flow screen is named by its story id (no step numbers): f1-draft-contract-reset-confirm */
-  let variant = e.title.startsWith("Flows/") ? e.id.split("--")[1] : kebab(e.name);
-  if (!variant || variant === component) variant = "default";
-  else if (variant.startsWith(component + "-")) variant = variant.slice(component.length + 1);
-  ids[e.id] = `${component}-${variant}-${num()}`;
-  added++;
+import path from "node:path";
+
+const ROOT = new URL("../", import.meta.url).pathname;
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? walk(path.join(d, e.name)) : /\.stories\.tsx?$/.test(e.name) ? [path.join(d, e.name)] : []);
+const files = walk(path.join(ROOT, "src"));
+
+const seen = new Map(), bad = [];
+for (const f of files) {
+  const s = fs.readFileSync(f, "utf8");
+  const m = s.match(/\bid:\s*["'](design-system-[a-z0-9]+(?:-[a-z0-9]+)*)["']\s*,\s*title:/);
+  const rel = path.relative(ROOT, f);
+  if (!m) { bad.push(`${rel}: no meta id (add id: "design-system-<name>" before its title)`); continue; }
+  if (seen.has(m[1])) bad.push(`${rel}: id ${m[1]} is also used by ${seen.get(m[1])}`);
+  seen.set(m[1], rel);
 }
-const gone = Object.keys(ids).filter((k) => !stories.some((e) => e.id === k));
-const sorted = Object.fromEntries(Object.entries(ids).sort(([a], [b]) => a.localeCompare(b)));
-fs.writeFileSync(FILE, JSON.stringify(sorted, null, 2) + "\n");
-console.log(`${stories.length} stories · ${added} new IDs` + (gone.length ? ` · no longer in Storybook (kept): ${gone.join(", ")}` : ""));
+
+/* the redirect, the same small script in both heads */
+const R = JSON.parse(fs.readFileSync(path.join(ROOT, "src/story-id-redirects.json"), "utf8"));
+for (const [o, n] of Object.entries(R.prefixes)) if (!seen.has(n)) bad.push(`redirect ${o} -> ${n}: no story file has id ${n}`);
+const js = `(function(){var P=${JSON.stringify(R.prefixes)},C=${JSON.stringify(R.componentIds)};` +
+  `function fix(id){if(!id)return id;if(C[id])return C[id];var i=id.indexOf("--"),p=i<0?id:id.slice(0,i);return P[p]?P[p]+(i<0?"":id.slice(i)):id;}` +
+  `try{var q=new URLSearchParams(location.search),ch=false,pa=q.get("path"),id=q.get("id"),m=pa&&pa.match(/^\\/(story|docs)\\/(.+)$/);` +
+  `if(m){var n=fix(m[2]);if(n!==m[2]){q.set("path","/"+m[1]+"/"+n);ch=true;}}` +
+  `if(id){var n2=fix(id);if(n2!==id){q.set("id",n2);ch=true;}}` +
+  `if(ch)history.replaceState(history.state,"",location.pathname+"?"+q.toString().replace(/%2F/g,"/").replace(/%3A/g,":").replace(/%3B/g,";")+location.hash);}catch(e){}})();`;
+const BEGIN = "<!-- story-id redirects: generated by scripts/component-ids.mjs, don't edit -->", END = "<!-- /story-id redirects -->";
+const block = `${BEGIN}\n<script>/* old story ids (before 9 Dec 2026) and old component IDs -> the fixed design-system-* ids */${js}</script>\n${END}\n`;
+for (const h of ["manager-head.html", "preview-head.html"]) {
+  const f = path.join(ROOT, ".storybook", h);
+  let s = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
+  const i = s.indexOf(BEGIN), j = s.indexOf(END);
+  s = i >= 0 && j > i ? s.slice(0, i) + block + s.slice(j + END.length + 1) : block + s;
+  fs.writeFileSync(f, s);
+}
+
+if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
+console.log(`${files.length} story files, ${seen.size} unique ids · redirects: ${Object.keys(R.prefixes).length} old prefixes, ${Object.keys(R.componentIds).length} old component IDs`);

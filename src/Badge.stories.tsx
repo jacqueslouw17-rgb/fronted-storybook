@@ -14,7 +14,7 @@ import { Guidance } from "./guidance";
  * Canonical status colour = the Soft Accent system (light fill + subtle outline +
  * dark tinted text). Static — no hover.
  */
-const meta: Meta = { title: "Components/Badge", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-badge", title: "Components/Badge", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

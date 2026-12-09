@@ -13,7 +13,7 @@ import { Guidance } from "./guidance";
  * h-10 in drawers (h-9 base, h-8 compact), muted placeholder, chevron, dark ring.
  * Invalid → border-destructive. No disabled selects in the flows.
  */
-const meta: Meta = { title: "Components/Select", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-select", title: "Components/Select", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

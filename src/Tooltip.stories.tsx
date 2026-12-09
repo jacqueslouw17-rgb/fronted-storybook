@@ -13,7 +13,7 @@ import { Guidance } from "./guidance";
  * The hover/focus hint. Content is text-xs; longer copy caps at max-w-[220px]; a
  * darker rich variant (bg-zinc-800) is used for the more explanatory tooltips.
  */
-const meta: Meta = { title: "Components/Tooltip", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-tooltip", title: "Components/Tooltip", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

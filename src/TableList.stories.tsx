@@ -19,7 +19,7 @@ import "./typography.css";
  * (count badge) + status (Ready green ✓ / Pending amber) + chevron — and a shared
  * pagination footer. No tabs, no select-all, no batch-total on this list.
  */
-const meta: Meta = { title: "Components/Table & List", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-table-list", title: "Components/Table & List", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

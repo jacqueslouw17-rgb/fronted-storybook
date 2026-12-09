@@ -12,7 +12,7 @@ import "./typography.css";
  * To do). Control Center experiment, fronted-design-system /flows/control-center.
  */
 const meta: Meta = {
-  title: "Screens/Templates/Control room", tags: ["dashboard", "pipeline"], parameters: { layout: "padded" },
+  id: "design-system-template-control-room", title: "Screens/Templates/Control room", tags: ["dashboard", "pipeline"], parameters: { layout: "padded" },
   decorators: [withResponsive("Control room", {
     phone: "Tiles stack one per row, the pipeline scrolls sideways under them, To do drops below the pipeline.",
     tablet: "Tiles three per row, then two; the pipeline full width and scrolls sideways; To do below it.",

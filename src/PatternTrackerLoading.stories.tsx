@@ -11,7 +11,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Tracker loading", { phone: "Skeleton tiles one per row, then the skeleton list.", tablet: "Tiles two per row.", desktop: "Tiles four per row.", how: ["grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-4"] })],
-   title: "Patterns/Tracker loading", parameters: { layout: "padded" } };
+   id: "design-system-tracker-loading", title: "Patterns/Tracker loading", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

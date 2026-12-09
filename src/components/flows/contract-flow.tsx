@@ -23,9 +23,9 @@ import frontedLogo from "../../fronted-logo.png";
 
 /** Layers that portal out of the page mark the pattern they belong to themselves. */
 const PANEL_PARTS = {
-  reset:  { id: "patterns-contract-actions--reset-dialog", label: "Patterns/Contract Actions · Reset dialog" },
-  upload: { id: "patterns-contract-actions--upload-dialog", label: "Patterns/Contract Actions · Upload dialog" },
-  editor: { id: "patterns-contract-actions--contract-editor", label: "Patterns/Contract Actions · Contract editor" },
+  reset:  { id: "design-system-contract-actions--reset-dialog", label: "Patterns/Contract Actions · Reset dialog" },
+  upload: { id: "design-system-contract-actions--upload-dialog", label: "Patterns/Contract Actions · Upload dialog" },
+  editor: { id: "design-system-contract-actions--contract-editor", label: "Patterns/Contract Actions · Contract editor" },
 };
 
 /**

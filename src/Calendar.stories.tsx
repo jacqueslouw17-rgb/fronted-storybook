@@ -16,7 +16,7 @@ import "./typography.css";
  * Single-date selection — overtime date, period range. Flow usage is `mode="single"`
  * inside a Popover, with p-3, opened from a button that shows the chosen date.
  */
-const meta: Meta = { title: "Components/Calendar", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-calendar", title: "Components/Calendar", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

@@ -55,7 +55,7 @@ export function PayDashboardTabs({ todo, processing, done, initial, empty, label
   const cur: PayTab = tab ?? initial ?? (todo.length ? "todo" : processing.length ? "processing" : "paid");
   const shown = cur === "todo" ? todo : cur === "processing" ? processing : done;
   return (
-    <section data-ds="patterns-payout-invoice-tabs--payout-invoice-tabs" className="rounded-xl border border-border/40 bg-card/20 p-4 sm:p-5">
+    <section data-ds="design-system-payout-invoice-tabs--payout-invoice-tabs" className="rounded-xl border border-border/40 bg-card/20 p-4 sm:p-5">
       <div className="mb-4">
         <UnderlineTabs label={label} value={cur} onChange={(v) => setTab(v as PayTab)} items={tabs.map(([k, name, list]) => ({ value: k, label: name, count: list.length }))} />
       </div>

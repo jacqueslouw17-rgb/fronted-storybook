@@ -20,7 +20,7 @@ export const underlineTab = (active: boolean) => cn(
 
 export function UnderlineTabs<V extends string>({ items, value, onChange, label, className }: TabsProps<V>) {
   return (
-    <div role="tablist" aria-label={label} data-ds="components-tabs--underline-tabs-page" className={cn("-mx-1 flex items-center gap-4 overflow-x-auto px-1", className)}>
+    <div role="tablist" aria-label={label} data-ds="design-system-tabs--underline-tabs-page" className={cn("-mx-1 flex items-center gap-4 overflow-x-auto px-1", className)}>
       {items.map((t) => {
         const on = t.value === value;
         return (
@@ -37,7 +37,7 @@ export function UnderlineTabs<V extends string>({ items, value, onChange, label,
 export function PillTabs<V extends string>({ items, value, onChange, label, className }: TabsProps<V>) {
   return (
     <div className={cn("max-w-full overflow-x-auto", className)}>
-      <div role="tablist" aria-label={label} data-ds="components-tabs--pill-tabs-page" className="inline-flex rounded-full border border-border/50 bg-muted/30 p-0.5">
+      <div role="tablist" aria-label={label} data-ds="design-system-tabs--pill-tabs-page" className="inline-flex rounded-full border border-border/50 bg-muted/30 p-0.5">
         {items.map((t) => {
           const on = t.value === value;
           return (

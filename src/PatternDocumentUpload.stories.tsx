@@ -13,7 +13,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Document upload", { phone: "The drop area fills the width; one file row per document, the name truncated, Replace and View stay as text actions.", tablet: "The drop area up to 420px; rows as on a phone.", desktop: "The same; it sits in the drawer's column.", how: ["w-full · truncate", "max-w-[420px]", "in the drawer"] })],
-   title: "Patterns/Document upload", parameters: { layout: "padded" } };
+   id: "design-system-document-upload", title: "Patterns/Document upload", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

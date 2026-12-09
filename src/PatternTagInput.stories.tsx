@@ -11,7 +11,7 @@ import { PageHeader } from "./_docTable";
  * Chip-based tag entry (group expenses / add context). Primary-tinted chips with an
  * X remove, an inline input with "N characters left", and a suggestion dropdown.
  */
-const meta: Meta = { title: "Components/Tag Input", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-tag-input", title: "Components/Tag Input", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

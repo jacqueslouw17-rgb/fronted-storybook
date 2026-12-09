@@ -8,7 +8,7 @@ import "./typography.css";
  * Design Strategy — the "why" layer above Foundations, Components and Patterns.
  * Overview = the principle cards. Each card opens a principle's tabbed anatomy.
  */
-const meta: Meta = { title: "Design Strategy", parameters: { layout: "fullscreen" } };
+const meta: Meta = { id: "design-system-design-strategy", title: "Design Strategy", parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj;
 

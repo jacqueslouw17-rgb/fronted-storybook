@@ -18,7 +18,7 @@ export function DetailsList({ title, rows, card = true, className, testId }: {
 }) {
   const shown = rows.filter(([, v]) => (typeof v === "string" ? v.trim() : v != null && v !== false));
   return (
-    <div data-ds="components-read-only-details-card--read-only-details-page" data-testid={testId}
+    <div data-ds="design-system-read-only-details-card--read-only-details-page" data-testid={testId}
       className={cn(card && "rounded-xl border border-border/30 bg-card/20 px-4 py-3", className)}>
       {title ? <div className="mb-1.5"><p className="text-xs font-semibold uppercase tracking-wide text-foreground/60">{title}</p></div> : null}
       <dl className="divide-y divide-border/20">

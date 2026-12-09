@@ -16,7 +16,7 @@ import { Guidance } from "./guidance";
  * Drawers render the input at h-10. Read-only = disabled + bg-muted/50. Error =
  * destructive border + ring. Currency inputs pl-12 with a prefix; search pl-8 h-8.
  */
-const meta: Meta = { title: "Components/Input", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-input", title: "Components/Input", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

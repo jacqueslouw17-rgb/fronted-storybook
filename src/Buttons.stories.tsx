@@ -13,7 +13,7 @@ import { Guidance } from "./guidance";
  * outline is the workhorse, the blue→purple gradient is the single primary
  * action, ghost for tertiary. Size sm is the in-card default.
  */
-const meta: Meta = { title: "Components/Button", parameters: { layout: "padded" } };
+const meta: Meta = { id: "design-system-button", title: "Components/Button", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

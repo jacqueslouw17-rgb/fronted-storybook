@@ -24,7 +24,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Adjustment request", { phone: "The request panel fills the width (max-w-full); the type picker is one card per row; paired fields (date and shift type) stay two-up, the rest stack.", tablet: "The panel is 440px wide.", desktop: "The same 440px panel beside the dashboard.", how: ["max-w-full · grid-cols-1", "w-[440px]", "grid-cols-2 for paired fields"] })],
-   title: "Patterns/Adjustment request", parameters: { layout: "padded" } };
+   id: "design-system-adjustment-request", title: "Patterns/Adjustment request", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

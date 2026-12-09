@@ -23,7 +23,7 @@ export interface LinesEmptyProps {
 
 export function LinesEmpty({ warning = false, hint, onAdd, addLabel = "Add row", className }: LinesEmptyProps) {
   return (
-    <div role="note" data-ds="components-lines-empty--lines-empty-page" data-tone={warning ? "warning" : "neutral"} data-lines-empty=""
+    <div role="note" data-ds="design-system-lines-empty--lines-empty-page" data-tone={warning ? "warning" : "neutral"} data-lines-empty=""
       className={cn("flex flex-col items-center gap-3 rounded-lg border px-4 py-5 text-center",
         warning ? "border-feedback-warning-solid/40 bg-feedback-warning-solid/[0.06]" : "border-dashed border-border bg-transparent", className)}>
       <div className="space-y-0.5">

@@ -16,7 +16,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Payslip preview", { phone: "The three totals (gross, deductions, net) stay three-up and wrap their amounts; earnings and deductions are label-and-amount lists; employer and worker details collapse.", tablet: "The same at full width.", desktop: "The same, in the payslip drawer.", how: ["grid-cols-3", "grid-cols-3", "in the drawer"] })],
-   title: "Patterns/Payslip preview", parameters: { layout: "padded" } };
+   id: "design-system-payslip-preview", title: "Patterns/Payslip preview", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

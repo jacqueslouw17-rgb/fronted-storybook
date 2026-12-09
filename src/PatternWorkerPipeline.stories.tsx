@@ -15,7 +15,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Worker pipeline", { phone: "The stages scroll sideways, one 304px column at a time; each column scrolls on its own.", tablet: "Two stages in view, scrolling sideways.", desktop: "From 1024 the pipeline fills the screen height; four stages in view, each column scrolls inside.", how: ["overflow-x-auto · w-[304px]", "sm:overflow-y-auto sm:max-h-[calc(100vh-260px)]", "lg:h-full lg:min-h-0"] })],
-   title: "Patterns/Worker pipeline", parameters: { layout: "padded" } };
+   id: "design-system-worker-pipeline", title: "Patterns/Worker pipeline", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

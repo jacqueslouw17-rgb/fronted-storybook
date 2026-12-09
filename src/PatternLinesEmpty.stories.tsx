@@ -10,7 +10,7 @@ import "./typography.css";
  * plus a separate box. Verbatim from PfmInvoiceWorkspace (&uploadv2=1): S19B08, S19RD03-04, S19UL08, S19ND02.
  */
 const meta: Meta<typeof LinesEmpty> = {
-  title: "Components/Lines empty",
+  id: "design-system-lines-empty", title: "Components/Lines empty",
   component: LinesEmpty,
   parameters: { layout: "padded" },
   argTypes: {

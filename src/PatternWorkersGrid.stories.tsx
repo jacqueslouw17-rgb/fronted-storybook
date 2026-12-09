@@ -19,7 +19,7 @@ import "./typography.css";
  */
 const meta: Meta = {
   decorators: [withResponsive("Workers grid", { phone: "Cards are 280px and centred, one per row (max-w-full keeps them inside a narrower screen).", tablet: "Two cards per row, centred, wrapping.", desktop: "As many 280px cards per row as fit (four at 1280), centred.", how: ["w-[280px] max-w-full", "flex flex-wrap justify-center gap-3", "flex-wrap"] })],
-   title: "Patterns/Workers grid", parameters: { layout: "padded" } };
+   id: "design-system-workers-grid", title: "Patterns/Workers grid", parameters: { layout: "padded" } };
 export default meta;
 type Story = StoryObj;
 

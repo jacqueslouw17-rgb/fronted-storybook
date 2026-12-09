@@ -4,14 +4,14 @@ import "../src/tokens.css";
 import "../src/globals.css";
 import "../src/typography.css";
 import "../src/responsive.css";
-import COMPONENT_IDS from "../src/component-ids.json";
 
 /* Shared patterns (src/components/patterns) draw their Latest design here; the prototype draws the captured one
    unless its page has &ds=1 (patterns/version.ts) */
 if (typeof window !== "undefined") (window as unknown as { __FRONTED_PATTERNS__?: string }).__FRONTED_PATTERNS__ = "latest";
 
-/** A story's component ID (scripts/component-ids.mjs): on its wrapper as data-component-id, and as a small tag
- *  top right that copies it on click. Docs-only pages and flows have none. */
+/** A story's component ID is its fixed Storybook story id, design-system-<name>--<variant> (each story file sets its
+ *  meta id; scripts/component-ids.mjs checks them). On its wrapper as data-component-id, and as a small tag top right
+ *  that copies it on click. Components, patterns and templates only: docs pages, screens and flows have none. */
 function idTag(id: string) {
   return React.createElement("button", {
     type: "button",
@@ -73,7 +73,7 @@ const preview: Preview = {
       if (typeof document !== "undefined") {
         document.documentElement.setAttribute("data-theme", theme);
       }
-      const componentId = (COMPONENT_IDS as Record<string, string>)[context.id];
+      const componentId = /^(Components|Patterns|Screens\/Templates)\//.test(context.title) ? context.id : undefined;
       return React.createElement(
         "div",
         {

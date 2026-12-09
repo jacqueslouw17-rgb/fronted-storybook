@@ -12,7 +12,7 @@ import "./typography.css";
  * The parts the prototype's markers point to stay in Patterns/Payments run.
  */
 const meta: Meta = {
-  title: "Screens/Templates/Payments run", parameters: { layout: "padded" }, globals: { theme: "interim" },
+  id: "design-system-template-payments-run", title: "Screens/Templates/Payments run", parameters: { layout: "padded" }, globals: { theme: "interim" },
   decorators: [withResponsive("Payments run", {
     phone: "The period selector above the table; each contractor a row that scrolls sideways where the columns don't fit; the invoice panel opens full screen.",
     tablet: "The table at full width; the panel slides in from the right over it.",

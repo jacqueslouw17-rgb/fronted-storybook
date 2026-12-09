@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  */
 export function Tag({ children, className, testId }: { children: React.ReactNode; className?: string; testId?: string }) {
   return (
-    <span data-ds="components-tag--tag-page" data-testid={testId}
+    <span data-ds="design-system-tag--tag-page" data-testid={testId}
       className={cn("whitespace-nowrap rounded bg-muted/60 px-1.5 py-0.5 text-xs font-normal text-muted-foreground", className)}>
       {children}
     </span>

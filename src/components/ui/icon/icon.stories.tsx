@@ -14,7 +14,7 @@ import { Typography } from "../typography/typography";
  * semantic tones. Decorative by default; give it a label when nothing next to it says what it means.
  */
 const meta: Meta<typeof Icon> = {
-  title: "Components/Icon",
+  id: "design-system-icon", title: "Components/Icon",
   component: Icon,
   tags: ["autodocs", "icon", "lucide", "atom"],
   parameters: { layout: "padded" },

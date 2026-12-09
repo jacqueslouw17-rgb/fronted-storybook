@@ -5,7 +5,7 @@ import "./tokens.css";
 import "./typography.css";
 
 /** Inventory — the components & patterns built for Fronted — First Launch, audited from the 6 flows. */
-const meta: Meta = { title: "Inventory", parameters: { layout: "fullscreen" } };
+const meta: Meta = { id: "design-system-inventory", title: "Inventory", parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj;
 

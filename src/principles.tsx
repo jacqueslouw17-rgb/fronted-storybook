@@ -64,7 +64,7 @@ export const TARGETS = ["Buttons", "Fields", "M1 · Panel"] as const;
 export const PRINCIPLES: Principle[] = [
   {
     id: "p1",
-    storyId: "design-strategy-principles--p-1",
+    storyId: "design-system-principles--p-1",
     n: 1,
     name: "Edit in Context",
     intent: "Keep users oriented while they make changes.",
@@ -130,7 +130,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p2",
-    storyId: "design-strategy-principles--p-2",
+    storyId: "design-system-principles--p-2",
     n: 2,
     name: "Single Focus",
     intent: "Offer one clear next action at a time.",
@@ -188,7 +188,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p3",
-    storyId: "design-strategy-principles--p-3",
+    storyId: "design-system-principles--p-3",
     n: 3,
     name: "Focus Mode",
     intent: "When acting on one thing, isolate it and let the rest recede.",
@@ -249,7 +249,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p4",
-    storyId: "design-strategy-principles--p-4",
+    storyId: "design-system-principles--p-4",
     n: 4,
     name: "One Primary Action",
     intent: "Give each view a single, unmistakable primary action.",
@@ -306,7 +306,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p5",
-    storyId: "design-strategy-principles--p-5",
+    storyId: "design-system-principles--p-5",
     n: 5,
     name: "Absorb the Complexity",
     intent: "The system carries the complexity — not the user.",
@@ -352,7 +352,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p6",
-    storyId: "design-strategy-principles--p-6",
+    storyId: "design-system-principles--p-6",
     n: 6,
     name: "Total Cost, Always Clear",
     intent: "Show the full cost before every commit — no surprises.",
@@ -399,7 +399,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p7",
-    storyId: "design-strategy-principles--p-7",
+    storyId: "design-system-principles--p-7",
     n: 7,
     name: "Status You Can Trust",
     intent: "Always answer: where is this, what's next, who's blocking.",
@@ -445,7 +445,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p8",
-    storyId: "design-strategy-principles--p-8",
+    storyId: "design-system-principles--p-8",
     n: 8,
     name: "Prevent Money Mistakes",
     intent: "Make the highest-stakes moment safe.",
@@ -492,7 +492,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p9",
-    storyId: "design-strategy-principles--p-9",
+    storyId: "design-system-principles--p-9",
     n: 9,
     name: "Compliance in Context",
     intent: "Surface the rule at the moment of action — not in a help centre.",
@@ -524,7 +524,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p10",
-    storyId: "design-strategy-principles--p-10",
+    storyId: "design-system-principles--p-10",
     n: 10,
     name: "Worker-Grade Mobile",
     intent: "Every worker surface is thumb-first.",
@@ -570,7 +570,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p11",
-    storyId: "design-strategy-principles--p-11",
+    storyId: "design-system-principles--p-11",
     n: 11,
     name: "Make the Money Moment Feel Good",
     intent: "Payday and “you're all set” should feel effortless — and a little celebratory.",
@@ -601,7 +601,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p12",
-    storyId: "design-strategy-principles--p-12",
+    storyId: "design-system-principles--p-12",
     n: 12,
     name: "One Product, Two Clean Tracks",
     intent: "Employee (EOR) and contractor (COR) share one shell but stay visibly distinct.",
@@ -633,7 +633,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "p13",
-    storyId: "design-strategy-principles--p-13",
+    storyId: "design-system-principles--p-13",
     n: 13,
     name: "Say What's Missing",
     intent: "A form's main button stays active; pressing it shows exactly which fields are missing, where, and how to fix them.",
@@ -683,13 +683,13 @@ export const storyHref = (storyId: string) => `/?path=/story/${storyId}`;
 
 /** pattern display name → its story id (deep links). */
 export const PATTERN_STORY: Record<string, string> = {
-  "Pay Breakdown": "patterns-pay-breakdown--pay-breakdown",
+  "Pay Breakdown": "design-system-pay-breakdown--pay-breakdown",
   "Signing Progress": "patterns-signing-progress--signing-progress",
-  "Contract Preview": "screens-templates-contract-preview--contract-preview",
-  "Document Upload": "patterns-document-upload--document-upload",
-  "Tag Input": "components-tag-input--tag-input",
-  "Attachments & Loading": "patterns-attachments-loading--attachments-loading",
-  "Form Validation": "patterns-form-validation--form-validation",
+  "Contract Preview": "design-system-template-contract-preview--contract-preview",
+  "Document Upload": "design-system-document-upload--document-upload",
+  "Tag Input": "design-system-tag-input--tag-input",
+  "Attachments & Loading": "design-system-attachments-loading--attachments-loading",
+  "Form Validation": "design-system-form-validation--form-validation",
 };
 
 /** which patterns each principle shows up in, and why it lives there. */
@@ -774,7 +774,7 @@ export function PrinciplePage({ p }: { p: Principle }) {
   const anatomy = STAGES.filter((s) => s.key !== "intent" && p[s.key]);
   return (
     <LookPage eyebrow={["Principle " + String(p.n).padStart(2, "0"), "Tier " + tier, tier === "A" ? "Behaviour" : "Product"]} title={p.name} lead={p.intent}
-      links={<><a className="lk-a" href="?path=/story/design-strategy--overview" target="_top">All principles</a>{p.grounding && <span className="lk-mono">Grounded in {p.grounding}</span>}</>}>
+      links={<><a className="lk-a" href="?path=/story/design-system-design-strategy--overview" target="_top">All principles</a>{p.grounding && <span className="lk-mono">Grounded in {p.grounding}</span>}</>}>
       <LookLabel n={anatomy.length}>The anatomy</LookLabel>
       <div className="lk-panel">
         {anatomy.map((s) => (
@@ -799,7 +799,7 @@ export function PrinciplePage({ p }: { p: Principle }) {
 export function ComingSoon({ p }: { p: Principle }) {
   return (
     <LookPage eyebrow={["Principle " + String(p.n).padStart(2, "0"), "Coming soon"]} title={p.name} lead={p.intent}
-      links={<a className="lk-a" href="?path=/story/design-strategy--overview" target="_top">All principles</a>}>
+      links={<a className="lk-a" href="?path=/story/design-system-design-strategy--overview" target="_top">All principles</a>}>
       <LookLabel n={STAGES.length}>Its anatomy, to be written</LookLabel>
       <div className="lk-panel">{STAGES.map((s) => <div key={s.key} className="lk-row"><b style={{ fontWeight: 500, color: "var(--ds-color-text-muted)" }}>{s.label}</b></div>)}</div>
     </LookPage>

@@ -23,7 +23,7 @@ import "./typography.css";
  * Contact / Documents read “Collected during Onboarding” until onboarding completes. Markup and
  * fields captured verbatim from the live DOM.
  */
-const meta: Meta = { title: "Patterns/Worker drawer", parameters: { layout: "padded" },
+const meta: Meta = { id: "design-system-worker-drawer", title: "Patterns/Worker drawer", parameters: { layout: "padded" },
   decorators: [withResponsive("Worker drawer", {
     phone: "The drawer is full screen (w-full); rows keep label left, value right, long values wrap under; Save and Cancel full width.",
     tablet: "From 640 the drawer is 520px from the right, over the list.",

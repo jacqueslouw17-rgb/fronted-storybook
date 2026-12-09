@@ -10,7 +10,7 @@ import "./typography.css";
  * amber warning. Verbatim from LeanSendNotice / CadanaPayoutsDash Notice / ClassificationBlockNotice.
  */
 const meta: Meta<typeof Notice> = {
-  title: "Components/Notice",
+  id: "design-system-notice", title: "Components/Notice",
   component: Notice,
   parameters: { layout: "padded" },
   argTypes: {

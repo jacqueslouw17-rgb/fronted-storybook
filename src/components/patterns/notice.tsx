@@ -50,7 +50,7 @@ export function Notice({ tone = "blocked", role = "note", title, action, glyph =
   const centred = !!action || (align === "center" && !title);
   const glyphClass = cn(glyph === "sm" ? "h-3.5 w-3.5" : "h-4 w-4", (latest ? GLYPH : CAPTURED_GLYPH)[tone]);
   return (
-    <div role={role} data-testid={testId} data-ds="components-notice--notice-page" data-tone={tone} {...rest}
+    <div role={role} data-testid={testId} data-ds="design-system-notice--notice-page" data-tone={tone} {...rest}
       className={cn("flex rounded-lg border", centred ? "items-center" : "items-start", title ? "p-3" : "px-3 py-2", (latest ? BOX : CAPTURED_BOX)[tone], className)}>
       {/* 1 Dec (Jacques): the icon sits in a box one text line tall (text-xs/16px), centred on the first line, so icon and
           text line up whether the notice has one line or several; no nudging margins */}
