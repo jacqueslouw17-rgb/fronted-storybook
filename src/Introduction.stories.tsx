@@ -66,7 +66,7 @@ function Intro() {
   const stats: [number | string, string, string][] = [
     [Object.keys(G.tokens).length, "Tokens", "design-system-tokens--colors"],
     [nComp, "Components", first("Components/", "design-system-button--buttons")],
-    [nPat, "Patterns", first("Patterns/", "patterns-status-pill--status-pill-page")],
+    [nPat, "Patterns", first("Patterns/", "design-system-state-card--state-card-page")],
     [nTpl || "–", "Templates", first("Screens/Templates/", "design-system-template-login--login")],
     [SF.screens.length, "Screens", "design-system-screen-contractor--scr-101"],
     [nFlows, "Flows", first("Flows/", "design-system-flow-contractor--flw-011")],
@@ -74,7 +74,7 @@ function Intro() {
   const layers: [string, string, string, string][] = [
     ["Foundations", "Colour, type, spacing, radii, elevation, icons, responsive, themes", Object.keys(G.tokens).length + " tokens", "design-system-tokens--colors"],
     ["Components", "The parts every screen is built from: row item, tabs, status, notices, inputs", nComp + " pages", first("Components/", "design-system-button--buttons")],
-    ["Patterns", "Parts reused across screens: lists with tabs, panels, tables, run steps", nPat + " pages", first("Patterns/", "patterns-status-pill--status-pill-page")],
+    ["Patterns", "Parts reused across screens: lists with tabs, panels, tables, run steps", nPat + " pages", first("Patterns/", "design-system-state-card--state-card-page")],
     ["Templates", "Whole pages put together from patterns", (nTpl || "–") + " pages", first("Screens/Templates/", "design-system-template-login--login")],
     ["Screens", "Every screen ID with its states, Spec, rules and components", SF.screens.length + " screens", "design-system-screen-contractor--scr-101"],
     ["Flows", "Every flow ID, step by step, with its subflows and edge cases", `${nFlows} flows · ${nWays} branches`, first("Flows/", "design-system-flow-contractor--flw-011")],
