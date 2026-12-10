@@ -91,6 +91,17 @@ const CSS = `
 .sf-step .i .sf-n{position:absolute;left:8px;top:8px;margin:0;box-shadow:0 0 0 3px var(--ds-color-bg)}
 .sf-step img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .sf-step b{font:600 13px/1.35 var(--ds-font-body);color:var(--ds-color-heading)}
+.sf-map{align-items:flex-start}
+.sf-arrow{flex:none;align-self:flex-start;margin-top:calc(300px * 10 / 32 - 8px);font:500 16px/1 var(--ds-font-body);color:var(--ds-color-text-muted)}
+.sf-step.on{width:min(720px,86vw)}
+.sf-step.on:hover{transform:none}
+.sf-live{position:absolute;inset:0;overflow:hidden;background:var(--ds-color-surface)}
+.sf-live iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transition:opacity .2s ease}
+.sf-lvs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:6px 12px;border-radius:999px;background:var(--ds-color-surface-sunken);font:500 12px/1 var(--ds-font-body);color:var(--ds-color-text-muted)}
+.sf-acts{display:flex;gap:14px;margin-top:6px}
+.sf-play{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.sf-play[aria-pressed=true]{color:var(--ds-color-heading)}
+.sf-step.on .i{aspect-ratio:1440/900}
 .sf-n{display:inline-flex;width:20px;height:20px;border-radius:999px;align-items:center;justify-content:center;font:600 11px/1 var(--ds-font-mono);background:var(--ds-color-surface-sunken);color:var(--ds-color-heading);margin-right:8px;vertical-align:1px}
 .sf-ways{margin-top:32px}
 .sf-way{border-top:1px solid var(--ds-color-border)}
@@ -102,7 +113,7 @@ const CSS = `
 .sf-way[open]>summary:before{transform:rotate(90deg)}
 .sf-way .sf-steps{margin-top:0}
 .sf-empty{font-size:13px;color:var(--ds-color-text-muted);padding:24px;text-align:center}
-@media (prefers-reduced-motion:reduce){.sf-way>summary:before,.sf-th,.sf-step{transition:none}.sf-th:hover,.sf-step:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.sf-way>summary:before,.sf-th,.sf-step,.sf-live iframe{transition:none}.sf-th:hover,.sf-step:hover{transform:none}}
 `;
 const Style = () => <style>{CSS}</style>;
 const Img = ({ s }: { s: State }) => (s.img ? <img src={s.img} alt={s.t || s.code} loading="lazy" /> : <div className="sf-empty">No capture yet</div>);
@@ -223,18 +234,52 @@ export function ScreenPage({ id }: { id: string }) {
   );
 }
 
-function Steps({ f }: { f: Flow }) {
+/* Journey map (10 Dec, after the Raya kit): a flow's steps in order, joined by arrows. A PFM story's steps (pfm-dev-*)
+   replay exactly in the prototype (?play=PFM-<code>: its seed, page, switches and clicks), so each can Play live in place
+   of its capture, as Studio's Play live; one at a time, since each replay resets the prototype's saved data. */
+const PROTO = "https://fronted-prototypes.vercel.app";
+const playOf = (f: Flow, st: State) => (/^pfm-dev-/.test(f.slug || "") && st.img ? `${PROTO}/?play=PFM-${st.code}&brand=fronted` : "");
+function LiveFrame({ url, title }: { url: string; title: string }) {
+  const box = React.useRef<HTMLDivElement>(null);
+  const [ok, setOk] = React.useState(false);
+  const [k, setK] = React.useState(0.2);
+  React.useEffect(() => {
+    const el = box.current; if (!el) return;
+    const fit = () => setK(el.clientWidth / 1440);
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
+  }, []);
   return (
-    <div className="sf-steps">
-      {f.steps.map((st, k) => (
-        <figure key={st.code + k} className="sf-step">
-          <div className="i"><Img s={st} /><span className="sf-n">{k + 1}</span></div>
-          <figcaption>
-            <b>{st.t || st.code}</b>
-            <div className="sf-mono" style={{ marginTop: 4 }}>{st.code}{st.scr && <> · <a className="sf-a" href={storyHref(screenStory(st.scr))} target="_top">{st.scr}</a></>}</div>
-          </figcaption>
-        </figure>
-      ))}
+    <div ref={box} className="sf-live">
+      <iframe src={url} title={title} style={{ transform: `scale(${k})`, opacity: ok ? 1 : 0 }}
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+        onLoad={() => setTimeout(() => setOk(true), 900)} />
+      {!ok && <span className="sf-lvs">Opening the prototype…</span>}
+    </div>
+  );
+}
+function Steps({ f }: { f: Flow }) {
+  const [on, setOn] = React.useState(-1);
+  return (
+    <div className="sf-steps sf-map">
+      {f.steps.map((st, k) => {
+        const u = playOf(f, st);
+        return (
+          <React.Fragment key={st.code + k}>
+            {k > 0 && <span className="sf-arrow" aria-hidden="true">→</span>}
+            <figure className={"sf-step" + (on === k ? " on" : "")}>
+              <div className="i">{on === k && u ? <LiveFrame url={u} title={st.t || st.code} /> : <Img s={st} />}<span className="sf-n">{k + 1}</span></div>
+              <figcaption>
+                <b>{st.t || st.code}</b>
+                <div className="sf-mono" style={{ marginTop: 4 }}>{st.code}{st.scr && <> · <a className="sf-a" href={storyHref(screenStory(st.scr))} target="_top">{st.scr}</a></>}</div>
+                {u && <div className="sf-acts">
+                  <button type="button" className="sf-a sf-play" aria-pressed={on === k} onClick={() => setOn(on === k ? -1 : k)}>{on === k ? "Show the capture" : "Play live"}</button>
+                  <a className="sf-a" href={u} target="_blank" rel="noreferrer">Open prototype ↗</a>
+                </div>}
+              </figcaption>
+            </figure>
+          </React.Fragment>
+        );
+      })}
     </div>
   );
 }
