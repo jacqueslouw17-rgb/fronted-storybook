@@ -238,7 +238,9 @@ export function ScreenPage({ id }: { id: string }) {
    replay exactly in the prototype (?play=PFM-<code>: its seed, page, switches and clicks), so each can Play live in place
    of its capture, as Studio's Play live; one at a time, since each replay resets the prototype's saved data. */
 const PROTO = "https://fronted-prototypes.vercel.app";
-const playOf = (f: Flow, st: State) => (/^pfm-dev-/.test(f.slug || "") && st.img ? `${PROTO}/?play=PFM-${st.code}&brand=fronted` : "");
+/* the brand follows Storybook's Theme toolbar: Fronted Brand plays as fronted, First Launch as the prototype's current look */
+const brandOf = () => (typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "interim" ? "current" : "fronted");
+const playOf = (f: Flow, st: State) => (/^pfm-dev-/.test(f.slug || "") && st.img ? `${PROTO}/?play=PFM-${st.code}&brand=${brandOf()}` : "");
 function LiveFrame({ url, title }: { url: string; title: string }) {
   const box = React.useRef<HTMLDivElement>(null);
   const [ok, setOk] = React.useState(false);
