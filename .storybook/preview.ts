@@ -4,6 +4,7 @@ import "../src/tokens.css";
 import "../src/globals.css";
 import "../src/typography.css";
 import "../src/responsive.css";
+import { setChecks } from "../src/_checks";
 
 /* Shared patterns (src/components/patterns) draw their Latest design here; the prototype draws the captured one
    unless its page has &ds=1 (patterns/version.ts) */
@@ -50,6 +51,21 @@ const preview: Preview = {
       defaultValue: "show",
       toolbar: { title: "IDs", icon: "tag", items: [{ value: "show", title: "Show IDs" }, { value: "hide", title: "Hide IDs" }], dynamicTitle: true },
     },
+    /* Design checks (10 Dec, after the Raya kit): outline colours no token gives, and controls under 24 × 24 px */
+    checks: {
+      description: "Design checks: off-system colours and small tap targets",
+      defaultValue: "",
+      toolbar: {
+        title: "Checks", icon: "eye",
+        items: [
+          { value: "", title: "No checks" },
+          { value: "offsys", title: "Off system: colours no token gives" },
+          { value: "tap", title: "Tap targets under 24 × 24 px" },
+          { value: "both", title: "Both" },
+        ],
+        dynamicTitle: true,
+      },
+    },
     theme: {
       description: "Brand theme — Fronted Brand (real identity, default) vs First Launch (launch look)",
       defaultValue: "fronted",
@@ -69,6 +85,8 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const theme = (context.globals.theme as string) || "fronted";
+      const ck = (context.globals.checks as string) || "", checks = ck === "both" ? ["offsys", "tap"] : ck ? [ck] : [];
+      if (typeof window !== "undefined") setTimeout(() => setChecks(checks), 400);
       // Set on <html> so it themes portalled content too (Radix Dialog/Drawer).
       if (typeof document !== "undefined") {
         document.documentElement.setAttribute("data-theme", theme);
